@@ -12,6 +12,15 @@ export const CONTACT = {
   founder: "Emiliano Bermúdez",
 };
 
+/** Responsable del tratamiento de datos (aviso de privacidad y términos). */
+export const RESPONSABLE = {
+  nombre: "Emiliano Bermúdez Varela",
+  domicilio: "[domicilio fiscal o de oficina]",
+};
+
+/** Dominio público del sitio, sin "/" al final (ej. "https://grainconsulting.mx"). Se usa para la imagen al compartir. */
+export const SITE_URL = "";
+
 /** Lugares de piloto que quedan este mes (se muestra en la franja del hero y en el cierre). */
 export const PILOTOS = { quedan: 3, total: 3, mes: { es: "diciembre", en: "December" } as Bi };
 
@@ -27,6 +36,9 @@ export const PRECIOS: Record<"diagnostico" | "seguimiento" | "voz", number | nul
 
 /** Tipo de cambio fijo para mostrar montos en USD en la versión en inglés. */
 export const USD_RATE = 18;
+
+/** Horas que esperamos antes de enviar el prediagnóstico por correo (Resend permite hasta 30 días). */
+export const EMAIL_DELAY_HOURS = 24;
 
 /** Link de Cal.com para agendar la llamada (ej. "https://cal.com/tu-usuario/20min"). Vacío = no se muestra. */
 export const CAL_LINK = "";

@@ -56,7 +56,11 @@ export function Footer() {
         <div className="text-sm"><p className="font-semibold">{t({ es: "Contacto", en: "Contact" })}</p>
           <p className="mt-2"><a className="underline-offset-4 hover:underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
           <p className="mt-1"><a className="underline-offset-4 hover:underline" href={waLink(t(waMsg))} onClick={() => track("clic_whatsapp", { lugar: "footer" })}>WhatsApp {CONTACT.whatsappLabel}</a></p></div>
-        <div className="text-sm"><Link to="/aviso-de-privacidad" className="underline-offset-4 hover:underline">{t({ es: "Aviso de privacidad", en: "Privacy notice" })}</Link>
+        <div className="grid content-start gap-1 text-sm">
+          <p className="font-semibold">Legal</p>
+          <Link to="/aviso-de-privacidad" className="mt-1 underline-offset-4 hover:underline">{t({ es: "Aviso de privacidad", en: "Privacy notice" })}</Link>
+          <Link to="/terminos-y-condiciones" className="underline-offset-4 hover:underline">{t({ es: "Términos y condiciones", en: "Terms and conditions" })}</Link>
+          <Link to="/politica-de-cookies" className="underline-offset-4 hover:underline">{t({ es: "Política de cookies", en: "Cookie policy" })}</Link>
           <p className="mt-2 opacity-70">© {new Date().getFullYear()} Grain Consulting</p></div>
       </div>
     </footer>

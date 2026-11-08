@@ -4,6 +4,17 @@ import { ANALYTICS_IDS, hasAnyAnalytics } from "@/lib/analytics";
 import { useT } from "@/lib/i18n";
 
 const KEY = "grain-cookies";
+const RESET_EVENT = "grain:cookies-reset";
+
+/** Forgets the visitor's cookie choice and shows the banner again. */
+export function resetCookieConsent() {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* ignore */
+  }
+  window.dispatchEvent(new Event(RESET_EVENT));
+}
 type Consent = "si" | "no" | null;
 
 function inject(id: string, src: string, inline?: string) {
@@ -50,6 +61,9 @@ export function Analytics() {
     setConsent(saved);
     setReady(true);
     if (saved === "si") loadAll();
+    const onReset = () => setConsent(null);
+    window.addEventListener(RESET_EVENT, onReset);
+    return () => window.removeEventListener(RESET_EVENT, onReset);
   }, []);
 
   if (!ready || !hasAnyAnalytics() || consent) return null;
@@ -71,7 +85,7 @@ export function Analytics() {
           es: "Usamos cookies de medición para saber cómo se usa la página y mejorarla. ",
           en: "We use analytics cookies to understand how the site is used and improve it. ",
         })}
-        <Link to="/aviso-de-privacidad" className="text-primary underline">{t({ es: "Aviso de privacidad", en: "Privacy notice" })}</Link>
+        <Link to="/politica-de-cookies" className="text-primary underline">{t({ es: "Política de cookies", en: "Cookie policy" })}</Link>
       </p>
       <div className="mt-3 flex gap-2">
         <button onClick={() => decide("si")} className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground">{t({ es: "Aceptar", en: "Accept" })}</button>

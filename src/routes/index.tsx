@@ -10,7 +10,7 @@ import { Nav, Footer, WhatsAppFab } from "@/components/grain/SiteChrome";
 import { Diagnostico } from "@/components/grain/Diagnostico";
 import { Ticket } from "@/components/grain/Ticket";
 import { CountUp, Reveal, useInView } from "@/components/grain/Motion";
-import { DOLORES, EJEMPLO, PILOTOS, PRECIOS, type DolorId } from "@/lib/grain-data";
+import { DOLORES, EJEMPLO, PILOTOS, PRECIOS, SITE_URL, type DolorId } from "@/lib/grain-data";
 import { useMoney, useT, type Bi } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 import { Check, Compass, Eye, Handshake, ShieldCheck } from "lucide-react";
@@ -25,6 +25,8 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "es_MX" },
       { property: "og:locale:alternate", content: "en_US" },
+      { property: "og:image", content: `${SITE_URL}/og-image.png` },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

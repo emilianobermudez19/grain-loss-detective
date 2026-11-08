@@ -176,7 +176,7 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={c.website} onChange={(e) => setC({ ...c, website: e.target.value })} />
             <label className="flex items-start gap-2.5 text-sm">
               <Checkbox checked={acepta} onCheckedChange={(v) => setAcepta(v === true)} className="mt-0.5" />
-              <span>{t({ es: "Acepto el ", en: "I accept the " })}<Link to="/aviso-de-privacidad" className="text-primary underline" target="_blank">{t({ es: "aviso de privacidad", en: "privacy notice" })}</Link>.</span>
+              <span>{t({ es: "Acepto el ", en: "I accept the " })}<Link to="/aviso-de-privacidad" className="text-primary underline" target="_blank">{t({ es: "aviso de privacidad", en: "privacy notice" })}</Link>{t({ es: " y los ", en: " and the " })}<Link to="/terminos-y-condiciones" className="text-primary underline" target="_blank">{t({ es: "términos y condiciones", en: "terms and conditions" })}</Link>.</span>
             </label>
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
             <div className="flex flex-wrap gap-3">

@@ -94,5 +94,16 @@ Comentario libre: ${data.detalle || "Sin comentario"}`,
     }
     if (texto) await supabaseAdmin.from("diagnosticos").update({ prediagnostico_texto: texto }).eq("id", row.id);
 
+    try {
+      const { notificarSolicitud } = await import("./notificaciones.server");
+      await notificarSolicitud({
+        id: String(row.id), fecha: String(row.fecha), nombre: data.nombre, negocio: data.negocio, correo: data.correo.toLowerCase(),
+        whatsapp: data.whatsapp, giro: data.giro, sucursales: data.sucursales, registro_ventas: data.registro_ventas,
+        preocupaciones: data.preocupaciones, detalle: data.detalle, idioma: data.idioma, texto,
+      });
+    } catch (e) {
+      console.error("notificaciones", e);
+    }
+
     return { ok: true as const, id: row.id, fecha: row.fecha, texto };
   });
