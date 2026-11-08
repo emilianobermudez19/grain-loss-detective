@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Grain Consulting app
+- Diagnostic submissions go through `enviarDiagnostico` server fn (validation, honeypot, 3/day per email limit, AI prediagnosis) — keeps AI calls and admin writes server-side.
+- `/admin` uses inline login and RLS via `has_role(admin)`; the first account created becomes admin via DB trigger.
+- PDFs are generated client-side with jsPDF (`src/lib/pdf.ts`) from the stored prediagnosis text.

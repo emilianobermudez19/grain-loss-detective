@@ -135,7 +135,7 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
 
       {paso === "listo" && res && (
         <div className="grid gap-4">
-          <h3 className="text-xl font-semibold">Listo. Te enviamos tu prediagnóstico a {c.correo}.</h3>
+          <h3 className="text-xl font-semibold">Listo. Tu prediagnóstico está listo, {c.nombre.split(" ")[0]}.</h3>
           <p className="text-muted-foreground">Te contactamos en máximo 2 días hábiles.</p>
           {res.texto ? (
             <>
