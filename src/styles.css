@@ -138,8 +138,28 @@
 .dotted-leader { flex: 1; border-bottom: 2px dotted var(--color-border); margin: 0 .5rem; transform: translateY(-.35em); }
 @keyframes ticket-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .ticket-line { opacity: 0; animation: ticket-in .5s ease forwards; }
+/* Reveal on scroll */
+.reveal { opacity: .25; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal-in { opacity: 1; transform: none; }
+/* "Tu pedido" lines */
+@keyframes pedido-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.pedido-in { animation: pedido-in .35s ease both; }
+/* Ticket paper: torn edge at the bottom */
+.ticket-paper { position: relative; }
+.ticket-paper::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px; background: radial-gradient(circle at 6px -2px, transparent 6px, var(--color-card) 6.5px) 0 0 / 12px 8px repeat-x; }
+/* Data sources marquee */
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; gap: .75rem; width: max-content; animation: marquee 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+/* Node lines that draw themselves */
+.draw-line { stroke-dasharray: 140; stroke-dashoffset: 140; animation: draw 1.2s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ticket-line { animation: none; opacity: 1; }
+  .reveal { opacity: 1; transform: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+  .draw-line { stroke-dashoffset: 0; }
   * { transition-duration: 0s !important; animation-duration: 0s !important; }
 }

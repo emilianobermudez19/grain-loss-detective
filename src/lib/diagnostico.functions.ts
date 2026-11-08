@@ -14,6 +14,7 @@ const schema = z.object({
   acepta: z.literal(true),
   website: z.string().max(0).optional().default(""), // honeypot
   startedAt: z.number(),
+  idioma: z.enum(["es", "en"]).optional().default("es"),
 });
 
 const SYSTEM = `Eres consultor senior de Grain Consulting, especialista en operación y rentabilidad de restaurantes y franquicias en México. Con SOLO las respuestas del cliente, redacta un prediagnóstico en español de México, cálido, directo y profesional, de máximo una página, con esta estructura:
@@ -24,6 +25,15 @@ const SYSTEM = `Eres consultor senior de Grain Consulting, especialista en opera
 5) Siguiente paso: una llamada de 20 minutos.
 Reglas: no inventes cifras, porcentajes ni montos de su negocio; no prometas resultados; si falta información, dilo como pregunta para la llamada; no menciones que eres una IA en el cuerpo del texto.
 Formato: texto plano. Usa como encabezados exactamente "1) Lo que entendemos de tu negocio", "2) Dónde probablemente se está yendo el dinero", "3) Qué mediríamos primero", "4) Qué recibirías en el diagnóstico de 30 días", "5) Siguiente paso". Sin markdown, sin asteriscos, sin saludo ni firma.`;
+
+const SYSTEM_EN = `You are a senior consultant at Grain Consulting, a specialist in restaurant and franchise operations and profitability. Using ONLY the client's answers, write a pre-diagnosis in clear, warm, direct and professional English, one page at most, with this structure:
+1) What we understand about your business (2-3 lines from their answers).
+2) Where the money is probably going (2-3 likely leaks based on their concerns, each with why it usually happens).
+3) What we would measure first and with which data (based on how they track sales).
+4) What you would get in the 30-day diagnosis.
+5) Next step: a 20-minute call.
+Rules: do not invent figures, percentages or amounts about their business; do not promise results; if information is missing, phrase it as a question for the call; do not mention that you are an AI in the body of the text.
+Format: plain text. Use exactly these headings: "1) What we understand about your business", "2) Where the money is probably going", "3) What we would measure first", "4) What you would get in the 30-day diagnosis", "5) Next step". No markdown, no asterisks, no greeting or signature.`;
 
 export const enviarDiagnostico = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => schema.parse(d))
@@ -61,7 +71,7 @@ export const enviarDiagnostico = createServerFn({ method: "POST" })
       const { generateResponse } = await import("@lovable.dev/ai-gateway");
       const res = await generateResponse({
         model: "openai/gpt-6-astra",
-        instructions: SYSTEM,
+        instructions: data.idioma === "en" ? SYSTEM_EN : SYSTEM,
         input: `Respuestas del cliente:
 Nombre: ${data.nombre}
 Negocio: ${data.negocio}
