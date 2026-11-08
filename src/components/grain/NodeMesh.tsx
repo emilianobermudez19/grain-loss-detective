@@ -61,7 +61,7 @@ export function NodeMesh({ pulse = 0, dark = false, className = "" }: { pulse?: 
       const active = pts.filter((p) => p.a > 0.3);
       ctx.strokeStyle = green;
       for (let i = 0; i < active.length; i++) for (let k = i + 1; k < active.length; k++) {
-        const p = active[i], q = active[k];
+        const p = active[i]!, q = active[k]!;
         if (Math.hypot(p.x - q.x, p.y - q.y) <= gap * 1.5) {
           ctx.globalAlpha = Math.min(p.a, q.a) * 0.6;
           ctx.lineWidth = 1;

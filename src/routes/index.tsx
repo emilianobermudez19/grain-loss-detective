@@ -267,7 +267,7 @@ function Calculadora() {
               <Input id="s" type="number" min={1} max={500} value={suc} onChange={(e) => setSuc(Math.max(1, Number(e.target.value) || 1))} /></div>
             <div className="grid gap-3">
               <Label>¿Qué porcentaje crees que se tira o se pierde? <span className="font-bold text-primary">{pct}%</span></Label>
-              <Slider value={[pct]} min={1} max={20} step={0.5} onValueChange={([v]) => setPct(v)} aria-label="Porcentaje de pérdida" />
+              <Slider value={[pct]} min={1} max={20} step={0.5} onValueChange={([v]) => setPct(v ?? 5)} aria-label="Porcentaje de pérdida" />
             </div>
           </div>
         </div>
