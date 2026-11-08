@@ -24,7 +24,7 @@ function Aviso() {
         <h1 className="text-3xl font-bold">Aviso de privacidad</h1>
         <p className="text-sm text-muted-foreground">Texto base para revisión. Última actualización: {new Date().toLocaleDateString("es-MX")}.</p>
         <h2>1. Responsable</h2>
-        <p>[Razón social de Grain Consulting], con domicilio en [domicilio], es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y su Reglamento.</p>
+        <p>Emiliano Bermúdez Varela, quien opera bajo el nombre comercial Grain Consulting, con domicilio en [domicilio], es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y su Reglamento.</p>
         <h2>2. Datos que recabamos</h2>
         <ul className="list-disc pl-6"><li>Identificación y contacto: nombre, nombre del negocio, correo electrónico y WhatsApp.</li><li>Datos del negocio: giro, número de sucursales, forma de registrar ventas y preocupaciones operativas.</li></ul>
         <p>No recabamos datos personales sensibles.</p>

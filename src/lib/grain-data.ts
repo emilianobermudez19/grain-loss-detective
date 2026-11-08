@@ -4,12 +4,12 @@ import type { Bi, Lang } from "./i18n";
 // EDITABLE: datos del negocio. Cambia esto antes de publicar.
 // ─────────────────────────────────────────────────────────────
 
-/** Contact details: [PONER LOS REALES] */
+/** Contact details (cambiar el correo cuando haya dominio propio). */
 export const CONTACT = {
-  email: "hola@grainconsulting.mx",
-  whatsapp: "5215500000000",
-  whatsappLabel: "+52 55 0000 0000",
-  founder: "[Tu nombre]",
+  email: "bermudez.v.emiliano@gmail.com",
+  whatsapp: "525587930040",
+  whatsappLabel: "+52 55 8793 0040",
+  founder: "Emiliano Bermúdez",
 };
 
 /** Lugares de piloto que quedan este mes (se muestra en la franja del hero y en el cierre). */
