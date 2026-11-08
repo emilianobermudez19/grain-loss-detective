@@ -33,3 +33,6 @@ use the editor.
 - Diagnostic submissions go through `enviarDiagnostico` server fn (validation, honeypot, 3/day per email limit, AI prediagnosis) — keeps AI calls and admin writes server-side.
 - `/admin` uses inline login and RLS via `has_role(admin)`; the first account created becomes admin via DB trigger.
 - PDFs are generated client-side with jsPDF (`src/lib/pdf.ts`) from the stored prediagnosis text.
+- Editable business settings (contact, prices, pilots, email delay, Cal.com link, site URL) live in `src/lib/grain-data.ts`.
+- All copy is bilingual through `useT()` from `src/lib/i18n.tsx`; legal pages stay in Spanish.
+- After a request, `src/lib/notificaciones.server.ts` schedules the client email with Resend, notifies Grain and posts the row to the Google Sheet (Apps Script in `docs/google-sheets-webhook.gs`). Secrets: `RESEND_API_KEY`, `RESEND_FROM`, `SHEETS_WEBHOOK_URL`.

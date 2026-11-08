@@ -1,7 +1,8 @@
 import { CONTACT } from "./grain-data";
 import { SEAL_DARK, SEAL_GREEN } from "@/components/grain/Logo";
 
-export async function crearPdfPrediagnostico(p: { negocio: string; fecha: string; texto: string }) {
+export async function crearPdfPrediagnostico(p: { negocio: string; fecha: string; texto: string; idioma?: "es" | "en" }) {
+  const en = p.idioma === "en";
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "pt", format: "letter" });
   const W = doc.internal.pageSize.getWidth();
@@ -23,9 +24,9 @@ export async function crearPdfPrediagnostico(p: { negocio: string; fecha: string
   doc.setDrawColor(207, 225, 214); doc.line(M, 100, W - M, 100);
 
   doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.setTextColor(31, 79, 60);
-  doc.text(`Prediagnóstico para ${p.negocio}`, M, 132, { maxWidth: W - 2 * M });
+  doc.text(en ? `Pre-diagnosis for ${p.negocio}` : `Prediagnóstico para ${p.negocio}`, M, 132, { maxWidth: W - 2 * M });
   doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(110, 110, 110);
-  doc.text(new Date(p.fecha).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }), M, 150);
+  doc.text(new Date(p.fecha).toLocaleDateString(en ? "en-US" : "es-MX", { day: "numeric", month: "long", year: "numeric" }), M, 150);
 
   let y = 178;
   const pageBreak = (need: number) => { if (y + need > H - 110) { doc.addPage(); y = 60; } };
@@ -44,7 +45,7 @@ export async function crearPdfPrediagnostico(p: { negocio: string; fecha: string
   y += 18;
   doc.setDrawColor(47, 122, 92); doc.line(M, y, M + 140, y); y += 16;
   doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(46, 49, 54);
-  doc.text(`${CONTACT.founder} · Fundador, Grain Consulting`, M, y); y += 14;
+  doc.text(`${CONTACT.founder} · ${en ? "Founder" : "Fundador"}, Grain Consulting`, M, y); y += 14;
   doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
   doc.text(`${CONTACT.email} · ${CONTACT.whatsappLabel}`, M, y);
 
@@ -53,7 +54,7 @@ export async function crearPdfPrediagnostico(p: { negocio: string; fecha: string
     doc.setPage(i);
     doc.setFontSize(7.5); doc.setTextColor(130, 130, 130);
     doc.text(
-      doc.splitTextToSize("Prediagnóstico preliminar elaborado con apoyo de herramientas de IA a partir de tus respuestas. El diagnóstico completo se hace con tus datos reales.", W - 2 * M),
+      doc.splitTextToSize(en ? "Preliminary pre-diagnosis prepared with the help of AI tools from your answers. The full diagnosis is done with your real data." : "Prediagnóstico preliminar elaborado con apoyo de herramientas de IA a partir de tus respuestas. El diagnóstico completo se hace con tus datos reales.", W - 2 * M),
       M, H - 36,
     );
   }

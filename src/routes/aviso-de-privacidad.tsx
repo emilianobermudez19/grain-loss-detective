@@ -1,6 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Nav, Footer } from "@/components/grain/SiteChrome";
-import { CONTACT } from "@/lib/grain-data";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { LegalPage } from "@/components/grain/LegalPage";
+import { CONTACT, RESPONSABLE } from "@/lib/grain-data";
 
 export const Route = createFileRoute("/aviso-de-privacidad")({
   head: () => ({
@@ -18,28 +18,61 @@ export const Route = createFileRoute("/aviso-de-privacidad")({
 
 function Aviso() {
   return (
-    <div>
-      <Nav />
-      <main className="mx-auto max-w-3xl px-4 pt-28 pb-20 leading-relaxed [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_p]:mt-3 [&_li]:mt-1">
-        <h1 className="text-3xl font-bold">Aviso de privacidad</h1>
-        <p className="text-sm text-muted-foreground">Texto base para revisión. Última actualización: {new Date().toLocaleDateString("es-MX")}.</p>
-        <h2>1. Responsable</h2>
-        <p>[Razón social de Grain Consulting], con domicilio en [domicilio], es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y su Reglamento.</p>
-        <h2>2. Datos que recabamos</h2>
-        <ul className="list-disc pl-6"><li>Identificación y contacto: nombre, nombre del negocio, correo electrónico y WhatsApp.</li><li>Datos del negocio: giro, número de sucursales, forma de registrar ventas y preocupaciones operativas.</li></ul>
-        <p>No recabamos datos personales sensibles.</p>
-        <h2>3. Finalidades</h2>
-        <p>Primarias: elaborar tu prediagnóstico, contactarte para darle seguimiento y, en su caso, prestarte nuestros servicios. Secundarias: enviarte información sobre nuestros servicios. Puedes negarte a las secundarias escribiendo a {CONTACT.email}.</p>
-        <h2>4. Uso de herramientas tecnológicas</h2>
-        <p>Para preparar tu prediagnóstico preliminar usamos herramientas de inteligencia artificial que procesan únicamente las respuestas que nos das en el formulario.</p>
-        <h2>5. Transferencias</h2>
-        <p>No transferimos tus datos a terceros salvo a proveedores que nos dan servicios de alojamiento y procesamiento, obligados a mantener su confidencialidad, o cuando lo exija la ley.</p>
-        <h2>6. Derechos ARCO</h2>
-        <p>Puedes acceder, rectificar, cancelar u oponerte al tratamiento de tus datos, así como revocar tu consentimiento, enviando una solicitud a {CONTACT.email} con tu nombre, el derecho que deseas ejercer y una copia de tu identificación. Responderemos en un plazo máximo de 20 días hábiles.</p>
-        <h2>7. Cambios</h2>
-        <p>Cualquier cambio a este aviso se publicará en esta página.</p>
-      </main>
-      <Footer />
-    </div>
+    <LegalPage title="Aviso de privacidad integral">
+      <h2>1. Responsable</h2>
+      <p>{RESPONSABLE.nombre}, quien opera bajo el nombre comercial Grain Consulting (en adelante, “Grain”), con domicilio en {RESPONSABLE.domicilio}, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), su Reglamento y demás normativa aplicable. Para cualquier asunto relacionado con tus datos puedes escribir a {CONTACT.email}.</p>
+
+      <h2>2. Datos personales que recabamos</h2>
+      <ul>
+        <li><strong>Identificación y contacto:</strong> nombre, nombre del negocio, correo electrónico y, si lo das, número de WhatsApp.</li>
+        <li><strong>Información del negocio:</strong> giro, número de sucursales, forma de registrar ventas, preocupaciones operativas y los comentarios que escribas en el formulario.</li>
+        <li><strong>Datos de navegación:</strong> si aceptas las cookies de medición, datos técnicos como páginas visitadas, tipo de dispositivo, ubicación aproximada y acciones en el sitio. Consulta la <Link to="/politica-de-cookies" className="text-primary underline">política de cookies</Link>.</li>
+        <li><strong>Información operativa de clientes:</strong> si contratas un servicio, los datos de ventas, compras, inventario, merma y reseñas que compartas. Esta información es del negocio y se trata bajo un acuerdo de confidencialidad.</li>
+      </ul>
+      <p>No solicitamos datos personales sensibles. Te pedimos no compartir en el formulario datos personales de tus clientes o empleados.</p>
+
+      <h2>3. Finalidades</h2>
+      <p><strong>Finalidades primarias</strong>, necesarias para atender tu solicitud:</p>
+      <ul>
+        <li>Elaborar y enviarte tu prediagnóstico y tu comanda de resultados.</li>
+        <li>Contactarte por correo, teléfono o WhatsApp para dar seguimiento a tu solicitud y agendar llamadas.</li>
+        <li>Prestarte los servicios que contrates, facturarlos y cumplir obligaciones legales.</li>
+      </ul>
+      <p><strong>Finalidades secundarias</strong>, que no son necesarias para el servicio:</p>
+      <ul>
+        <li>Enviarte información sobre nuevos servicios, contenidos o eventos de Grain.</li>
+        <li>Medir el uso del sitio para mejorarlo.</li>
+      </ul>
+      <p>Si no quieres que usemos tus datos para las finalidades secundarias, escríbenos a {CONTACT.email}. Negarte no afecta la atención de tu solicitud.</p>
+
+      <h2>4. Uso de inteligencia artificial</h2>
+      <p>Para preparar tu prediagnóstico preliminar usamos herramientas de inteligencia artificial que procesan únicamente las respuestas que das en el formulario. El resultado es orientativo y lo revisa una persona de Grain antes de cualquier recomendación formal. No usamos tus datos para entrenar modelos propios.</p>
+
+      <h2>5. Transferencias y encargados</h2>
+      <p>No vendemos ni compartimos tus datos con terceros para fines propios de ellos. Para operar el sitio y el servicio nos apoyamos en proveedores que tratan datos por nuestra cuenta (encargados), obligados a mantener su confidencialidad, algunos con servidores fuera de México:</p>
+      <ul>
+        <li>Alojamiento del sitio y base de datos.</li>
+        <li>Proveedores de inteligencia artificial para generar el prediagnóstico.</li>
+        <li>Servicio de envío de correos electrónicos.</li>
+        <li>Herramientas de hojas de cálculo y productividad para dar seguimiento a solicitudes.</li>
+        <li>Herramientas de medición del sitio, solo si aceptas las cookies correspondientes.</li>
+      </ul>
+      <p>Podremos comunicar tus datos sin tu consentimiento en los casos que prevé el artículo 37 de la LFPDPPP, por ejemplo, cuando lo requiera una autoridad competente.</p>
+
+      <h2>6. Conservación</h2>
+      <p>Conservamos los datos de solicitudes que no se convierten en servicio hasta por 24 meses y después los eliminamos. Los datos de clientes se conservan mientras dure la relación y el tiempo que exijan las leyes fiscales y mercantiles.</p>
+
+      <h2>7. Derechos ARCO y revocación</h2>
+      <p>Puedes acceder, rectificar, cancelar u oponerte al tratamiento de tus datos (derechos ARCO), así como revocar tu consentimiento o limitar su uso, enviando una solicitud a {CONTACT.email} con: tu nombre y un medio para responderte; una copia de tu identificación o la de tu representante; la descripción clara de los datos y del derecho que quieres ejercer; y cualquier documento que ayude a localizarlos. Te responderemos en un máximo de 20 días hábiles y, si procede, la haremos efectiva dentro de los 15 días hábiles siguientes.</p>
+
+      <h2>8. Seguridad</h2>
+      <p>Aplicamos medidas administrativas, técnicas y físicas razonables para proteger tus datos: acceso restringido, conexiones cifradas y proveedores con estándares de seguridad reconocidos.</p>
+
+      <h2>9. Cookies</h2>
+      <p>Usamos cookies y tecnologías similares. Las de medición solo se activan si las aceptas. Más detalle en la <Link to="/politica-de-cookies" className="text-primary underline">política de cookies</Link>.</p>
+
+      <h2>10. Cambios a este aviso</h2>
+      <p>Cualquier cambio a este aviso se publicará en esta página con su fecha de actualización.</p>
+    </LegalPage>
   );
 }
