@@ -189,7 +189,7 @@ function Index() {
                 ["¿Cuánto cuesta?", "El primer mes es un piloto y el precio siguiente se acuerda antes de empezar."],
                 ["¿Y si no encuentran nada?", "Te lo decimos con claridad y con los números que lo respaldan. También es información valiosa para tu negocio."],
               ].map(([q, a]) => (
-                <AccordionItem key={q} value={q}><AccordionTrigger className="text-left text-base">{q}</AccordionTrigger><AccordionContent className="text-muted-foreground">{a}</AccordionContent></AccordionItem>
+                <AccordionItem key={q} value={q ?? ""}><AccordionTrigger className="text-left text-base">{q}</AccordionTrigger><AccordionContent className="text-muted-foreground">{a}</AccordionContent></AccordionItem>
               ))}
             </Accordion>
           </div>
