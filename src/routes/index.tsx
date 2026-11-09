@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +10,8 @@ import { Nav, Footer, WhatsAppFab } from "@/components/grain/SiteChrome";
 import { Diagnostico } from "@/components/grain/Diagnostico";
 import { Ticket } from "@/components/grain/Ticket";
 import { CountUp, Reveal, useInView } from "@/components/grain/Motion";
-import { DOLORES, EJEMPLO, PILOTOS, PRECIOS, SITE_URL, type DolorId } from "@/lib/grain-data";
+import { DOLORES, EJEMPLO, PILOTOS, PRECIOS, SECTORES, SITE_URL, type DolorId } from "@/lib/grain-data";
+import { DatosProtegidos } from "@/components/grain/DatosProtegidos";
 import { useMoney, useT, type Bi } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 import { Check, Compass, Eye, Handshake, ShieldCheck } from "lucide-react";
@@ -144,6 +145,7 @@ function Index() {
         <Carta onPedir={irADiagnostico} />
         <Fuentes />
         <Demo />
+        <DatosProtegidos />
 
         {/* Diagnóstico */}
         <section id="diagnostico" className="relative overflow-hidden py-20">
@@ -159,9 +161,16 @@ function Index() {
         <section className="border-y border-border bg-paper py-16">
           <div className="mx-auto max-w-6xl px-4">
             <h2 className="text-2xl font-bold sm:text-3xl">{t({ es: "La especialidad es restaurantes. La carta tiene más.", en: "Restaurants are our specialty. The menu has more." })}</h2>
-            <ul className="mt-6 flex flex-wrap gap-3">
-              {([["Retail", "Retail"], ["Distribución", "Distribution"], ["Hoteles", "Hotels"], ["Servicios", "Services"], ["E-commerce", "E-commerce"]] as const).map(([es, en]) => (
-                <li key={es} className="rounded-md bg-card px-4 py-2 shadow-sm">{t({ es, en })}</li>
+            <p className="mt-2 max-w-2xl text-muted-foreground">{t({ es: "El mismo método funciona donde haya inventario, márgenes y varias sucursales.", en: "The same method works wherever there is inventory, margins and several locations." })}</p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {SECTORES.map((s) => (
+                <li key={s.slug}>
+                  <Link to="/sectores/$giro" params={{ giro: s.slug }} className="group flex h-full flex-col rounded-xl bg-card p-5 ring-1 ring-border transition-all hover:-translate-y-0.5 hover:ring-primary">
+                    <span className="font-display text-lg font-semibold">{t(s.nombre)}</span>
+                    <span className="mt-1 text-sm text-muted-foreground">{s.dolores.slice(0, 2).map((d) => t(d.fuga)).join(" · ")}</span>
+                    <span className="mt-3 text-sm font-semibold text-primary">{t({ es: "Ver cómo lo medimos →", en: "See how we measure it →" })}</span>
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>

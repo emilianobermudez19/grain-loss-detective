@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Nav, Footer } from "./SiteChrome";
 import { useT } from "@/lib/i18n";
 
-export const LEGAL_UPDATED = "8 de noviembre de 2026";
+export const LEGAL_UPDATED = "9 de noviembre de 2026";
 
 /** Shared layout for the legal pages (written in Spanish, under Mexican law). */
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {

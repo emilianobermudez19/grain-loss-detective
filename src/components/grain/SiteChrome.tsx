@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { Logo } from "./Logo";
-import { CONTACT, waLink } from "@/lib/grain-data";
+import { CONTACT, SECTORES, waLink } from "@/lib/grain-data";
 import { useLang, useT } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 
@@ -51,11 +51,18 @@ export function Footer() {
   const t = useT();
   return (
     <footer className="bg-deep text-deep-foreground">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div><Logo inverted /><p className="mt-4 text-sm opacity-80">{t({ es: "Lo hacemos con BIOS, nuestra plataforma de datos.", en: "Powered by BIOS, our data platform." })}</p></div>
         <div className="text-sm"><p className="font-semibold">{t({ es: "Contacto", en: "Contact" })}</p>
           <p className="mt-2"><a className="underline-offset-4 hover:underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
           <p className="mt-1"><a className="underline-offset-4 hover:underline" href={waLink(t(waMsg))} onClick={() => track("clic_whatsapp", { lugar: "footer" })}>WhatsApp {CONTACT.whatsappLabel}</a></p></div>
+        <div className="grid content-start gap-1 text-sm">
+          <p className="font-semibold">{t({ es: "Sectores", en: "Sectors" })}</p>
+          <Link to="/" className="mt-1 underline-offset-4 hover:underline">{t({ es: "Restaurantes y franquicias", en: "Restaurants and franchises" })}</Link>
+          {SECTORES.map((s) => (
+            <Link key={s.slug} to="/sectores/$giro" params={{ giro: s.slug }} className="underline-offset-4 hover:underline">{t(s.nombre)}</Link>
+          ))}
+        </div>
         <div className="grid content-start gap-1 text-sm">
           <p className="font-semibold">Legal</p>
           <Link to="/aviso-de-privacidad" className="mt-1 underline-offset-4 hover:underline">{t({ es: "Aviso de privacidad", en: "Privacy notice" })}</Link>
