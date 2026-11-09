@@ -60,7 +60,8 @@ function Aviso() {
       <p>Podremos comunicar tus datos sin tu consentimiento en los casos que prevé el artículo 37 de la LFPDPPP, por ejemplo, cuando lo requiera una autoridad competente.</p>
 
       <h2>6. Conservación</h2>
-      <p>Conservamos los datos de solicitudes que no se convierten en servicio hasta por 24 meses y después los eliminamos. Los datos de clientes se conservan mientras dure la relación y el tiempo que exijan las leyes fiscales y mercantiles.</p>
+      <p>Conservamos los datos de solicitudes que no se convierten en servicio hasta por 24 meses y después los eliminamos. Los datos de clientes se conservan mientras dure la relación y el tiempo que exijan las leyes fiscales y mercantiles. Al terminar un servicio, borramos los archivos operativos del cliente cuando nos lo pida, salvo lo que la ley nos obligue a guardar.</p>
+      <p>Con la información operativa de varios clientes podemos elaborar estadísticas del sector (por ejemplo, la merma promedio por giro). Solo publicamos promedios o rangos anónimos de al menos 5 negocios, sin nombres ni datos que permitan identificar a ninguno.</p>
 
       <h2>7. Derechos ARCO y revocación</h2>
       <p>Puedes acceder, rectificar, cancelar u oponerte al tratamiento de tus datos (derechos ARCO), así como revocar tu consentimiento o limitar su uso, enviando una solicitud a {CONTACT.email} con: tu nombre y un medio para responderte; una copia de tu identificación o la de tu representante; la descripción clara de los datos y del derecho que quieres ejercer; y cualquier documento que ayude a localizarlos. Te responderemos en un máximo de 20 días hábiles y, si procede, la haremos efectiva dentro de los 15 días hábiles siguientes.</p>

@@ -117,6 +117,128 @@ export const DOLORES: { id: DolorId; titulo: Bi; fuga: Bi; solucion: Bi; recibes
   },
 ];
 
+// ─────────────────────────────────────────────────────────────
+// Otros sectores: una página por giro en /sectores/<slug>
+// ─────────────────────────────────────────────────────────────
+export type Sector = {
+  slug: string;
+  nombre: Bi;
+  titulo: Bi;
+  intro: Bi;
+  dolores: { fuga: Bi; problema: Bi; recibes: Bi }[];
+  datos: Bi[];
+  ticket: { label: Bi; monto?: number; texto?: Bi }[];
+  total: { label: Bi; monto: number };
+};
+
+export const SECTORES: Sector[] = [
+  {
+    slug: "retail",
+    nombre: { es: "Retail", en: "Retail" },
+    titulo: { es: "Cuánto dinero pierde tu tienda y dónde.", en: "How much money your store loses, and where." },
+    intro: {
+      es: "En una cadena de tiendas el dinero se va en inventario que no cuadra, producto que no se mueve y sucursales que venden distinto con el mismo surtido. Lo medimos con lo que ya registra tu punto de venta.",
+      en: "In a store chain, money leaks through inventory that doesn't match, stock that doesn't move and locations that sell differently with the same assortment. We measure it with what your POS already records.",
+    },
+    dolores: [
+      { fuga: { es: "Inventario que no cuadra", en: "Inventory that doesn't match" }, problema: { es: "Lo que dice el sistema no es lo que hay en el anaquel.", en: "What the system says isn't what's on the shelf." }, recibes: { es: "Diferencias en pesos por tienda y categoría, y dónde se concentran.", en: "Gaps in money by store and category, and where they concentrate." } },
+      { fuga: { es: "Producto sin rotar", en: "Slow-moving stock" }, problema: { es: "Capital detenido en mercancía que lleva meses sin venderse.", en: "Cash tied up in goods that haven't sold in months." }, recibes: { es: "Lista de productos a liquidar o dejar de comprar, con el dinero que liberas.", en: "Products to clear or stop buying, with the cash you free up." } },
+      { fuga: { es: "Margen por producto", en: "Margin per product" }, problema: { es: "Se vende mucho de lo que menos deja.", en: "You sell a lot of what earns least." }, recibes: { es: "Margen real por producto y categoría, y qué ajustar de precio o surtido.", en: "Real margin by product and category, and what to reprice or drop." } },
+      { fuga: { es: "Tiendas que rinden distinto", en: "Stores that perform differently" }, problema: { es: "Mismo surtido, resultados muy diferentes.", en: "Same assortment, very different results." }, recibes: { es: "Qué hace distinta a la tienda que rinde menos.", en: "What sets the weaker store apart." } },
+    ],
+    datos: [
+      { es: "Ventas por producto y tienda (punto de venta o Excel)", en: "Sales by product and store (POS or spreadsheets)" },
+      { es: "Compras o facturas XML del SAT", en: "Purchases or supplier invoices" },
+      { es: "Conteos de inventario o ajustes", en: "Stock counts or adjustments" },
+    ],
+    ticket: [
+      { label: { es: "Inventario que no cuadra, Tienda 3", en: "Inventory gap, Store 3" }, monto: 38000 },
+      { label: { es: "Margen bajo, categoría bebidas", en: "Low margin, beverages" }, monto: 26000 },
+      { label: { es: "Capital en producto sin rotar", en: "Cash in slow stock" }, monto: 120000 },
+    ],
+    total: { label: { es: "Recuperable al mes", en: "Recoverable per month" }, monto: 64000 },
+  },
+  {
+    slug: "distribucion",
+    nombre: { es: "Distribución", en: "Distribution" },
+    titulo: { es: "Cuánto dinero pierde tu distribuidora y dónde.", en: "How much money your distribution business loses, and where." },
+    intro: {
+      es: "En distribución el dinero se va entre caducidades, devoluciones, rutas caras y clientes que compran mucho pero dejan poco. Cruzamos ventas, inventario y entregas para ponerle número.",
+      en: "In distribution, money slips away through expiries, returns, costly routes and customers who buy a lot but leave little. We cross sales, inventory and deliveries to put a number on it.",
+    },
+    dolores: [
+      { fuga: { es: "Caducidad y merma en almacén", en: "Expiry and warehouse loss" }, problema: { es: "Producto que vence antes de salir.", en: "Product that expires before it ships." }, recibes: { es: "Merma en pesos por producto y almacén, y cuánto comprar.", en: "Loss in money by product and warehouse, and how much to buy." } },
+      { fuga: { es: "Clientes poco rentables", en: "Unprofitable customers" }, problema: { es: "Descuentos, devoluciones y entregas que se comen el margen.", en: "Discounts, returns and deliveries eat the margin." }, recibes: { es: "Margen real por cliente y qué condiciones renegociar.", en: "Real margin per customer and which terms to renegotiate." } },
+      { fuga: { es: "Devoluciones", en: "Returns" }, problema: { es: "Se regresan productos sin que nadie sepa por qué.", en: "Products come back and nobody knows why." }, recibes: { es: "Devoluciones por causa, cliente y ruta, en pesos.", en: "Returns by cause, customer and route, in money." } },
+      { fuga: { es: "Costo por entrega", en: "Cost per delivery" }, problema: { es: "Rutas que cuestan más de lo que venden.", en: "Routes that cost more than they sell." }, recibes: { es: "Costo y venta por ruta, y cuáles ajustar.", en: "Cost and sales per route, and which to adjust." } },
+    ],
+    datos: [
+      { es: "Ventas por cliente y producto", en: "Sales by customer and product" },
+      { es: "Inventario, entradas y salidas de almacén", en: "Inventory and warehouse movements" },
+      { es: "Devoluciones y notas de crédito", en: "Returns and credit notes" },
+      { es: "Rutas o entregas (aunque sea en Excel)", en: "Routes or deliveries (even in a spreadsheet)" },
+    ],
+    ticket: [
+      { label: { es: "Caducidad en almacén", en: "Warehouse expiry" }, monto: 52000 },
+      { label: { es: "Devoluciones sin causa registrada", en: "Returns with no recorded cause" }, monto: 31000 },
+      { label: { es: "Clientes con margen negativo", en: "Customers with negative margin" }, texto: { es: "7", en: "7" } },
+    ],
+    total: { label: { es: "Recuperable al mes", en: "Recoverable per month" }, monto: 83000 },
+  },
+  {
+    slug: "hoteles",
+    nombre: { es: "Hoteles", en: "Hotels" },
+    titulo: { es: "Cuánto dinero pierde tu hotel y dónde.", en: "How much money your hotel loses, and where." },
+    intro: {
+      es: "En un hotel las fugas están en alimentos y bebidas, en insumos por habitación y en lo que los huéspedes se quejan en sus reseñas. Las medimos por área y te decimos qué ajustar.",
+      en: "In a hotel, the leaks are in food and beverage, in supplies per room and in what guests complain about in reviews. We measure them by area and tell you what to adjust.",
+    },
+    dolores: [
+      { fuga: { es: "Merma en alimentos y bebidas", en: "Food and beverage waste" }, problema: { es: "Buffets y room service que preparan de más.", en: "Buffets and room service that over-prepare." }, recibes: { es: "Merma en pesos por servicio y cuánto preparar según ocupación.", en: "Waste in money by service and how much to prep by occupancy." } },
+      { fuga: { es: "Insumos por habitación", en: "Supplies per room" }, problema: { es: "Amenidades y blancos que se consumen de más.", en: "Amenities and linens consumed beyond need." }, recibes: { es: "Consumo por habitación ocupada y dónde se dispara.", en: "Use per occupied room and where it spikes." } },
+      { fuga: { es: "Voz del huésped", en: "Guest voice" }, problema: { es: "Las mismas quejas se repiten y bajan la calificación.", en: "The same complaints repeat and pull the rating down." }, recibes: { es: "Quejas más repetidas por tema y qué te cuestan.", en: "Most repeated complaints by topic and what they cost you." } },
+    ],
+    datos: [
+      { es: "Ventas de alimentos y bebidas", en: "Food and beverage sales" },
+      { es: "Compras de insumos y amenidades", en: "Supply and amenity purchases" },
+      { es: "Ocupación diaria", en: "Daily occupancy" },
+      { es: "Reseñas públicas (las juntamos nosotros)", en: "Public reviews (we collect them)" },
+    ],
+    ticket: [
+      { label: { es: "Merma de buffet", en: "Buffet waste" }, monto: 46000 },
+      { label: { es: "Amenidades de más", en: "Excess amenities" }, monto: 12000 },
+      { label: { es: "Quejas de limpieza", en: "Cleaning complaints" }, texto: { es: "23% de reseñas", en: "23% of reviews" } },
+    ],
+    total: { label: { es: "Recuperable al mes", en: "Recoverable per month" }, monto: 58000 },
+  },
+  {
+    slug: "ecommerce",
+    nombre: { es: "E-commerce", en: "E-commerce" },
+    titulo: { es: "Cuánto dinero pierde tu tienda en línea y dónde.", en: "How much money your online store loses, and where." },
+    intro: {
+      es: "En e-commerce un producto que se vende bien puede dejar pérdida después de envíos, comisiones y devoluciones. Calculamos el margen real por producto y canal.",
+      en: "In e-commerce, a best-seller can lose money after shipping, fees and returns. We calculate real margin by product and channel.",
+    },
+    dolores: [
+      { fuga: { es: "Margen real por producto", en: "Real margin per product" }, problema: { es: "Envío, comisión del marketplace y publicidad se comen la ganancia.", en: "Shipping, marketplace fees and ads eat the profit." }, recibes: { es: "Margen después de todo, por producto y canal.", en: "Margin after everything, by product and channel." } },
+      { fuga: { es: "Devoluciones", en: "Returns" }, problema: { es: "Productos que regresan una y otra vez.", en: "Products that keep coming back." }, recibes: { es: "Devoluciones por producto y causa, en pesos.", en: "Returns by product and cause, in money." } },
+      { fuga: { es: "Inventario sin rotar", en: "Slow-moving stock" }, problema: { es: "Capital detenido en almacén o en fulfillment.", en: "Cash stuck in a warehouse or fulfillment center." }, recibes: { es: "Qué liquidar y qué dejar de reabastecer.", en: "What to clear and what to stop restocking." } },
+    ],
+    datos: [
+      { es: "Pedidos de tu tienda o marketplace", en: "Orders from your store or marketplace" },
+      { es: "Costos de producto y envío", en: "Product and shipping costs" },
+      { es: "Comisiones y gasto en publicidad", en: "Fees and ad spend" },
+      { es: "Devoluciones", en: "Returns" },
+    ],
+    ticket: [
+      { label: { es: "Productos con margen negativo", en: "Products with negative margin" }, texto: { es: "14", en: "14" } },
+      { label: { es: "Devoluciones evitables", en: "Avoidable returns" }, monto: 27000 },
+      { label: { es: "Publicidad en productos sin margen", en: "Ads on no-margin products" }, monto: 18000 },
+    ],
+    total: { label: { es: "Recuperable al mes", en: "Recoverable per month" }, monto: 45000 },
+  },
+];
+
 /** Options keep a Spanish `value` (what we store) and a bilingual label. */
 export type Opcion = { value: string; label: Bi };
 const op = (es: string, en: string): Opcion => ({ value: es, label: { es, en } });
