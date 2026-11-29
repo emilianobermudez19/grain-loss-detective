@@ -8,7 +8,7 @@
  *    - Ejecutar como: Yo.
  *    - Quién tiene acceso: Cualquier persona.
  * 4. Autoriza los permisos y copia la URL que termina en /exec.
- * 5. En Lovable → Secrets, crea SHEETS_WEBHOOK_URL con esa URL.
+ * 5. En Vercel → Environment Variables, crea SHEETS_WEBHOOK_URL con esa URL.
  *
  * Las columnas siguen el orden de la hoja: Fecha de alta, Negocio, Giro, Sucursales, Contacto, Puesto,
  * Cómo lo conozco, WhatsApp, Correo, Origen, Estado, Próximo paso, Fecha próximo paso, Precio acordado, Notas.

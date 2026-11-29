@@ -1,38 +1,36 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+# Grain Consulting app
 
-## What Lovable manages
+Proyecto propio (TanStack Start + React + Vite + Supabase). No depende de
+ningún generador ni plataforma de código: el código es la única fuente de
+verdad.
 
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
+## Reglas
 
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `add_connector` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
+- **Historial de git.** No reescribas el historial publicado: nada de
+  force-push, ni rebase/amend/squash de commits que ya están en `main`.
+  Mantén `main` siempre en estado funcional.
+- **Base de datos.** No agregues ni edites `supabase/migrations/` ni
+  `drizzle/` a mano sin avisar: el esquema se cambia con una migración
+  nueva y se revisa antes de aplicarla. La tabla `diagnosticos` y
+  `user_roles` ya existen en Supabase; no las recrees.
+- **Archivos generados.** No edites a mano un archivo cuya cabecera diga
+  que es generado automáticamente (`src/routeTree.gen.ts`, tipos de
+  Supabase, etc.): se regeneran con el build.
+- **Secretos.** Nunca pongas valores secretos en el repo. Van en variables
+  de entorno (local: `.env`, nunca commiteado; producción: Vercel →
+  Environment Variables). Las llamadas con llaves de servidor quedan del
+  lado del servidor, nunca en el código del navegador.
+- **IA.** La prediagnosis es 100% basada en reglas
+  (`src/lib/diagnostico.functions.ts`, `prediagnosticoReglas`), sin modelo
+  ni gateway externo. Si algún día se agrega IA opcional, será vía
+  `OPENAI_API_KEY` y debe seguir funcionando sin ella.
 
-## Grain Consulting app
-- Diagnostic submissions go through `enviarDiagnostico` server fn (validation, honeypot, 3/day per email limit, AI prediagnosis) — keeps AI calls and admin writes server-side.
+## Cómo funciona
+
+- Diagnostic submissions go through `enviarDiagnostico` server fn (validation, honeypot, 3/day per email limit, prediagnosis por reglas) — keeps AI calls and admin writes server-side.
 - `/admin` uses inline login and RLS via `has_role(admin)`; the first account created becomes admin via DB trigger.
 - PDFs are generated client-side with jsPDF (`src/lib/pdf.ts`) from the stored prediagnosis text.
 - Editable business settings (contact, prices, pilots, email delay, Cal.com link, site URL) live in `src/lib/grain-data.ts`.
 - All copy is bilingual through `useT()` from `src/lib/i18n.tsx`; legal pages stay in Spanish.
 - After a request, `src/lib/notificaciones.server.ts` schedules the client email with Resend, notifies Grain and posts the row to the Google Sheet (Apps Script in `docs/google-sheets-webhook.gs`). Secrets: `RESEND_API_KEY`, `RESEND_FROM`, `SHEETS_WEBHOOK_URL`.
+- Deploy: Vercel, proyecto `grain-loss-detective`, preset TanStack Start. Variables de entorno en Vercel: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `RESEND_FROM`, `SHEETS_WEBHOOK_URL`.

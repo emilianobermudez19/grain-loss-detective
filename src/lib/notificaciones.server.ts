@@ -4,7 +4,7 @@
  *  2. Immediate email to Grain with the new lead.
  *  3. A new row in the Google Sheet of prospects (Apps Script web app, see docs/google-sheets-webhook.gs).
  *
- * Secrets (set them in Lovable → Secrets; nothing runs if they are missing):
+ * Secrets (en Vercel → Environment Variables; nada corre si faltan):
  *   RESEND_API_KEY      API key from resend.com
  *   RESEND_FROM         Sender, e.g. "Grain Consulting <hola@tudominio.mx>" (needs a verified domain in Resend).
  *                       Without it we use Resend's test sender, which only delivers to the Resend account owner.

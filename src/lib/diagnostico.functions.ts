@@ -1,5 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import {
+  DOLORES,
+  GIROS,
+  REGISTROS,
+  SUCURSALES,
+  USA_IA,
+  labelOf,
+  recomendacion,
+  type DolorId,
+} from "./grain-data";
 
 const schema = z.object({
   nombre: z.string().trim().min(2).max(100),
@@ -31,7 +41,24 @@ const schemaPreview = z.object({
   idioma: z.enum(["es", "en"]).optional().default("es"),
 });
 
-async function llamarIA(d: {
+// El formulario envía las preocupaciones como títulos en español
+// ("Se pierde dinero y no sé dónde"); aquí se mapean de vuelta a sus ids.
+function doloresDesdePreocupaciones(preocupaciones: string[]): DolorId[] {
+  return DOLORES.filter((d) => preocupaciones.includes(d.titulo.es)).map((d) => d.id);
+}
+
+/**
+ * Prediagnóstico 100% basado en reglas, a partir de SOLO las respuestas del
+ * cliente. No usa ningún modelo de IA ni servicio externo: no inventa cifras,
+ * no promete resultados ni fechas, y lo que falta lo deja como pregunta para
+ * la llamada de diagnóstico a fondo.
+ *
+ * TODO: AI opcional futura vía OPENAI_API_KEY, no Lovable. Si algún día se
+ * agrega un modelo, debe respetar las mismas reglas anti-alucine de aquí
+ * (solo respuestas del cliente, máximo una página, sin cifras inventadas,
+ * sin prometer resultados) y seguir funcionando sin llave de IA.
+ */
+function prediagnosticoReglas(d: {
   giro: string;
   sucursales: string;
   registro_ventas: string;
@@ -40,85 +67,51 @@ async function llamarIA(d: {
   preocupaciones: string[];
   detalle?: string;
   idioma?: string;
-}) {
-  try {
-    const { generateResponse } = await import("@lovable.dev/ai-gateway");
-    const res = await generateResponse({
-      model: "openai/gpt-6-astra",
-      instructions: d.idioma === "en" ? SYSTEM_EN : SYSTEM,
-      input: `Respuestas del cliente:
-Giro: ${d.giro}
-Tamaño (sucursales / personas): ${d.sucursales}
-Cómo registra sus ventas y conversaciones: ${d.registro_ventas}
-¿Ya usan IA o chatbot?: ${d.usa_ia || "No indicó"}
-¿Qué proceso duele más?: ${d.proceso_dolor || "No indicó"}
-Qué le preocupa: ${d.preocupaciones.join(", ") || "No indicó"}
-Comentario libre: ${d.detalle || "Sin comentario"}`,
-    });
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const out = (res as any).output as Array<{ type: string; content?: Array<{ type: string; text?: string }> }>;
-    return (out ?? [])
-      .flatMap((o) => (o.type === "message" ? (o.content ?? []) : []))
-      .filter((c) => c.type === "output_text")
-      .map((c) => c.text ?? "")
-      .join("\n")
-      .trim();
-  } catch (e) {
-    console.error("prediagnostico IA", e);
-    return "";
-  }
+}): string {
+  const lang = d.idioma === "en" ? "en" : "es";
+  const dolores = doloresDesdePreocupaciones(d.preocupaciones);
+  const lineasRec = recomendacion(
+    {
+      giro: d.giro,
+      sucursales: d.sucursales,
+      registro: d.registro_ventas,
+      dolores,
+      ...(d.usa_ia ? { usa_ia: d.usa_ia } : {}),
+      ...(d.proceso_dolor ? { proceso_dolor: d.proceso_dolor } : {}),
+    },
+    lang,
+  );
+  const L = (es: string, en: string) => (lang === "es" ? es : en);
+  const t = (bi: { es: string; en: string }) => (lang === "es" ? bi.es : bi.en);
+
+  return [
+    `1) ${L("Lo que entendemos de tu negocio", "What we understand about your business")}`,
+    `- ${labelOf(GIROS, d.giro, lang)} · ${labelOf(SUCURSALES, d.sucursales, lang)} · ${labelOf(REGISTROS, d.registro_ventas, lang)} · IA: ${labelOf(USA_IA, d.usa_ia || "", lang)}.`,
+    ...(d.detalle ? [`- ${L("Comentario del dueño", "Owner's note")}: ${d.detalle}`] : []),
+    "",
+    `2) ${L("Dónde probablemente se está yendo el dinero o clientes", "Where the money or clients are probably slipping away")}`,
+    ...dolores.map((id) => {
+      const dd = DOLORES.find((x) => x.id === id);
+      return `- ${t(dd?.fuga || { es: id, en: id })}: ${t(dd?.solucion || { es: "", en: "" })}`;
+    }),
+    "",
+    `3) ${L("Qué mediríamos primero", "What we would measure first")}`,
+    `- ${lineasRec[0] || L("Auditoría inicial con tus registros reales", "Initial audit with your real records")}`,
+    "",
+    `4) ${L("Qué recibirías en el diagnóstico a fondo", "What you would receive in the deep diagnosis")}`,
+    `- ${L("Cada número trazado a su fuente, 3 acciones concretas y reglas claras donde la persona decide.", "Every figure traced to its source, 3 concrete actions, and clear rules where people decide.")}`,
+    "",
+    `5) ${L("Siguiente paso", "Next step")}`,
+    `- ${L("Llamada de 20 minutos de diagnóstico a fondo gratis con Emiliano Bermúdez.", "A free 20-minute deep diagnosis call with Emiliano Bermúdez.")}`,
+  ].join("\n");
 }
 
 export const generarPrediagnosticoTexto = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => schemaPreview.parse(d))
   .handler(async ({ data }) => {
-    const texto = await llamarIA(data);
+    const texto = prediagnosticoReglas(data);
     return { ok: true as const, texto };
   });
-
-const SYSTEM = `Eres consultor senior de Grain Consulting, consultoría de datos, IA y auditoría en México. Primero entendemos los datos y procesos reales de un negocio antes de venderle IA. Con SOLO las respuestas del cliente, redacta un prediagnóstico en español de México, cálido, directo, en lenguaje de dueño (sin jerga como dashboard, KPI, data lake, neurosimbólica, neurosymbolic ni LLM), de máximo una página.
-
-Ramifica el contenido según el perfil del cliente:
-- Si es restaurante, cafetería, franquicia de alimentos o bar: enfócate en fuga en pesos (merma por insumo, porciones, margen por platillo, faltantes y comparación entre sucursales).
-- Si es PYME y YA usa IA o chatbot (o le preocupa su IA): enfócate en Auditoría de IA de 1 semana con sus conversaciones reales — dónde se equivoca, inventa o promete lo que no puede, qué regla le falta y qué le cuesta.
-- Si le preocupa la seguridad o gobernanza de su IA: enfócate en qué datos entran y salen de su IA, quién tiene acceso, qué se guarda y qué pasa cuando falla (auditoría y control operativo de procesos, NO pentesting ni SOC 2).
-- Si es PYME y NO usa IA o no sabe: enfócate en qué integrar primero (empezando por el proceso que más duele: servicio al cliente, luego ventas, luego RH, nunca toda la empresa el día 1) y con qué datos arrancar.
-
-Usa esta estructura:
-1) Lo que entendemos de tu negocio (2-3 líneas con sus respuestas).
-2) Dónde probablemente se está yendo el dinero o qué está fallando (2-3 puntos concretos según su perfil y respuestas).
-3) Qué mediríamos primero y con qué datos (según cómo registra hoy sus ventas y conversaciones).
-4) Qué recibirías en el diagnóstico a fondo (números trazados a su fuente, 3 acciones concretas y reglas claras donde la persona decide).
-5) Siguiente paso: llamada de 20 minutos de diagnóstico a fondo gratis con Emiliano.
-
-Reglas estrictas anti-alucine:
-- No inventes cifras, porcentajes ni montos de su negocio.
-- No prometas resultados ni fechas exactas.
-- Si falta información, dilo como pregunta para la llamada.
-- No menciones que eres una IA en el cuerpo del texto.
-- Formato: texto plano. Usa como encabezados exactamente "1) Lo que entendemos de tu negocio", "2) Dónde probablemente se está yendo el dinero", "3) Qué mediríamos primero", "4) Qué recibirías en el diagnóstico a fondo", "5) Siguiente paso". Sin markdown, sin asteriscos, sin saludo ni firma.`;
-
-const SYSTEM_EN = `You are a senior consultant at Grain Consulting, a data, AI and audit consultancy in Mexico. We understand a business's real data and processes before selling AI. Using ONLY the client's answers, write a pre-diagnosis in clear, warm, direct, owner-friendly English (no jargon like dashboard, KPI, data lake, neurosymbolic or LLM), one page at most.
-
-Branch the content based on the client's profile:
-- If it is a restaurant, coffee shop, food franchise or bar: focus on money leaks in pesos (waste, margin per dish, shortfalls, comparing locations, customer retention).
-- If it is an SMB and ALREADY uses AI or a chatbot (or is worried about AI replies): focus on a 1-week AI Audit on real chats — where it errs, invents or overpromises, what clear rule is missing, and what each error costs.
-- If concerned about AI safety or governance: focus on what data enters/leaves the AI, who has access, what is stored, and failure protocols (operational audit and process control, NOT pentesting or SOC 2).
-- If it is an SMB and does NOT use AI or is not sure: focus on what to integrate first (starting with the most painful process: customer service, then sales, then HR, never the whole company on day 1) and with which data.
-
-Use this structure:
-1) What we understand about your business (2-3 lines from their answers).
-2) Where the money is probably going or what is failing (2-3 concrete points based on their profile and answers).
-3) What we would measure first and with which data (based on how they track operations or conversations today).
-4) What you would receive in the deep diagnosis (numbers traced to their source, 3 concrete actions, and clear rules where humans decide).
-5) Next step: free 20-minute deep diagnosis call with Emiliano.
-
-Strict anti-hallucination rules:
-- Do not invent figures, percentages or amounts about their business.
-- Do not promise magic results or exact dates.
-- If information is missing, phrase it as a question for the call.
-- Do not mention that you are an AI in the body of the text.
-- Format: plain text. Use exactly these headings: "1) What we understand about your business", "2) Where the money is probably going", "3) What we would measure first", "4) What you would receive in the deep diagnosis", "5) Next step". No markdown, no asterisks, no greeting or signature.`;
 
 export const enviarDiagnostico = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => schema.parse(d))
@@ -152,9 +145,11 @@ export const enviarDiagnostico = createServerFn({ method: "POST" })
       return { ok: false as const, error: "No pudimos guardar tu solicitud. Inténtalo de nuevo." };
     }
 
+    // El texto llega ya generado en el paso anterior; si viene vacío se
+    // reconstruye con las mismas reglas (sin IA, sin servicio externo).
     let texto = data.prediagnostico_texto?.trim() || "";
     if (!texto) {
-      texto = await llamarIA(data);
+      texto = prediagnosticoReglas(data);
     }
     if (texto) await supabaseAdmin.from("diagnosticos").update({ prediagnostico_texto: texto }).eq("id", row.id);
 
