@@ -10,18 +10,22 @@ import { Nav, Footer, WhatsAppFab } from "@/components/grain/SiteChrome";
 import { Diagnostico } from "@/components/grain/Diagnostico";
 import { Ticket } from "@/components/grain/Ticket";
 import { CountUp, Reveal, useInView } from "@/components/grain/Motion";
-import { DOLORES, EJEMPLO, EJEMPLO_PYME, PILOTOS, PRECIOS, SITE_URL, type DolorId } from "@/lib/grain-data";
+import { DOLORES, EJEMPLO, EJEMPLO_PYME, PILOTOS, SERVICIOS_CARTA, SITE_URL, type DolorId } from "@/lib/grain-data";
 import { useMoney, useT, type Bi } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
-import { Check, Compass, Eye, Handshake, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Compass, Eye, Handshake, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Grain Consulting · Cuánto dinero pierde tu negocio y dónde" },
-      { name: "description", content: "Medimos merma, porciones, margen por platillo, faltantes y lo que dicen tus clientes, y te decimos qué hacer, en pesos. Especialistas en restaurantes y franquicias." },
+      {
+        name: "description",
+        content:
+          "Entendemos tus datos y tus procesos antes de venderte IA. Auditamos dónde pierdes dinero y clientes, y te ayudamos a recuperarlo, con cada número trazado a su fuente.",
+      },
       { property: "og:title", content: "Grain Consulting · Directo al punto" },
-      { property: "og:description", content: "Cuánto dinero pierde tu negocio y dónde. Pide tu diagnóstico." },
+      { property: "og:description", content: "Entendemos tus datos y tus procesos antes de venderte IA." },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "es_MX" },
       { property: "og:locale:alternate", content: "en_US" },
@@ -37,11 +41,20 @@ const Eyebrow = ({ children, light = false }: { children: React.ReactNode; light
   <p className={`text-xs font-semibold uppercase tracking-[0.25em] ${light ? "text-secondary" : "text-primary"}`}>{children}</p>
 );
 
+const C = {
+  g: "var(--color-primary)", // #2F7A5C
+  ink: "var(--color-foreground)", // #2E3136
+  light: "var(--color-secondary)", // #CFE1D6
+  line: "var(--color-border)",
+  card: "var(--color-card)",
+  muted: "var(--color-muted-foreground)",
+};
+
 function Index() {
   const t = useT();
-  const [elegidos, setElegidos] = useState<DolorId[]>(["merma"]);
+  const [elegidos, setElegidos] = useState<DolorId[]>(["dinero"]);
   const [pulse, setPulse] = useState(0);
-  const [preset, setPreset] = useState<DolorId[]>(["merma"]);
+  const [preset, setPreset] = useState<DolorId[]>(["dinero"]);
 
   const toggle = (id: DolorId) => {
     setElegidos((e) => {
@@ -51,6 +64,7 @@ function Index() {
     });
     setPulse((p) => p + 1);
   };
+
   const irADiagnostico = (ids: DolorId[]) => {
     setPreset([...ids]);
     document.getElementById("diagnostico")?.scrollIntoView({ behavior: "smooth" });
@@ -68,23 +82,43 @@ function Index() {
           <div className="relative mx-auto max-w-6xl px-4">
             <Eyebrow>{t({ es: "La barra", en: "The bar" })}</Eyebrow>
             <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "¿Qué te duele hoy?", en: "What hurts today?" })}</h2>
-            <p className="mt-2 max-w-xl text-muted-foreground">{t({ es: "Elige uno o varios. Te preparamos tu pedido.", en: "Pick one or more. We'll prepare your order." })}</p>
+            <p className="mt-2 max-w-xl text-muted-foreground">
+              {t({
+                es: "Escuchamos antes de recetar. Elige uno o varios dolores y preparamos tu diagnóstico.",
+                en: "We listen before prescribing. Pick one or more issues and we'll prepare your diagnosis.",
+              })}
+            </p>
             <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px]">
               <div className="grid gap-3 sm:grid-cols-2">
                 {DOLORES.map((d) => {
                   const on = elegidos.includes(d.id);
                   return (
-                    <button key={d.id} onClick={() => toggle(d.id)} aria-pressed={on}
-                      className={`group rounded-xl border-2 p-5 text-left transition-all hover:-translate-y-0.5 ${on ? "border-primary bg-card shadow-md" : "border-border bg-card/80 hover:border-primary/60"}`}>
+                    <button
+                      key={d.id}
+                      onClick={() => toggle(d.id)}
+                      aria-pressed={on}
+                      className={`group rounded-xl border-2 p-5 text-left transition-all hover:-translate-y-0.5 ${
+                        on ? "border-primary bg-card shadow-md" : "border-border bg-card/80 hover:border-primary/60"
+                      }`}
+                    >
                       <div className="flex items-start justify-between gap-3">
                         <span className="font-display text-lg font-semibold">{t(d.titulo)}</span>
-                        <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}>{on && <Check className="h-3.5 w-3.5" />}</span>
+                        <span
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
+                            on ? "border-primary bg-primary text-primary-foreground" : "border-border"
+                          }`}
+                        >
+                          {on && <Check className="h-3.5 w-3.5" />}
+                        </span>
                       </div>
-                      <p className="mt-2 text-sm text-muted-foreground">{t({ es: "Fuga", en: "Leak" })}: {t(d.fuga)}</p>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        {t({ es: "Fuga", en: "Leak" })}: {t(d.fuga)}
+                      </p>
                     </button>
                   );
                 })}
               </div>
+
               <aside className="h-fit rounded-xl border border-dashed border-primary/50 bg-card p-6 lg:sticky lg:top-24" aria-live="polite">
                 <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{t({ es: "Tu pedido", en: "Your order" })}</p>
                 {elegidos.length === 0 ? (
@@ -97,89 +131,94 @@ function Index() {
                       return (
                         <li key={id} className="pedido-in border-b border-dashed border-border pb-4 text-sm last:border-0">
                           <p className="font-semibold">{t(d.fuga)}</p>
-                          <p className="mt-1"><span className="text-muted-foreground">{t({ es: "Cómo la medimos:", en: "How we measure it:" })}</span> {t(d.solucion)}</p>
-                          <p className="mt-1"><span className="text-muted-foreground">{t({ es: "Qué recibes:", en: "What you get:" })}</span> {t(d.recibes)}</p>
-                          <p className="mt-1"><span className="text-muted-foreground">{t({ es: "Tiempo:", en: "Time:" })}</span> {t(d.tiempo)}</p>
+                          <p className="mt-1">
+                            <span className="text-muted-foreground">{t({ es: "Cómo la medimos:", en: "How we measure it:" })}</span> {t(d.solucion)}
+                          </p>
+                          <p className="mt-1">
+                            <span className="text-muted-foreground">{t({ es: "Qué recibes:", en: "What you get:" })}</span> {t(d.recibes)}
+                          </p>
+                          <p className="mt-1">
+                            <span className="text-muted-foreground">{t({ es: "Tiempo:", en: "Time:" })}</span> {t(d.tiempo)}
+                          </p>
                         </li>
                       );
                     })}
                   </ul>
                 )}
                 <Button className="mt-5 w-full" size="lg" disabled={!elegidos.length} onClick={() => irADiagnostico(elegidos)}>
-                  {t({ es: "Pedir mi diagnóstico", en: "Order my diagnosis" })}
+                  {t({ es: "Haz tu diagnóstico", en: "Get your diagnosis" })}
                 </Button>
               </aside>
             </div>
           </div>
         </section>
 
+        {/* POR INDUSTRIA, ATERRIZADO */}
+        <Industrias onPedir={irADiagnostico} />
+
+        {/* DOS CAMINOS */}
         <DosCaminos />
+
+        {/* CALCULADORA */}
         <Calculadora />
+
+        {/* POR QUÉ IMPORTA */}
         <PorQueImporta />
+
+        {/* ASÍ LEEMOS TU OPERACIÓN */}
         <ComoLeemos />
 
-        {/* Cómo trabajamos */}
-        <section id="como" className="py-20">
-          <div className="mx-auto max-w-6xl px-4">
-            <Eyebrow>{t({ es: "En preparación", en: "In preparation" })}</Eyebrow>
-            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "Cómo trabajamos", en: "How we work" })}</h2>
-            <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {([
-                [{ es: "Entender", en: "Understand" }, { es: "Cómo trabajan de verdad, con sus datos como estén.", en: "How you actually work, with your data as it is." }],
-                [{ es: "Auditar", en: "Audit" }, { es: "Decisiones, retorno y procesos, con evidencia trazada.", en: "Decisions, return and processes, with traced evidence." }],
-                [{ es: "Mejorar", en: "Improve" }, { es: "Reglas claras y 3 acciones concretas.", en: "Clear rules and 3 concrete actions." }],
-                [{ es: "Medir", en: "Measure" }, { es: "Una métrica base, medida cada semana por WhatsApp.", en: "One baseline metric, measured every week on WhatsApp." }],
-              ] as [Bi, Bi][]).map(([title, desc], i) => (
-                <li key={i}>
-                  <Reveal delay={i * 120} className="h-full rounded-xl border border-border bg-card p-6">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary font-display font-bold text-deep">{i + 1}</span>
-                    <p className="mt-4 font-display text-lg font-semibold">{t(title)}</p>
-                    <p className="mt-1 text-muted-foreground">{t(desc)}</p>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        {/* CÓMO TRABAJAMOS: Entender, Auditar, Mejorar, Medir */}
+        <ComoTrabajamos />
 
+        {/* PROMESA ANTI-ALUCINE */}
+        <PromesaAntiAlucine />
+
+        {/* NOSOTROS */}
         <Nosotros />
+
+        {/* LA CARTA */}
         <Carta onPedir={irADiagnostico} />
+
+        {/* FUENTES */}
         <Fuentes />
+
+        {/* ASÍ SE VE LO QUE RECIBES */}
         <Demo />
 
-        {/* Diagnóstico */}
+        {/* DIAGNÓSTICO */}
         <section id="diagnostico" className="relative overflow-hidden py-20">
           <div className="relative mx-auto max-w-5xl px-4">
             <Eyebrow>{t({ es: "Diagnóstico", en: "Diagnosis" })}</Eyebrow>
-            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "Pide tu diagnóstico", en: "Order your diagnosis" })}</h2>
-            <p className="mt-2 text-muted-foreground">{t({ es: "Dos minutos. Te imprimimos tu comanda al instante.", en: "Two minutes. We print your order ticket instantly." })}</p>
-            <div className="mt-8"><Diagnostico preset={preset} /></div>
-          </div>
-        </section>
-
-        {/* Otros sectores */}
-        <section className="border-y border-border bg-paper py-16">
-          <div className="mx-auto max-w-6xl px-4">
-            <h2 className="text-2xl font-bold sm:text-3xl">{t({ es: "La especialidad es restaurantes. La carta tiene más.", en: "Restaurants are our specialty. The menu has more." })}</h2>
-            <ul className="mt-6 flex flex-wrap gap-3">
-              {([["Retail", "Retail"], ["Distribución", "Distribution"], ["Hoteles", "Hotels"], ["Servicios", "Services"], ["E-commerce", "E-commerce"]] as const).map(([es, en]) => (
-                <li key={es} className="rounded-md bg-card px-4 py-2 shadow-sm">{t({ es, en })}</li>
-              ))}
-            </ul>
+            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "Pide tu prediagnóstico", en: "Request your pre-diagnosis" })}</h2>
+            <p className="mt-2 max-w-2xl text-muted-foreground">
+              {t({
+                es: "Tres minutos. Obtén tu prediagnóstico al instante y solicita tu diagnóstico a fondo gratis con Emiliano.",
+                en: "Three minutes. Get your instant pre-diagnosis and request your free deep diagnosis with Emiliano.",
+              })}
+            </p>
+            <div className="mt-8">
+              <Diagnostico preset={preset} />
+            </div>
           </div>
         </section>
 
         <Faq />
 
-        {/* Testimonios: [Testimonio pendiente] — oculto hasta que existan */}
-
         <section className="relative overflow-hidden bg-deep py-20 text-deep-foreground">
           <NodeMesh dark />
           <div className="relative mx-auto max-w-3xl px-4 text-center">
             <PilotosBadge dark />
-            <h2 className="mt-5 text-3xl font-bold sm:text-4xl">{t({ es: "Tu primer mes es un piloto.", en: "Your first month is a pilot." })}</h2>
-            <p className="mt-4 text-lg opacity-90">{t({ es: "Te decimos cuánto pierdes y dónde, y decides si seguimos.", en: "We tell you how much you lose and where, and you decide if we continue." })}</p>
-            <Button asChild size="lg" variant="secondary" className="mt-8"><a href="#diagnostico">{t({ es: "Haz tu diagnóstico", en: "Get your diagnosis" })}</a></Button>
+            <h2 className="mt-5 text-3xl font-bold sm:text-4xl">{t({ es: "Probar antes de servir.", en: "Test before serving." })}</h2>
+            <p className="mt-4 text-lg opacity-90">
+              {t({
+                es: "Empezamos con un diagnóstico a fondo gratis con tus datos reales. Te mostramos dónde pierdes dinero y clientes, y tú decides si seguimos.",
+                en: "We start with a free deep diagnosis on your real data. We show you where you lose money and customers, and you decide if we continue.",
+              })}
+            </p>
+            <Button asChild size="lg" variant="secondary" className="mt-8">
+              <a href="#diagnostico">{t({ es: "Haz tu diagnóstico", en: "Get your diagnosis" })}</a>
+            </Button>
           </div>
         </section>
       </main>
@@ -193,57 +232,254 @@ function PilotosBadge({ dark = false }: { dark?: boolean }) {
   const t = useT();
   const agotado = PILOTOS.quedan <= 0;
   return (
-    <p className={`inline-flex flex-wrap items-center justify-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium ${dark ? "bg-deep-foreground/10 text-deep-foreground" : "bg-secondary/70 text-deep"}`}>
+    <p
+      className={`inline-flex flex-wrap items-center justify-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium ${
+        dark ? "bg-deep-foreground/10 text-deep-foreground" : "bg-secondary/70 text-deep"
+      }`}
+    >
       <span className="flex gap-1" aria-hidden="true">
         {Array.from({ length: PILOTOS.total }, (_, i) => (
-          <span key={i} className={`h-2.5 w-2.5 rounded-full ${i < PILOTOS.quedan ? (dark ? "bg-secondary" : "bg-primary") : "bg-current opacity-25"}`} />
+          <span
+            key={i}
+            className={`h-2.5 w-2.5 rounded-full ${i < PILOTOS.quedan ? (dark ? "bg-secondary" : "bg-primary") : "bg-current opacity-25"}`}
+          />
         ))}
       </span>
       {agotado
-        ? t({ es: `Pilotos de ${PILOTOS.mes.es} completos. Pide tu lugar para el siguiente mes.`, en: `${PILOTOS.mes.en} pilots are full. Ask for a spot next month.` })
-        : t({ es: `Pilotos de ${PILOTOS.mes.es}: quedan ${PILOTOS.quedan} de ${PILOTOS.total} lugares`, en: `${PILOTOS.mes.en} pilots: ${PILOTOS.quedan} of ${PILOTOS.total} spots left` })}
+        ? t({
+            es: `Pilotos de ${PILOTOS.mes.es} completos. Pide tu lugar para el siguiente mes.`,
+            en: `${PILOTOS.mes.en} pilots are full. Ask for a spot next month.`,
+          })
+        : t({
+            es: `Pilotos de ${PILOTOS.mes.es}: quedan ${PILOTOS.quedan} de ${PILOTOS.total} lugares`,
+            en: `${PILOTOS.mes.en} pilots: ${PILOTOS.quedan} of ${PILOTOS.total} spots left`,
+          })}
     </p>
   );
 }
 
 function Hero() {
   const t = useT();
-  const money = useMoney();
   return (
     <section className="relative overflow-hidden pt-28 pb-20 sm:pt-36">
       <NodeMesh />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-[1.2fr_1fr]">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <h1 className="text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl">
-            {t({ es: "Directo al punto: cuánto dinero pierde tu negocio ", en: "Straight to the point: how much money your business loses " })}
+            {t({
+              es: "Directo al punto: cuánto dinero pierde tu negocio ",
+              en: "Straight to the point: how much money your business loses ",
+            })}
             <span className="text-primary">{t({ es: "y dónde.", en: "and where." })}</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             {t({
-              es: "Primero entendemos tus datos y tus procesos, antes de venderte IA. Te decimos cuánto pierdes, quién regresa y qué está fallando en servicio al cliente, en pesos y con cada número trazado a su fuente. Sin cambiar tu sistema.",
-              en: "First we understand your data and processes, before selling you AI. We tell you how much you lose, who comes back and what's failing in customer service, in pesos and with every number traced to its source. No system change.",
+              es: "Entendemos tus datos y tus procesos antes de venderte IA. Auditamos dónde pierdes dinero y clientes, y te ayudamos a recuperarlo, con cada número trazado a su fuente.",
+              en: "We understand your data and processes before selling you AI. We audit where you lose money and customers, and help you recover it, in pesos and with every number traced to its source.",
+            })}
+          </p>
+          <p className="mt-3 text-sm font-medium text-foreground">
+            {t({
+              es: "No vendemos software ni agentes autónomos. Somos asesores, capacitadores y Growth Partners.",
+              en: "We don't sell software or autonomous agents. We are advisors, trainers, and Growth Partners.",
             })}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg"><a href="#diagnostico">{t({ es: "Haz tu diagnóstico", en: "Get your diagnosis" })}</a></Button>
-            <Button asChild size="lg" variant="outline"><a href="#barra">{t({ es: "Elige qué te duele", en: "Pick what hurts" })}</a></Button>
+            <Button asChild size="lg">
+              <a href="#diagnostico">{t({ es: "Haz tu diagnóstico", en: "Get your diagnosis" })}</a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a href="#barra">{t({ es: "Cuéntanos qué te duele", en: "Tell us what hurts" })}</a>
+            </Button>
           </div>
-          <div className="mt-6"><PilotosBadge /></div>
+          <div className="mt-6">
+            <PilotosBadge />
+          </div>
         </div>
-        <figure className="mx-auto w-full max-w-sm">
-          <Ticket
-            className="rotate-1"
-            header={t({ es: "COMANDA · MESA 4", en: "ORDER · TABLE 4" })}
-            step={0.45}
-            rows={[
-              { kind: "item", label: t({ es: "Merma de más, Sur", en: "Extra waste, South" }), value: money(EJEMPLO.mermaDeMas) },
-              { kind: "item", label: t({ es: "Margen bajo, Arrachera", en: "Low margin, Steak" }), value: money(EJEMPLO.margenBajo) },
-              { kind: "sep" },
-              { kind: "total", label: t({ es: "Recuperable al mes", en: "Recoverable per month" }), value: `≈${money(EJEMPLO.recuperable)}` },
-            ]}
-          />
-          <figcaption className="mt-4 text-center text-xs text-muted-foreground">{t({ es: "Restaurante de ejemplo, 3 sucursales, datos ficticios", en: "Sample restaurant, 3 locations, fictional data" })}</figcaption>
+
+        <figure className="mx-auto w-full max-w-md">
+          <div className="overflow-hidden rounded-2xl border border-border bg-paper p-4 shadow-sm">
+            <img
+              src="/grain-auditoria-hero.webp"
+              alt={t({
+                es: "Auditoría de datos Grain Consulting: lupa sobre nodos, documentos y gráficas",
+                en: "Grain Consulting data audit: magnifying glass over nodes, documents and charts",
+              })}
+              className="h-auto w-full rounded-xl object-contain"
+              width={800}
+              height={600}
+            />
+          </div>
+          <figcaption className="mt-3 text-center text-xs text-muted-foreground">
+            {t({
+              es: "Cada número trazado a su fuente: notas, hojas de cálculo, chats o POS.",
+              en: "Every number traced to its source: notes, spreadsheets, chats or POS.",
+            })}
+          </figcaption>
         </figure>
+      </div>
+    </section>
+  );
+}
+
+function Industrias({ onPedir }: { onPedir: (ids: DolorId[]) => void }) {
+  const t = useT();
+  const industrias: {
+    id: string;
+    titulo: Bi;
+    dolor: Bi;
+    medimos: Bi;
+    cambia: Bi;
+    nota?: Bi;
+    dolores: DolorId[];
+    Ilus: () => React.ReactElement;
+  }[] = [
+    {
+      id: "restaurantes",
+      titulo: { es: "Restaurantes y franquicias", en: "Restaurants & franchises" },
+      dolor: {
+        es: "Merma no medida, porciones desiguales, margen desconocido por platillo y sucursales que rinden menos.",
+        en: "Unmeasured waste, uneven portions, unknown margin per dish, and underperforming branches.",
+      },
+      medimos: {
+        es: "Kilos y pesos que se tiran por insumo, costo real de receta contra venta y comparativo turno por turno.",
+        en: "Waste in pesos per ingredient, true recipe cost vs. sales, and shift-by-shift branch comparisons.",
+      },
+      cambia: {
+        es: "Compras ajustadas a la venta real del día, ajuste de precios o porciones y reglas para emparejar sucursales.",
+        en: "Purchases aligned to real daily sales, repricing or re-portioning, and rules to level up branches.",
+      },
+      dolores: ["dinero", "margen"],
+      Ilus: IlusIndustriaRestaurante,
+    },
+    {
+      id: "servicio",
+      titulo: { es: "Servicio al cliente", en: "Customer service" },
+      dolor: {
+        es: "Respuestas que fallan o prometen fuera de regla, quejas sin escalar y clientes que no regresan.",
+        en: "Replies that fail or overpromise, unescalated complaints, and customers who never return.",
+      },
+      medimos: {
+        es: "Conversaciones con errores reales, tiempos de respuesta y satisfacción (CSAT).",
+        en: "Chats with actual errors, response times, and customer satisfaction (CSAT).",
+      },
+      nota: {
+        es: "* El CSAT solo mide a los que contestan; por eso inferimos también a los que no contestan, desde todas las conversaciones.",
+        en: "* CSAT only measures those who respond; therefore we also infer silent dissatisfaction across all conversations.",
+      },
+      cambia: {
+        es: "Reglas claras de qué puede contestar tu IA, filtro automático para quejas críticas y menos devoluciones.",
+        en: "Clear rules on what AI can say, instant human handoff for critical complaints, and fewer refunds.",
+      },
+      dolores: ["chatbot", "clientes"],
+      Ilus: IlusIndustriaServicio,
+    },
+    {
+      id: "retail",
+      titulo: { es: "Retail y distribución", en: "Retail & distribution" },
+      dolor: {
+        es: "Faltantes de mercancía o caja, inventario que no cuadra entre almacén y piso, y tiendas desiguales.",
+        en: "Stock or cash shortfalls, inventory mismatches between warehouse and store, and uneven branches.",
+      },
+      medimos: {
+        es: "Cruce de ventas cobradas, entradas de proveedor y conteos físicos por sucursal y turno.",
+        en: "Cross-check of sales paid, supplier entries, and physical counts by store and shift.",
+      },
+      cambia: {
+        es: "Ubicación exacta de dónde se pierde producto o dinero y alertas semanales de desajuste.",
+        en: "Pinpoint where product or cash disappears and weekly mismatch alerts.",
+      },
+      dolores: ["dinero", "datos"],
+      Ilus: IlusIndustriaRetail,
+    },
+    {
+      id: "hoteles",
+      titulo: { es: "Hoteles y servicios", en: "Hotels & services" },
+      dolor: {
+        es: "Quejas repetidas que no se corrigen, cancelaciones de última hora y costos por cliente fuera de control.",
+        en: "Repeated unresolved complaints, last-minute cancellations, and uncontrolled costs per client.",
+      },
+      medimos: {
+        es: "Motivos de queja por área o turno, recurrencia de reservas y costo operativo por cliente atendido.",
+        en: "Complaint drivers by area or shift, booking recurrence, and operating cost per guest.",
+      },
+      cambia: {
+        es: "Corrección de los puntos de fricción que generan cancelaciones y claridad sobre la rentabilidad real.",
+        en: "Fixing friction points that drive cancellations and clear visibility of real service margins.",
+      },
+      dolores: ["clientes", "margen"],
+      Ilus: IlusIndustriaHoteles,
+    },
+    {
+      id: "ecommerce",
+      titulo: { es: "E-commerce", en: "E-commerce" },
+      dolor: {
+        es: "Carritos abandonados, devoluciones altas, malas reseñas y costos inflados por canal de venta.",
+        en: "Abandoned carts, high returns, negative reviews, and inflated costs per sales channel.",
+      },
+      medimos: {
+        es: "Tasa de devolución por producto, fallas en promesas de entrega y margen neto tras envíos y comisiones.",
+        en: "Return rate per product, broken delivery promises, and net margin after shipping and fees.",
+      },
+      cambia: {
+        es: "Reglas de inventario real, menos devoluciones por información confusa y rentabilidad limpia por canal.",
+        en: "Real-time stock rules, fewer returns from unclear info, and clean channel profitability.",
+      },
+      dolores: ["datos", "clientes"],
+      Ilus: IlusIndustriaEcommerce,
+    },
+  ];
+
+  return (
+    <section id="industrias" className="py-20">
+      <div className="mx-auto max-w-6xl px-4">
+        <Eyebrow>{t({ es: "Por industria", en: "By industry" })}</Eyebrow>
+        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
+          {t({ es: "Cómo ayuda Grain en tu industria", en: "How Grain helps in your industry" })}
+        </h2>
+        <p className="mt-2 max-w-2xl text-muted-foreground">
+          {t({
+            es: "Aterrizado a tu operación real, sin inventar casos ni prometer resultados mágicos.",
+            en: "Grounded in your real operation, without inventing cases or promising magic results.",
+          })}
+        </p>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {industrias.map((ind, i) => (
+            <Reveal key={ind.id} delay={i * 80} className="flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6">
+              <div>
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <h3 className="font-display text-xl font-bold">{t(ind.titulo)}</h3>
+                  <div className="h-12 w-12 shrink-0 rounded-xl bg-paper p-2">
+                    <ind.Ilus />
+                  </div>
+                </div>
+
+                <div className="grid gap-3 text-sm">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t({ es: "Dolor", en: "Pain" })}</p>
+                    <p className="mt-0.5">{t(ind.dolor)}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary">{t({ es: "Qué medimos", en: "What we measure" })}</p>
+                    <p className="mt-0.5">{t(ind.medimos)}</p>
+                    {ind.nota && <p className="mt-1 text-xs italic text-muted-foreground">{t(ind.nota)}</p>}
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-foreground">{t({ es: "Qué cambia", en: "What changes" })}</p>
+                    <p className="mt-0.5 text-muted-foreground">{t(ind.cambia)}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 border-t border-border pt-4">
+                <Button variant="outline" size="sm" className="w-full" onClick={() => onPedir(ind.dolores)}>
+                  {t({ es: "Pedir diagnóstico", en: "Request diagnosis" })} <ArrowRight className="ml-2 h-3.5 w-3.5" />
+                </Button>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -253,27 +489,29 @@ function DosCaminos() {
   const t = useT();
   const caminos: { titulo: Bi; desc: Bi; cta: Bi }[] = [
     {
-      titulo: { es: "Restaurantes", en: "Restaurants" },
+      titulo: { es: "Restaurantes y franquicias", en: "Restaurants & franchises" },
       desc: {
-        es: "Retención de clientes a 30, 60 y 90 días, quién es nuevo vs recurrente, satisfacción real, merma y margen por platillo.",
-        en: "Customer retention at 30, 60 and 90 days, new vs returning guests, real satisfaction, waste and margin per dish.",
+        es: "Merma por insumo, porciones reales, margen por platillo, comparación entre sucursales y retención de clientes.",
+        en: "Waste per ingredient, real portions, margin per dish, branch comparisons, and customer retention.",
       },
-      cta: { es: "Pedir diagnóstico", en: "Request diagnosis" },
+      cta: { es: "Haz tu diagnóstico", en: "Get your diagnosis" },
     },
     {
-      titulo: { es: "PYMEs", en: "SMBs" },
+      titulo: { es: "PYMEs en general", en: "SMBs in general" },
       desc: {
-        es: "Entrada por servicio al cliente. Auditoría de lo que tu IA o chatbot ya contesta, o qué integrar primero si aún no usas IA.",
-        en: "Starting with customer service. An audit of what your AI or chatbot already answers, or what to integrate first if you don't use AI yet.",
+        es: "Entrada por servicio al cliente, luego ventas, luego RH, luego toda la empresa. Nunca toda la empresa el día 1. Auditamos tu chatbot o te decimos qué ordenar primero.",
+        en: "Start with customer service, then sales, then HR, then the whole company. Never the whole company on day 1. We audit your chatbot or guide what to fix first.",
       },
-      cta: { es: "Pedir diagnóstico", en: "Request diagnosis" },
+      cta: { es: "Haz tu diagnóstico", en: "Get your diagnosis" },
     },
   ];
   return (
-    <section id="caminos" className="py-20">
+    <section id="caminos" className="bg-paper py-20">
       <div className="mx-auto max-w-6xl px-4">
         <Eyebrow>{t({ es: "Dos caminos", en: "Two paths" })}</Eyebrow>
-        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "No es lo mismo un restaurante que una PYME.", en: "A restaurant is not the same as an SMB." })}</h2>
+        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
+          {t({ es: "No es lo mismo un restaurante que una PYME.", en: "A restaurant is not the same as an SMB." })}
+        </h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {caminos.map((c, i) => (
             <Reveal key={i} delay={i * 120} className="flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 sm:p-8">
@@ -282,7 +520,9 @@ function DosCaminos() {
                 <p className="mt-3 text-muted-foreground">{t(c.desc)}</p>
               </div>
               <div className="mt-6">
-                <Button asChild><a href="#diagnostico">{t(c.cta)}</a></Button>
+                <Button asChild>
+                  <a href="#diagnostico">{t(c.cta)}</a>
+                </Button>
               </div>
             </Reveal>
           ))}
@@ -314,24 +554,68 @@ function Calculadora() {
         <div>
           <h2 className="text-3xl font-bold sm:text-4xl">{t({ es: "¿Cuánto se te puede estar yendo?", en: "How much could be slipping away?" })}</h2>
           <div className="mt-8 grid gap-5">
-            <div className="grid gap-1.5"><Label htmlFor="v">{t({ es: "Ventas mensuales por sucursal (MXN)", en: "Monthly sales per location (MXN)" })}</Label>
-              <Input id="v" inputMode="numeric" value={ventas.toLocaleString("es-MX")} onChange={(e) => { touch(); setVentas(Number(e.target.value.replace(/\D/g, "")) || 0); }} /></div>
-            <div className="grid gap-1.5"><Label htmlFor="s">{t({ es: "Número de sucursales", en: "Number of locations" })}</Label>
-              <Input id="s" type="number" min={1} max={500} value={suc} onChange={(e) => { touch(); setSuc(Math.max(1, Number(e.target.value) || 1)); }} /></div>
+            <div className="grid gap-1.5">
+              <Label htmlFor="v">{t({ es: "Ventas mensuales por sucursal (MXN)", en: "Monthly sales per location (MXN)" })}</Label>
+              <Input
+                id="v"
+                inputMode="numeric"
+                value={ventas.toLocaleString("es-MX")}
+                onChange={(e) => {
+                  touch();
+                  setVentas(Number(e.target.value.replace(/\D/g, "")) || 0);
+                }}
+              />
+            </div>
+            <div className="grid gap-1.5">
+              <Label htmlFor="s">{t({ es: "Número de sucursales", en: "Number of locations" })}</Label>
+              <Input
+                id="s"
+                type="number"
+                min={1}
+                max={500}
+                value={suc}
+                onChange={(e) => {
+                  touch();
+                  setSuc(Math.max(1, Number(e.target.value) || 1));
+                }}
+              />
+            </div>
             <div className="grid gap-3">
-              <Label>{t({ es: "¿Qué porcentaje crees que se tira o se pierde?", en: "What share do you think is wasted or lost?" })} <span className="font-bold text-primary">{pct}%</span></Label>
-              <Slider value={[pct]} min={1} max={20} step={0.5} onValueChange={([v]) => { touch(); setPct(v ?? 5); }} aria-label={t({ es: "Porcentaje de pérdida", en: "Loss percentage" })} />
+              <Label>
+                {t({ es: "¿Qué porcentaje crees que se tira o se pierde?", en: "What share do you think is wasted or lost?" })}{" "}
+                <span className="font-bold text-primary">{pct}%</span>
+              </Label>
+              <Slider
+                value={[pct]}
+                min={1}
+                max={20}
+                step={0.5}
+                onValueChange={([v]) => {
+                  touch();
+                  setPct(v ?? 5);
+                }}
+                aria-label={t({ es: "Porcentaje de pérdida", en: "Loss percentage" })}
+              />
             </div>
           </div>
         </div>
         <div className="rounded-2xl bg-secondary/50 p-6 sm:p-8">
           <p className="text-sm text-muted-foreground">{t({ es: "Pérdida estimada al mes", en: "Estimated loss per month" })}</p>
-          <p className="font-display text-4xl font-bold"><CountUp value={r.mes} format={money} /></p>
+          <p className="font-display text-4xl font-bold">
+            <CountUp value={r.mes} format={money} />
+          </p>
           <p className="mt-4 text-sm text-muted-foreground">{t({ es: "Pérdida estimada al año", en: "Estimated loss per year" })}</p>
-          <p className="font-display text-2xl font-semibold"><CountUp value={r.anio} format={money} /></p>
+          <p className="font-display text-2xl font-semibold">
+            <CountUp value={r.anio} format={money} />
+          </p>
           <div className="mt-6 rounded-xl bg-card p-5">
-            <p className="text-sm text-muted-foreground">{t({ es: "Si reduces esa pérdida 26%, podrías recuperar aprox.", en: "If you cut that loss by 26%, you could recover approx." })}</p>
-            <p className="font-display text-3xl font-bold text-primary"><CountUp value={r.recupera} format={money} /> <span className="text-base font-medium text-muted-foreground">{t({ es: "al mes", en: "per month" })}</span></p>
+            <p className="text-sm text-muted-foreground">
+              {t({ es: "Si reduces esa pérdida 26%, podrías recuperar aprox.", en: "If you cut that loss by 26%, you could recover approx." })}
+            </p>
+            <p className="font-display text-3xl font-bold text-primary">
+              <CountUp value={r.recupera} format={money} />{" "}
+              <span className="text-base font-medium text-muted-foreground">{t({ es: "al mes", en: "per month" })}</span>
+            </p>
           </div>
           <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
             {t({
@@ -355,16 +639,27 @@ function PorQueImporta() {
         <div className="mt-10 grid gap-8 sm:grid-cols-3">
           <div className="border-t border-secondary/40 pt-5">
             <p className="font-display text-4xl font-bold text-secondary">{t({ es: "2.4% a 6%", en: "2.4% to 6%" })}</p>
-            <p className="mt-3">{t({ es: "Utilidad típica de un restaurante. Cada peso que se tira sale de ahí.", en: "A restaurant's typical profit. Every dollar thrown away comes out of it." })}</p>
+            <p className="mt-3">
+              {t({
+                es: "Utilidad típica de un restaurante. Cada peso que se tira sale de ahí.",
+                en: "A restaurant's typical profit. Every peso thrown away comes out of it.",
+              })}
+            </p>
             <p className="mt-3 text-xs opacity-70">{t({ es: "Fuente: EY, referencia de EE. UU.", en: "Source: EY, US reference" })}</p>
           </div>
           <div className="border-t border-secondary/40 pt-5">
-            <p className="font-display text-4xl font-bold text-secondary">{t({ es: "Hasta ", en: "Up to " })}<CountUp value={40} format={pctFmt} /></p>
+            <p className="font-display text-4xl font-bold text-secondary">
+              {t({ es: "Hasta ", en: "Up to " })}
+              <CountUp value={40} format={pctFmt} />
+            </p>
             <p className="mt-3">{t({ es: "Alza de algunos insumos en 2026.", en: "Rise in some ingredient costs in 2026 (Mexico)." })}</p>
             <p className="mt-3 text-xs opacity-70">{t({ es: "Fuente: CANIRAC vía Expansión", en: "Source: CANIRAC via Expansión" })}</p>
           </div>
           <div className="border-t border-secondary/40 pt-5">
-            <p className="font-display text-4xl font-bold text-secondary">$<CountUp value={7} format={(n) => String(Math.round(n))} />{t({ es: " por cada $1", en: " for every $1" })}</p>
+            <p className="font-display text-4xl font-bold text-secondary">
+              $<CountUp value={7} format={(n) => String(Math.round(n))} />
+              {t({ es: " por cada $1", en: " for every $1" })}
+            </p>
             <p className="mt-3">{t({ es: "Lo que ahorraron restaurantes que midieron su desperdicio.", en: "What restaurants saved by measuring their waste." })}</p>
             <p className="mt-3 text-xs opacity-70">{t({ es: "Fuente: Champions 12.3", en: "Source: Champions 12.3" })}</p>
           </div>
@@ -378,9 +673,21 @@ function PorQueImporta() {
 function ComoLeemos() {
   const t = useT();
   const pasos: { titulo: Bi; texto: Bi; Ilus: () => React.ReactElement }[] = [
-    { titulo: { es: "Tus datos, como estén", en: "Your data, as it is" }, texto: { es: "Comandas, libretas, facturas, reseñas y exports del punto de venta.", en: "Order tickets, notebooks, invoices, reviews and POS exports." }, Ilus: IlusDatos },
-    { titulo: { es: "Los cruzamos", en: "We connect them" }, texto: { es: "Ventas contra compras contra lo que se tira. Ahí aparece la fuga.", en: "Sales vs purchases vs what's thrown away. That's where the leak shows up." }, Ilus: IlusCruce },
-    { titulo: { es: "Te decimos qué hacer", en: "We tell you what to do" }, texto: { es: "Un número en pesos y una acción concreta por sucursal.", en: "A number in money and one concrete action per location." }, Ilus: IlusDecision },
+    {
+      titulo: { es: "Tus datos, como estén", en: "Your data, as it is" },
+      texto: { es: "Comandas, libretas, facturas, reseñas, chats y exports del punto de venta.", en: "Order tickets, notebooks, invoices, reviews, chats and POS exports." },
+      Ilus: IlusDatos,
+    },
+    {
+      titulo: { es: "Los cruzamos", en: "We connect them" },
+      texto: { es: "Ventas contra compras contra lo que se tira o se promete mal. Ahí aparece la fuga.", en: "Sales vs purchases vs waste or wrong promises. That's where the leak shows up." },
+      Ilus: IlusCruce,
+    },
+    {
+      titulo: { es: "Reglas y acciones", en: "Rules and actions" },
+      texto: { es: "Un número trazado a su fuente y reglas claras donde tu equipo decide.", en: "A number traced to its source and clear rules where your team decides." },
+      Ilus: IlusDecision,
+    },
   ];
   return (
     <section className="py-20">
@@ -390,7 +697,9 @@ function ComoLeemos() {
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {pasos.map(({ titulo, texto, Ilus }, i) => (
             <Reveal key={i} delay={i * 140} className="overflow-hidden rounded-2xl border border-border bg-card">
-              <div className="aspect-[4/3] max-w-full bg-paper p-5"><Ilus /></div>
+              <div className="aspect-[4/3] max-w-full bg-paper p-5">
+                <Ilus />
+              </div>
               <div className="p-6">
                 <p className="font-display text-lg font-semibold">{t(titulo)}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{t(texto)}</p>
@@ -403,95 +712,146 @@ function ComoLeemos() {
   );
 }
 
-const C = { g: "var(--color-primary)", ink: "var(--color-foreground)", light: "var(--color-secondary)", line: "var(--color-border)", card: "var(--color-card)", muted: "var(--color-muted-foreground)" };
-
-function IlusDatos() {
+function ComoTrabajamos() {
+  const t = useT();
+  const etapas: { titulo: Bi; desc: Bi; Ilus: () => React.ReactElement }[] = [
+    {
+      titulo: { es: "1. Entender", en: "1. Understand" },
+      desc: {
+        es: "Qué datos tienes, dónde están y qué decisiones tomas a ciegas, sin cambiar tu sistema.",
+        en: "What data you have, where it sits, and what decisions you make blindly, without changing your system.",
+      },
+      Ilus: IlusEntender,
+    },
+    {
+      titulo: { es: "2. Auditar", en: "2. Audit" },
+      desc: {
+        es: "Dónde se pierde dinero, clientes y tiempo, con cada número trazado a su fuente, y dónde tu IA se equivoca o expone datos.",
+        en: "Where money, customers and time are lost, with every figure traced to its source, and where your AI errs or exposes data.",
+      },
+      Ilus: IlusAuditar,
+    },
+    {
+      titulo: { es: "3. Mejorar", en: "3. Improve" },
+      desc: {
+        es: "Reglas claras, 3 acciones concretas y capacitación al equipo para que el cambio se sostenga.",
+        en: "Clear rules, 3 concrete actions, and team training so the improvement sticks.",
+      },
+      Ilus: IlusMejorar,
+    },
+    {
+      titulo: { es: "4. Medir", en: "4. Measure" },
+      desc: {
+        es: "Una métrica base, revisada cada semana, para comprobar si de verdad se está recuperando dinero y clientes.",
+        en: "One baseline metric, reviewed every week, to verify if money and customers are truly being recovered.",
+      },
+      Ilus: IlusMedir,
+    },
+  ];
   return (
-    <svg viewBox="0 0 240 180" className="h-full w-full" aria-hidden="true">
-      <g transform="rotate(-6 70 90)">
-        <rect x="22" y="28" width="96" height="124" rx="4" fill={C.card} stroke={C.line} />
-        {[0, 1, 2, 3, 4, 5].map((i) => <line key={i} x1="32" x2={i % 2 ? 96 : 108} y1={48 + i * 16} y2={48 + i * 16} stroke={C.light} strokeWidth="5" strokeLinecap="round" />)}
-      </g>
-      <g transform="rotate(5 170 90)">
-        <rect x="120" y="22" width="90" height="70" rx="4" fill={C.card} stroke={C.line} />
-        {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={128 + c * 27} y={32 + r * 18} width="22" height="11" rx="2" fill={c === 0 ? C.light : C.line} />))}
-      </g>
-      <g transform="rotate(-3 170 140)">
-        <rect x="128" y="104" width="86" height="52" rx="10" fill={C.card} stroke={C.line} />
-        <text x="140" y="126" fontSize="11" fill={C.muted} fontFamily="ui-monospace, monospace">★★★☆☆</text>
-        <line x1="140" x2="200" y1="140" y2="140" stroke={C.light} strokeWidth="5" strokeLinecap="round" />
-      </g>
-    </svg>
+    <section id="como" className="bg-paper py-20">
+      <div className="mx-auto max-w-6xl px-4">
+        <Eyebrow>{t({ es: "En preparación", en: "In preparation" })}</Eyebrow>
+        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "Cómo trabajamos", en: "How we work" })}</h2>
+        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {etapas.map(({ titulo, desc, Ilus }, i) => (
+            <li key={i}>
+              <Reveal delay={i * 120} className="flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6">
+                <div>
+                  <div className="mb-5 h-24 w-full rounded-xl bg-paper p-3">
+                    <Ilus />
+                  </div>
+                  <p className="font-display text-lg font-semibold">{t(titulo)}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{t(desc)}</p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
 
-function IlusCruce() {
-  const nodes = [[40, 40], [40, 90], [40, 140], [120, 65], [120, 115], [200, 90]] as const;
-  const edges = [[0, 3], [1, 3], [1, 4], [2, 4], [3, 5], [4, 5]] as const;
+function PromesaAntiAlucine() {
+  const t = useT();
   return (
-    <svg viewBox="0 0 240 180" className="h-full w-full" aria-hidden="true">
-      {edges.map(([a, b], i) => (
-        <line key={i} className="draw-line" style={{ animationDelay: `${i * 0.15}s` }} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke={C.g} strokeWidth="2" />
-      ))}
-      {nodes.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i === 5 ? 11 : 7} fill={i === 5 ? C.ink : C.g} />)}
-      {[["Ventas", 40, 22], ["Compras", 40, 72], ["Merma", 40, 162]].map(([l, x, y]) => (
-        <text key={l as string} x={(x as number) + 12} y={y as number} fontSize="10" fill={C.muted} fontFamily="ui-monospace, monospace">{l as string}</text>
-      ))}
-      <text x="176" y="118" fontSize="10" fill={C.ink} fontFamily="ui-monospace, monospace">fuga</text>
-    </svg>
-  );
-}
-
-function IlusDecision() {
-  const [ref, seen] = useInView<SVGSVGElement>(0.4);
-  const bars = [49, 51, 94];
-  return (
-    <svg ref={ref} viewBox="0 0 240 180" className="h-full w-full" aria-hidden="true">
-      <line x1="30" x2="220" y1="150" y2="150" stroke={C.line} />
-      {bars.map((v, i) => {
-        const h = seen ? v * 1.2 : 0;
-        return <rect key={i} x={50 + i * 60} y={150 - h} width="34" height={h} rx="3" fill={i === 2 ? C.ink : C.g} style={{ transition: `all .9s cubic-bezier(.2,.7,.2,1) ${i * 0.12}s` }} />;
-      })}
-      {["Centro", "Norte", "Sur"].map((l, i) => <text key={l} x={67 + i * 60} y="166" fontSize="10" textAnchor="middle" fill={C.muted} fontFamily="ui-monospace, monospace">{l}</text>)}
-      <rect x="128" y="10" width="100" height="26" rx="13" fill={C.light} />
-      <text x="178" y="27" fontSize="10" textAnchor="middle" fill={C.ink} fontFamily="ui-monospace, monospace">−15% compras</text>
-    </svg>
+    <section className="border-y border-border bg-secondary/40 py-14">
+      <div className="mx-auto max-w-4xl px-4 text-center">
+        <Eyebrow>{t({ es: "Regla de la casa", en: "House rule" })}</Eyebrow>
+        <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
+          {t({ es: "“No servimos lo que no está en la comanda.”", en: "“We don't serve what's not on the ticket.”" })}
+        </h2>
+        <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+          {t({
+            es: "Si no está en tus datos, no lo inventamos: te lo preguntamos. Cada cifra que entregamos tiene su fuente y su regla clara.",
+            en: "If it's not in your data, we don't invent it: we ask you. Every figure we deliver is traced to its source with clear rules.",
+          })}
+        </p>
+      </div>
+    </section>
   );
 }
 
 function Nosotros() {
   const t = useT();
   const bloques: { Icon: typeof Compass; titulo: Bi; texto: Bi }[] = [
-    { Icon: Compass, titulo: { es: "Misión", en: "Mission" }, texto: { es: "Ayudar a restaurantes y negocios a dejar de perder dinero, convirtiendo los datos que ya tienen en decisiones claras, medibles y en pesos.", en: "Help restaurants and businesses stop losing money by turning the data they already have into clear, measurable decisions." } },
-    { Icon: Eye, titulo: { es: "Visión", en: "Vision" }, texto: { es: "Que cualquier negocio en Latinoamérica, sin importar su tamaño, sepa exactamente dónde gana y dónde pierde, y que el desperdicio deje de ser un costo invisible.", en: "That any business in Latin America, whatever its size, knows exactly where it wins and where it loses, and that waste stops being an invisible cost." } },
-    { Icon: ShieldCheck, titulo: { es: "Valores", en: "Values" }, texto: { es: "Directo al punto · Claridad antes que complejidad · Resultados medibles · Confidencialidad.", en: "Straight to the point · Clarity over complexity · Measurable results · Confidentiality." } },
+    {
+      Icon: Compass,
+      titulo: { es: "Misión", en: "Mission" },
+      texto: {
+        es: "Que un negocio entienda sus datos y sus procesos, y sepa cuánto dinero y cuántos clientes está perdiendo, y dónde, para recuperarlo.",
+        en: "Help businesses understand their data and processes, and know how much money and customers they are losing, and where, to recover it.",
+      },
+    },
+    {
+      Icon: Eye,
+      titulo: { es: "Visión", en: "Vision" },
+      texto: {
+        es: "Que cualquier negocio en Latinoamérica tome decisiones sobre evidencia trazada a sus datos reales, sin cajas negras ni promesas mágicas.",
+        en: "That businesses in Latin America make decisions on evidence traced to their real data, with no black boxes or magic claims.",
+      },
+    },
+    {
+      Icon: ShieldCheck,
+      titulo: { es: "Valores", en: "Values" },
+      texto: {
+        es: "Directo al punto · Claridad antes que complejidad · Cero cifras inventadas · Confidencialidad.",
+        en: "Straight to the point · Clarity over complexity · Zero invented figures · Confidentiality.",
+      },
+    },
   ];
   return (
-    <section id="nosotros" className="relative overflow-hidden bg-paper py-20">
+    <section id="nosotros" className="relative overflow-hidden py-20">
       <NodeMesh />
       <div className="relative mx-auto max-w-6xl px-4">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
           <div>
             <Eyebrow>{t({ es: "Nosotros", en: "About us" })}</Eyebrow>
-            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "Un estudio de datos y estrategia", en: "A data and strategy studio" })}</h2>
+            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "Asesoría, capacitación y Growth Partner", en: "Advisory, training, and Growth Partner" })}</h2>
           </div>
           <p className="text-lg text-muted-foreground">
             {t({
-              es: "Grain es un estudio de consultoría que combina análisis de datos, operación y estrategia de negocio. Cada proyecto lo lleva directamente Emiliano Bermúdez, con apoyo puntual de especialistas solo cuando el caso lo requiere, y atendemos pocos negocios a la vez para estar encima de cada uno.",
-              en: "Grain is a consulting studio combining data analysis, operations and business strategy. Every project is led directly by Emiliano Bermúdez, with targeted specialist support only when the case requires it, and we take on few businesses at a time to stay close to each one.",
+              es: "Grain Consulting no vende software ni somos accionistas de tu negocio. Trabajamos de la mano contigo y tu equipo. Cada proyecto lo lleva directamente Emiliano Bermúdez, con apoyo puntual de especialistas solo cuando el caso lo requiere.",
+              en: "Grain Consulting doesn't sell software and we are not equity partners. We work hand-in-hand with you and your team. Every project is led directly by Emiliano Bermúdez, with targeted specialist support only when the case requires it.",
             })}
           </p>
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {bloques.map(({ Icon, titulo, texto }, i) => (
             <Reveal key={i} delay={i * 120} className="h-full rounded-2xl border border-border bg-card p-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-deep"><Icon className="h-5 w-5" /></span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-deep">
+                <Icon className="h-5 w-5" />
+              </span>
               <p className="mt-4 font-display text-lg font-semibold">{t(titulo)}</p>
               <p className="mt-2 text-muted-foreground">{t(texto)}</p>
             </Reveal>
           ))}
         </div>
-        <p className="mt-8 flex items-center gap-2 text-sm text-muted-foreground"><Handshake className="h-4 w-4 text-primary" /> {t({ es: "Firmamos confidencialidad con cada cliente. Tus números son tuyos.", en: "We sign an NDA with every client. Your numbers are yours." })}</p>
+        <p className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
+          <Handshake className="h-4 w-4 text-primary" />{" "}
+          {t({ es: "Firmamos confidencialidad con cada cliente. Tus números son tuyos.", en: "We sign an NDA with every client. Your numbers are yours." })}
+        </p>
       </div>
     </section>
   );
@@ -499,39 +859,45 @@ function Nosotros() {
 
 function Carta({ onPedir }: { onPedir: (ids: DolorId[]) => void }) {
   const t = useT();
-  const money = useMoney();
-  const desde = (v: number | null, mensual = false) =>
-    v == null
-      ? t({ es: "A cotizar", en: "Quote" })
-      : `${t({ es: "desde", en: "from" })} ${money(v)}${mensual ? t({ es: "/mes", en: "/mo" }) : ""}`;
-  const items: { id: string; nombre: Bi; precio: string; desc: Bi; notas: Bi; dolores: DolorId[]; badge?: Bi }[] = [
-    { id: "piloto", nombre: { es: "Piloto", en: "Pilot" }, precio: t({ es: `Sin costo · ${PILOTOS.total} lugares`, en: `Free · ${PILOTOS.total} spots` }), desc: { es: "Tu primer mes de diagnóstico, para que veas el valor con tus propios números.", en: "Your first diagnosis month, so you see the value with your own numbers." }, notas: { es: "Precio de los meses siguientes acordado antes de empezar.", en: "Price for the following months agreed before we start." }, dolores: ["merma", "margen"], badge: { es: "Solo este mes", en: "This month only" } },
-    { id: "diagnostico", nombre: { es: "Diagnóstico de fuga", en: "Leak diagnosis" }, precio: desde(PRECIOS.diagnostico), desc: { es: "Cuánto pierdes y dónde: merma, margen por platillo, faltantes y sucursales. Con 3 acciones concretas.", en: "How much you lose and where: waste, margin per dish, shortfalls and locations. With 3 concrete actions." }, notas: { es: "Especialidad de la casa. 30 días.", en: "House specialty. 30 days." }, dolores: ["merma", "margen", "faltantes"], badge: { es: "Especialidad de la casa", en: "House specialty" } },
-    { id: "seguimiento", nombre: { es: "Seguimiento semanal", en: "Weekly follow-up" }, precio: desde(PRECIOS.seguimiento, true), desc: { es: "Cada semana, por WhatsApp: qué cambió, qué ajustar y cuánto vas recuperando.", en: "Every week, on WhatsApp: what changed, what to adjust and how much you're recovering." }, notas: { es: "Para que la mejora no se quede en papel.", en: "So the improvement doesn't stay on paper." }, dolores: ["merma", "sucursal"] },
-    { id: "voz", nombre: { es: "Voz del cliente", en: "Customer voice" }, precio: desde(PRECIOS.voz, true), desc: { es: "Ordenamos reseñas y quejas por sucursal y te decimos cuáles te cuestan dinero.", en: "We sort reviews and complaints by location and tell you which ones cost you money." }, notas: { es: "Lo que tus clientes no te dicen en la cara.", en: "What your customers won't tell you to your face." }, dolores: ["clientes"] },
-    { id: "auditoria-ia", nombre: { es: "Auditoría de IA", en: "AI Audit" }, precio: t({ es: "A cotizar", en: "Quote" }), desc: { es: "Revisamos lo que tu chatbot o IA ya está contestando, con tus conversaciones reales, y te decimos dónde se equivoca, qué regla le falta y qué te cuesta.", en: "We review what your chatbot or AI is already answering, using your real conversations, and tell you where it gets things wrong, what rule is missing and what it costs you." }, notas: { es: "1 semana. Reglas claras: la persona decide.", en: "1 week. Clear rules: people decide." }, dolores: ["clientes", "datos"] },
-    { id: "growth-partner", nombre: { es: "Growth Partner", en: "Growth Partner" }, precio: t({ es: "A cotizar", en: "Quote" }), desc: { es: "Seguimiento mensual con una métrica base medida cada semana y un porcentaje de la mejora medida.", en: "Monthly partnership with one baseline metric measured every week and a share of the measured improvement." }, notas: { es: "Mensual. Solo si primero entendimos tus datos.", en: "Monthly. Only after we understand your data." }, dolores: ["merma", "margen"] },
-    { id: "medida", nombre: { es: "Proyecto a la medida", en: "Custom project" }, precio: t({ es: "Cotización", en: "Quote" }), desc: { es: "Para otros giros o datos no estructurados: PDFs, facturas, chats.", en: "For other industries or unstructured data: PDFs, invoices, chats." }, notas: { es: "Cuerpo completo, se prepara según tu caso.", en: "Full-bodied, prepared for your case." }, dolores: ["datos"] },
-  ];
   return (
     <section id="carta" className="bg-paper py-20">
       <div className="mx-auto max-w-3xl px-4">
         <div className="rounded-sm border-4 border-double border-deep/40 bg-card px-6 py-10 sm:px-12">
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.35em] text-primary">{t({ es: "Grain · Barra de datos", en: "Grain · Data bar" })}</p>
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.35em] text-primary">
+            {t({ es: "Grain · Servicios claros", en: "Grain · Clear services" })}
+          </p>
           <h2 className="mt-2 text-center text-4xl font-bold">{t({ es: "La carta", en: "The menu" })}</h2>
+          <p className="mt-2 text-center text-sm text-muted-foreground">
+            {t({ es: "Todos los servicios se cotizan según el alcance y tamaño de tu operación.", en: "All services are quoted based on your operation's scope and size." })}
+          </p>
           <ul className="mt-10 grid gap-8">
-            {items.map((it) => (
+            {SERVICIOS_CARTA.map((it) => (
               <li key={it.id}>
                 <div className="flex items-baseline">
                   <span className="font-display text-xl font-semibold">{t(it.nombre)}</span>
                   <span className="dotted-leader" />
-                  <span className="text-right font-mono text-sm">{it.precio}</span>
+                  <span className="text-right font-mono text-sm">
+                    {t(it.tiempo)} · {t({ es: "A cotizar", en: "Quote" })}
+                  </span>
                 </div>
-                {it.badge && <span className="mt-1 inline-block rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">{t(it.badge)}</span>}
+                {it.badge && (
+                  <span className="mt-1 inline-block rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
+                    {t(it.badge)}
+                  </span>
+                )}
                 <p className="mt-2 text-muted-foreground">{t(it.desc)}</p>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm italic"><span className="font-semibold not-italic">{t({ es: "Notas", en: "Notes" })}:</span> {t(it.notas)}</p>
-                  <Button size="sm" variant="outline" onClick={() => { track("pedido_carta", { servicio: it.id }); onPedir(it.dolores); }}>
+                  <p className="text-sm italic">
+                    <span className="font-semibold not-italic">{t({ es: "Notas", en: "Notes" })}:</span> {t(it.notas)}
+                  </p>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      track("pedido_carta", { servicio: it.id });
+                      onPedir(it.dolores);
+                    }}
+                  >
                     {t({ es: "Pedir", en: "Order" })}
                   </Button>
                 </div>
@@ -547,21 +913,30 @@ function Carta({ onPedir }: { onPedir: (ids: DolorId[]) => void }) {
 function Fuentes() {
   const t = useT();
   const items: Bi[] = [
-    { es: "Libreta", en: "Notebook" }, { es: "Excel", en: "Spreadsheets" }, { es: "Caja registradora", en: "Cash register" },
-    { es: "Punto de venta", en: "Point of sale" }, { es: "ERP", en: "ERP" }, { es: "Reseñas", en: "Reviews" },
-    { es: "Facturas", en: "Invoices" }, { es: "Chats", en: "Chats" }, { es: "Apps de delivery", en: "Delivery apps" },
+    { es: "Libreta", en: "Notebook" },
+    { es: "Excel", en: "Spreadsheets" },
+    { es: "Caja registradora", en: "Cash register" },
+    { es: "Punto de venta (POS)", en: "Point of sale (POS)" },
+    { es: "CRM", en: "CRM" },
+    { es: "ERP", en: "ERP" },
+    { es: "Reseñas", en: "Reviews" },
+    { es: "Facturas", en: "Invoices" },
+    { es: "Chats y WhatsApp", en: "Chats & WhatsApp" },
+    { es: "Apps de delivery", en: "Delivery apps" },
   ];
   const row = items.map((x) => t(x));
   return (
     <section className="overflow-hidden bg-secondary/50 py-20">
       <div className="mx-auto max-w-6xl px-4 text-center">
         <h2 className="text-3xl font-bold sm:text-4xl">{t({ es: "Trabajamos con lo que ya tienes", en: "We work with what you already have" })}</h2>
-        <p className="mt-3 text-lg text-muted-foreground">{t({ es: "No tienes que cambiar de sistema.", en: "You don't have to change your system." })}</p>
+        <p className="mt-3 text-lg text-muted-foreground">{t({ es: "No tienes que cambiar de sistema ni comprar software nuevo.", en: "You don't have to change your system or buy new software." })}</p>
       </div>
       <div className="marquee mt-10" aria-label={row.join(", ")}>
         <ul className="marquee-track" aria-hidden="true">
           {[...row, ...row].map((x, i) => (
-            <li key={i} className="shrink-0 rounded-full border border-primary/30 bg-card px-5 py-2 font-medium">{x}</li>
+            <li key={i} className="shrink-0 rounded-full border border-primary/30 bg-card px-5 py-2 font-medium">
+              {x}
+            </li>
           ))}
         </ul>
       </div>
@@ -576,67 +951,180 @@ function Demo() {
   const [refPyme, seenPyme] = useInView<HTMLDivElement>(0.3);
   const max = Math.max(...EJEMPLO.sucursales.map((s) => s.merma));
   const maxFallas = Math.max(...EJEMPLO_PYME.fallas.map((f) => f.casos));
+
   return (
     <section className="py-20">
       <div className="mx-auto max-w-6xl px-4">
         <h2 className="text-3xl font-bold sm:text-4xl">{t({ es: "Así se ve lo que recibes", en: "This is what you get" })}</h2>
-        <p className="mt-2 text-muted-foreground">{t({ es: "Dos ejemplos con datos ficticios: un restaurante con 3 sucursales y el servicio al cliente de una PYME.", en: "Two examples with fictional data: a 3-location restaurant and an SMB's customer service." })}</p>
+        <p className="mt-2 text-muted-foreground">
+          {t({
+            es: "Dos ejemplos con datos ficticios: un restaurante con 3 sucursales y el servicio al cliente de una PYME.",
+            en: "Two examples with fictional data: a 3-location restaurant and an SMB's customer service.",
+          })}
+        </p>
+
+        {/* EJEMPLO 1: Restaurante con Ticket de Comanda */}
         <div ref={ref} className="relative mt-8 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
-          <span className="absolute right-4 top-4 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-deep">{t({ es: "Datos de ejemplo", en: "Sample data" })}</span>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">{t({ es: "Ejemplo 1 · Restaurante (3 sucursales)", en: "Example 1 · Restaurant (3 locations)" })}</p>
-          <div className="grid gap-4 pt-6 sm:grid-cols-3 sm:pt-0">
-            <div className="rounded-xl bg-muted p-4"><p className="text-xs text-muted-foreground">{t({ es: "Merma de más en Sur", en: "Extra waste in South" })}</p><p className="mt-1 font-display text-xl font-bold"><CountUp value={EJEMPLO.mermaDeMas} format={money} />{t({ es: "/mes", en: "/mo" })}</p></div>
-            <div className="rounded-xl bg-muted p-4"><p className="text-xs text-muted-foreground">{t({ es: "Platillo con margen bajo", en: "Low-margin dish" })}</p><p className="mt-1 font-display text-xl font-bold">{t({ es: EJEMPLO.platillo.nombre, en: "Steak" })} · {EJEMPLO.platillo.margen}% <span className="text-sm font-medium text-muted-foreground">vs {EJEMPLO.platillo.menu}%</span></p></div>
-            <div className="rounded-xl bg-muted p-4"><p className="text-xs text-muted-foreground">{t({ es: "Recuperable al mes", en: "Recoverable per month" })}</p><p className="mt-1 font-display text-xl font-bold text-primary">≈<CountUp value={EJEMPLO.recuperable} format={money} /></p></div>
-          </div>
-          <p className="mt-8 text-sm font-semibold">{t({ es: "Merma por sucursal al mes", en: "Monthly waste by location" })}</p>
-          <div className="mt-3 grid gap-3">
-            {EJEMPLO.sucursales.map((s, i) => {
-              const nombre = t({ es: s.nombre, en: s.nombre === "Centro" ? "Downtown" : s.nombre === "Norte" ? "North" : "South" });
-              const alto = s.merma === max;
-              return (
-                <div key={s.nombre} className="flex items-center gap-3 text-sm">
-                  <span className="w-20 shrink-0">{nombre}</span>
-                  <div className="h-6 flex-1 rounded bg-muted">
-                    <div className={`h-6 rounded ${alto ? "bg-foreground" : "bg-primary"}`}
-                      style={{ width: seen ? `${(s.merma / max) * 100}%` : "0%", transition: `width 1s cubic-bezier(.2,.7,.2,1) ${i * 0.15}s` }} />
-                  </div>
-                  <span className="w-20 shrink-0 text-right font-mono">{money(s.merma)}</span>
-                </div>
-              );
-            })}
-          </div>
-          <p className="mt-6 rounded-lg bg-secondary/50 p-3 text-sm">
-            <span className="font-semibold">{t({ es: "Acción sugerida:", en: "Suggested action:" })}</span>{" "}
-            {t({ es: "En Sur, ajustar la compra de carne y aguacate a la venta real por día; tira casi el doble que las otras dos sucursales.", en: "In South, match meat and avocado purchases to actual daily sales; it wastes almost twice as much as the other two locations." })}
+          <span className="absolute right-4 top-4 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-deep">
+            {t({ es: "Restaurante de ejemplo, datos ficticios", en: "Sample restaurant, fictional data" })}
+          </span>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">
+            {t({ es: "Ejemplo 1 · Restaurante (3 sucursales)", en: "Example 1 · Restaurant (3 locations)" })}
           </p>
+
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.9fr]">
+            <div>
+              <div className="grid gap-4 pt-6 sm:grid-cols-3 sm:pt-0">
+                <div className="rounded-xl bg-muted p-4">
+                  <p className="text-xs text-muted-foreground">{t({ es: "Merma de más en Sur", en: "Extra waste in South" })}</p>
+                  <p className="mt-1 font-display text-xl font-bold">
+                    <CountUp value={EJEMPLO.mermaDeMas} format={money} />
+                    {t({ es: "/mes", en: "/mo" })}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-muted p-4">
+                  <p className="text-xs text-muted-foreground">{t({ es: "Platillo con margen bajo", en: "Low-margin dish" })}</p>
+                  <p className="mt-1 font-display text-xl font-bold">
+                    {t({ es: EJEMPLO.platillo.nombre, en: "Steak" })} · {EJEMPLO.platillo.margen}%{" "}
+                    <span className="text-sm font-medium text-muted-foreground">vs {EJEMPLO.platillo.menu}%</span>
+                  </p>
+                </div>
+                <div className="rounded-xl bg-muted p-4">
+                  <p className="text-xs text-muted-foreground">{t({ es: "Recuperable al mes", en: "Recoverable per month" })}</p>
+                  <p className="mt-1 font-display text-xl font-bold text-primary">
+                    ≈<CountUp value={EJEMPLO.recuperable} format={money} />
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-8 text-sm font-semibold">{t({ es: "Merma por sucursal al mes", en: "Monthly waste by location" })}</p>
+              <div className="mt-3 grid gap-3">
+                {EJEMPLO.sucursales.map((s, i) => {
+                  const nombre = t({ es: s.nombre, en: s.nombre === "Centro" ? "Downtown" : s.nombre === "Norte" ? "North" : "South" });
+                  const alto = s.merma === max;
+                  return (
+                    <div key={s.nombre} className="flex items-center gap-3 text-sm">
+                      <span className="w-20 shrink-0">{nombre}</span>
+                      <div className="h-6 flex-1 rounded bg-muted">
+                        <div
+                          className={`h-6 rounded ${alto ? "bg-foreground" : "bg-primary"}`}
+                          style={{ width: seen ? `${(s.merma / max) * 100}%` : "0%", transition: `width 1s cubic-bezier(.2,.7,.2,1) ${i * 0.15}s` }}
+                        />
+                      </div>
+                      <span className="w-20 shrink-0 text-right font-mono">{money(s.merma)}</span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <p className="mt-6 rounded-lg bg-secondary/50 p-3 text-sm">
+                <span className="font-semibold">{t({ es: "Acción sugerida:", en: "Suggested action:" })}</span>{" "}
+                {t({
+                  es: "En Sur, ajustar la compra de carne y aguacate a la venta real por día; tira casi el doble que las otras dos sucursales.",
+                  en: "In South, match meat and avocado purchases to actual daily sales; it wastes almost twice as much as the other two locations.",
+                })}
+              </p>
+            </div>
+
+            <figure className="mx-auto w-full max-w-sm self-center">
+              <Ticket
+                className="rotate-1"
+                header={t({ es: "COMANDA · EJEMPLO", en: "TICKET · SAMPLE" })}
+                step={0.45}
+                rows={[
+                  { kind: "item", label: t({ es: "Merma de más, Sur", en: "Extra waste, South" }), value: money(EJEMPLO.mermaDeMas) },
+                  { kind: "item", label: t({ es: "Margen bajo, Arrachera", en: "Low margin, Steak" }), value: money(EJEMPLO.margenBajo) },
+                  { kind: "sep" },
+                  { kind: "total", label: t({ es: "Recuperable al mes", en: "Recoverable per month" }), value: `≈${money(EJEMPLO.recuperable)}` },
+                ]}
+              />
+              <figcaption className="mt-3 text-center text-xs text-muted-foreground">
+                {t({ es: "Recibo de evidencia · Restaurante de ejemplo, datos ficticios", en: "Evidence ticket · Sample restaurant, fictional data" })}
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
+        {/* EJEMPLO 2: PYME Servicio al Cliente / Auditoría de IA */}
         <div ref={refPyme} className="relative mt-8 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
-          <span className="absolute right-4 top-4 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-deep">{t({ es: "Datos de ejemplo", en: "Sample data" })}</span>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">{t({ es: "Ejemplo 2 · PYME (Servicio al cliente)", en: "Example 2 · SMB (Customer service)" })}</p>
-          <div className="grid gap-4 pt-6 sm:grid-cols-3 sm:pt-0">
-            <div className="rounded-xl bg-muted p-4"><p className="text-xs text-muted-foreground">{t({ es: "Conversaciones revisadas", en: "Conversations reviewed" })}</p><p className="mt-1 font-display text-xl font-bold">{EJEMPLO_PYME.conversaciones.toLocaleString("es-MX")}</p></div>
-            <div className="rounded-xl bg-muted p-4"><p className="text-xs text-muted-foreground">{t({ es: "Respuestas que fallan", en: "Replies that fail" })}</p><p className="mt-1 font-display text-xl font-bold">{EJEMPLO_PYME.respuestasFallan} <span className="text-sm font-medium text-muted-foreground">(12%)</span></p></div>
-            <div className="rounded-xl bg-muted p-4"><p className="text-xs text-muted-foreground">{t({ es: "Costo estimado al mes", en: "Estimated monthly cost" })}</p><p className="mt-1 font-display text-xl font-bold text-primary">≈<CountUp value={EJEMPLO_PYME.costoMensual} format={money} /></p></div>
-          </div>
-          <p className="mt-8 text-sm font-semibold">{t({ es: "Dónde se equivoca el chatbot (casos al mes, datos ficticios)", en: "Where the chatbot goes wrong (monthly cases, fictional data)" })}</p>
-          <div className="mt-3 grid gap-3">
-            {EJEMPLO_PYME.fallas.map((f, i) => (
-              <div key={i} className="grid gap-1 text-sm sm:grid-cols-[minmax(0,1.2fr)_1fr_64px] sm:items-center sm:gap-3">
-                <span>{t(f.motivo)}</span>
-                <div className="h-5 rounded bg-muted">
-                  <div className={`h-5 rounded ${i === 0 ? "bg-foreground" : "bg-primary"}`}
-                    style={{ width: seenPyme ? `${(f.casos / maxFallas) * 100}%` : "0%", transition: `width 1s cubic-bezier(.2,.7,.2,1) ${i * 0.15}s` }} />
-                </div>
-                <span className="font-mono sm:text-right">{f.casos} {t({ es: "casos", en: "cases" })}</span>
-              </div>
-            ))}
-          </div>
-          <p className="mt-6 rounded-lg bg-secondary/50 p-3 text-sm">
-            <span className="font-semibold">{t({ es: "Acción sugerida:", en: "Suggested action:" })}</span>{" "}
-            {t({ es: "Agregar una regla explícita de precios y tiempos de entrega vigentes, y pasar a una persona cualquier queja de reembolso antes de contestar.", en: "Add an explicit rule for current prices and delivery times, and hand any refund complaint to a person before replying." })}
+          <span className="absolute right-4 top-4 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-deep">
+            {t({ es: "Datos de ejemplo, ficticios", en: "Fictional sample data" })}
+          </span>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">
+            {t({ es: "Ejemplo 2 · PYME (Servicio al cliente / Auditoría de IA)", en: "Example 2 · SMB (Customer service / AI Audit)" })}
           </p>
+
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.9fr]">
+            <div>
+              <div className="grid gap-4 pt-6 sm:grid-cols-3 sm:pt-0">
+                <div className="rounded-xl bg-muted p-4">
+                  <p className="text-xs text-muted-foreground">{t({ es: "Conversaciones revisadas", en: "Conversations reviewed" })}</p>
+                  <p className="mt-1 font-display text-xl font-bold">{EJEMPLO_PYME.conversaciones.toLocaleString("es-MX")}</p>
+                </div>
+                <div className="rounded-xl bg-muted p-4">
+                  <p className="text-xs text-muted-foreground">{t({ es: "Respuestas que fallan", en: "Replies that fail" })}</p>
+                  <p className="mt-1 font-display text-xl font-bold">
+                    {EJEMPLO_PYME.respuestasFallan} <span className="text-sm font-medium text-muted-foreground">(12%)</span>
+                  </p>
+                </div>
+                <div className="rounded-xl bg-muted p-4">
+                  <p className="text-xs text-muted-foreground">{t({ es: "Costo estimado al mes", en: "Estimated monthly cost" })}</p>
+                  <p className="mt-1 font-display text-xl font-bold text-primary">
+                    ≈<CountUp value={EJEMPLO_PYME.costoMensual} format={money} />
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-8 text-sm font-semibold">
+                {t({ es: "Dónde se equivoca el chatbot (casos al mes, datos ficticios)", en: "Where the chatbot goes wrong (monthly cases, fictional data)" })}
+              </p>
+              <div className="mt-3 grid gap-3">
+                {EJEMPLO_PYME.fallas.map((f, i) => (
+                  <div key={i} className="grid gap-1 text-sm sm:grid-cols-[minmax(0,1.2fr)_1fr_64px] sm:items-center sm:gap-3">
+                    <span>{t(f.motivo)}</span>
+                    <div className="h-5 rounded bg-muted">
+                      <div
+                        className={`h-5 rounded ${i === 0 ? "bg-foreground" : "bg-primary"}`}
+                        style={{ width: seenPyme ? `${(f.casos / maxFallas) * 100}%` : "0%", transition: `width 1s cubic-bezier(.2,.7,.2,1) ${i * 0.15}s` }}
+                      />
+                    </div>
+                    <span className="font-mono sm:text-right">
+                      {f.casos} {t({ es: "casos", en: "cases" })}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-6 rounded-lg bg-secondary/50 p-3 text-sm">
+                <span className="font-semibold">{t({ es: "Acción sugerida:", en: "Suggested action:" })}</span>{" "}
+                {t({
+                  es: "Agregar una regla explícita de precios y tiempos de entrega vigentes, y pasar a una persona cualquier queja de reembolso antes de contestar.",
+                  en: "Add an explicit rule for current prices and delivery times, and hand any refund complaint to a person before replying.",
+                })}
+              </p>
+            </div>
+
+            <figure className="mx-auto flex w-full max-w-sm flex-col justify-center">
+              <div className="overflow-hidden rounded-xl border border-border bg-paper p-3">
+                <img
+                  src="/grain-servicio-cliente.webp"
+                  alt={t({
+                    es: "Auditoría de servicio al cliente e IA: burbujas de chat, verificación y control",
+                    en: "Customer service and AI audit: chat bubbles, verification checklist and control",
+                  })}
+                  className="h-auto w-full rounded-lg object-contain"
+                  width={600}
+                  height={450}
+                />
+              </div>
+              <figcaption className="mt-3 text-center text-xs text-muted-foreground">
+                {t({
+                  es: "La receta = las reglas que manda la IA. Las personas deciden en los casos críticos.",
+                  en: "The recipe = the rules governing the AI. People decide on critical cases.",
+                })}
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -646,12 +1134,48 @@ function Demo() {
 function Faq() {
   const t = useT();
   const qs: [Bi, Bi][] = [
-    [{ es: "¿Tengo que cambiar mi sistema?", en: "Do I have to change my system?" }, { es: "No. Trabajamos con lo que ya usas: libreta, Excel, caja, punto de venta o ERP.", en: "No. We work with what you already use: notebook, spreadsheets, register, POS or ERP." }],
-    [{ es: "¿Qué datos necesitan?", en: "What data do you need?" }, { es: "Para empezar: ventas, compras y lo que se tira o se pierde. Si tienes reseñas o quejas, también ayudan.", en: "To start: sales, purchases and what gets wasted or lost. Reviews and complaints help too." }],
-    [{ es: "¿Quién ve mis datos?", en: "Who sees my data?" }, { es: "Solo el equipo de Grain que trabaja tu caso, con acuerdo de confidencialidad. No los compartimos ni los vendemos. Consulta nuestro aviso de privacidad.", en: "Only the Grain team working on your case, under an NDA. We never share or sell them. See our privacy notice." }],
-    [{ es: "¿Funciona si llevo todo en libreta?", en: "Does it work if I track everything in a notebook?" }, { es: "Sí. Te damos un formato sencillo para fotografiar o capturar lo esencial.", en: "Yes. We give you a simple format to photograph or capture the essentials." }],
-    [{ es: "¿Cuánto cuesta?", en: "How much does it cost?" }, { es: "El primer mes es un piloto sin costo (lugares limitados). Los precios de cada servicio están en la carta y el de los meses siguientes se acuerda antes de empezar.", en: "The first month is a free pilot (limited spots). Each service's price is on the menu, and the price for the following months is agreed before we start." }],
-    [{ es: "¿Y si no encuentran nada?", en: "What if you find nothing?" }, { es: "Te lo decimos con claridad y con los números que lo respaldan. También es información valiosa para tu negocio.", en: "We'll tell you plainly, with the numbers to back it up. That's valuable information too." }],
+    [
+      { es: "¿Venden software o un sistema nuevo?", en: "Do you sell software or a new system?" },
+      {
+        es: "No. No vendemos software, SaaS ni agentes autónomos. Trabajamos con lo que ya usas: libreta, Excel, caja, punto de venta, CRM o chats.",
+        en: "No. We don't sell software, SaaS, or autonomous agents. We work with what you already use: notebooks, spreadsheets, registers, POS, CRM or chats.",
+      },
+    ],
+    [
+      { es: "¿Hacen pruebas de hacking o certificaciones SOC 2?", en: "Do you perform hacking tests or SOC 2 certifications?" },
+      {
+        es: "No. Nuestro servicio de ciberseguridad y gobernanza de IA es auditoría operativa: qué datos entran y salen de tu IA, quién tiene acceso y qué pasa cuando falla. No somos empresa de pentesting.",
+        en: "No. Our AI cybersecurity and governance service is an operational audit: what data enters and leaves your AI, who has access, and what happens when it fails. We are not a pentesting firm.",
+      },
+    ],
+    [
+      { es: "¿Quién ve mis datos?", en: "Who sees my data?" },
+      {
+        es: "Solo Emiliano Bermúdez y el apoyo puntual cuando el caso lo requiere, siempre bajo acuerdo de confidencialidad. No compartimos ni vendemos tus datos.",
+        en: "Only Emiliano Bermúdez and targeted support when needed, always under an NDA. We never share or sell your data.",
+      },
+    ],
+    [
+      { es: "¿Funciona si llevo todo en libreta o WhatsApp?", en: "Does it work if I track everything in a notebook or WhatsApp?" },
+      {
+        es: "Sí. Entendemos tu negocio como opera hoy y te damos un formato sencillo para capturar lo esencial.",
+        en: "Yes. We understand your business as it operates today and give you a simple format to capture the essentials.",
+      },
+    ],
+    [
+      { es: "¿Cuánto cuesta empezar?", en: "How much does it cost to start?" },
+      {
+        es: "El prediagnóstico en línea y la llamada de diagnóstico a fondo son gratis. Los proyectos posteriores en La Carta se cotizan según tu tamaño y necesidades.",
+        en: "The online pre-diagnosis and the deep diagnosis call are free. Subsequent projects on The Menu are quoted according to your size and needs.",
+      },
+    ],
+    [
+      { es: "¿Qué pasa si no tienen un dato en mis registros?", en: "What happens if a figure is missing from my records?" },
+      {
+        es: "No servimos lo que no está en la comanda. Si falta un dato, nunca lo inventamos: te lo preguntamos o definimos cómo medirlo.",
+        en: "We don't serve what's not on the ticket. If data is missing, we never invent it: we ask you or define how to measure it.",
+      },
+    ],
   ];
   return (
     <section className="py-20">
@@ -659,10 +1183,236 @@ function Faq() {
         <h2 className="text-3xl font-bold sm:text-4xl">{t({ es: "Preguntas frecuentes", en: "Frequently asked questions" })}</h2>
         <Accordion type="single" collapsible className="mt-8">
           {qs.map(([q, a], i) => (
-            <AccordionItem key={i} value={`q${i}`}><AccordionTrigger className="text-left text-base">{t(q)}</AccordionTrigger><AccordionContent className="text-muted-foreground">{t(a)}</AccordionContent></AccordionItem>
+            <AccordionItem key={i} value={`q${i}`}>
+              <AccordionTrigger className="text-left text-base">{t(q)}</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">{t(a)}</AccordionContent>
+            </AccordionItem>
           ))}
         </Accordion>
       </div>
     </section>
+  );
+}
+
+/* ── Ilustraciones SVG en línea (Paleta Grain: #2F7A5C, #2E3136, #CFE1D6) ── */
+
+function IlusDatos() {
+  return (
+    <svg viewBox="0 0 240 180" className="h-full w-full" aria-hidden="true">
+      <g transform="rotate(-6 70 90)">
+        <rect x="22" y="28" width="96" height="124" rx="4" fill={C.card} stroke={C.line} />
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <line key={i} x1="32" x2={i % 2 ? 96 : 108} y1={48 + i * 16} y2={48 + i * 16} stroke={C.light} strokeWidth="5" strokeLinecap="round" />
+        ))}
+      </g>
+      <g transform="rotate(5 170 90)">
+        <rect x="120" y="22" width="90" height="70" rx="4" fill={C.card} stroke={C.line} />
+        {[0, 1, 2].map((r) =>
+          [0, 1, 2].map((c) => (
+            <rect key={`${r}${c}`} x={128 + c * 27} y={32 + r * 18} width="22" height="11" rx="2" fill={c === 0 ? C.light : C.line} />
+          )),
+        )}
+      </g>
+      <g transform="rotate(-3 170 140)">
+        <rect x="128" y="104" width="86" height="52" rx="10" fill={C.card} stroke={C.line} />
+        <text x="140" y="126" fontSize="11" fill={C.muted} fontFamily="ui-monospace, monospace">
+          ★★★☆☆
+        </text>
+        <line x1="140" x2="200" y1="140" y2="140" stroke={C.light} strokeWidth="5" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
+function IlusCruce() {
+  const nodes = [
+    [40, 40],
+    [40, 90],
+    [40, 140],
+    [120, 65],
+    [120, 115],
+    [200, 90],
+  ] as const;
+  const edges = [
+    [0, 3],
+    [1, 3],
+    [1, 4],
+    [2, 4],
+    [3, 5],
+    [4, 5],
+  ] as const;
+  return (
+    <svg viewBox="0 0 240 180" className="h-full w-full" aria-hidden="true">
+      {edges.map(([a, b], i) => (
+        <line
+          key={i}
+          className="draw-line"
+          style={{ animationDelay: `${i * 0.15}s` }}
+          x1={nodes[a][0]}
+          y1={nodes[a][1]}
+          x2={nodes[b][0]}
+          y2={nodes[b][1]}
+          stroke={C.g}
+          strokeWidth="2"
+        />
+      ))}
+      {nodes.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={i === 5 ? 11 : 7} fill={i === 5 ? C.ink : C.g} />
+      ))}
+      {[
+        ["Ventas", 40, 22],
+        ["Compras", 40, 72],
+        ["Chats", 40, 162],
+      ].map(([l, x, y]) => (
+        <text key={l as string} x={(x as number) + 12} y={y as number} fontSize="10" fill={C.muted} fontFamily="ui-monospace, monospace">
+          {l as string}
+        </text>
+      ))}
+      <text x="176" y="118" fontSize="10" fill={C.ink} fontFamily="ui-monospace, monospace">
+        fuga
+      </text>
+    </svg>
+  );
+}
+
+function IlusDecision() {
+  const [ref, seen] = useInView<SVGSVGElement>(0.4);
+  const bars = [49, 51, 94];
+  return (
+    <svg ref={ref} viewBox="0 0 240 180" className="h-full w-full" aria-hidden="true">
+      <line x1="30" x2="220" y1="150" y2="150" stroke={C.line} />
+      {bars.map((v, i) => {
+        const h = seen ? v * 1.2 : 0;
+        return (
+          <rect
+            key={i}
+            x={50 + i * 60}
+            y={150 - h}
+            width="34"
+            height={h}
+            rx="3"
+            fill={i === 2 ? C.ink : C.g}
+            style={{ transition: `all .9s cubic-bezier(.2,.7,.2,1) ${i * 0.12}s` }}
+          />
+        );
+      })}
+      {["Centro", "Norte", "Sur"].map((l, i) => (
+        <text key={l} x={67 + i * 60} y="166" fontSize="10" textAnchor="middle" fill={C.muted} fontFamily="ui-monospace, monospace">
+          {l}
+        </text>
+      ))}
+      <rect x="128" y="10" width="100" height="26" rx="13" fill={C.light} />
+      <text x="178" y="27" fontSize="10" textAnchor="middle" fill={C.ink} fontFamily="ui-monospace, monospace">
+        regla clara
+      </text>
+    </svg>
+  );
+}
+
+function IlusEntender() {
+  return (
+    <svg viewBox="0 0 180 72" className="h-full w-full" aria-hidden="true">
+      <rect x="14" y="14" width="38" height="44" rx="4" fill={C.card} stroke={C.line} />
+      <line x1="22" y1="28" x2="44" y2="28" stroke={C.light} strokeWidth="4" strokeLinecap="round" />
+      <line x1="22" y1="40" x2="38" y2="40" stroke={C.line} strokeWidth="4" strokeLinecap="round" />
+      <path d="M58 36 L82 36" stroke={C.g} strokeWidth="2" strokeDasharray="3 3" />
+      <circle cx="96" cy="36" r="14" fill={C.light} stroke={C.g} strokeWidth="2" />
+      <path d="M110 36 L134 36" stroke={C.g} strokeWidth="2" />
+      <rect x="136" y="22" width="30" height="28" rx="4" fill={C.g} />
+      <circle cx="151" cy="36" r="5" fill={C.card} />
+    </svg>
+  );
+}
+
+function IlusAuditar() {
+  return (
+    <svg viewBox="0 0 180 72" className="h-full w-full" aria-hidden="true">
+      <line x1="20" y1="54" x2="160" y2="54" stroke={C.line} strokeWidth="2" />
+      <rect x="30" y="34" width="18" height="20" rx="2" fill={C.light} />
+      <rect x="62" y="20" width="18" height="34" rx="2" fill={C.g} />
+      <rect x="94" y="38" width="18" height="16" rx="2" fill={C.ink} />
+      <circle cx="103" cy="28" r="16" fill="none" stroke={C.g} strokeWidth="3" />
+      <line x1="115" y1="40" x2="130" y2="55" stroke={C.g} strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IlusMejorar() {
+  return (
+    <svg viewBox="0 0 180 72" className="h-full w-full" aria-hidden="true">
+      <rect x="28" y="10" width="124" height="52" rx="6" fill={C.card} stroke={C.line} />
+      <circle cx="48" cy="26" r="6" fill={C.g} />
+      <line x1="62" y1="26" x2="136" y2="26" stroke={C.ink} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="48" cy="46" r="6" fill={C.light} stroke={C.g} strokeWidth="2" />
+      <line x1="62" y1="46" x2="116" y2="46" stroke={C.muted} strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IlusMedir() {
+  return (
+    <svg viewBox="0 0 180 72" className="h-full w-full" aria-hidden="true">
+      <polyline points="24,52 58,42 92,46 126,26 156,18" fill="none" stroke={C.g} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      {[
+        [24, 52],
+        [58, 42],
+        [92, 46],
+        [126, 26],
+        [156, 18],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="4.5" fill={i === 4 ? C.ink : C.card} stroke={C.g} strokeWidth="2.5" />
+      ))}
+    </svg>
+  );
+}
+
+function IlusIndustriaRestaurante() {
+  return (
+    <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
+      <rect x="8" y="6" width="24" height="28" rx="3" fill={C.card} stroke={C.g} strokeWidth="2" />
+      <line x1="14" y1="14" x2="26" y2="14" stroke={C.g} strokeWidth="2" strokeLinecap="round" />
+      <line x1="14" y1="20" x2="26" y2="20" stroke={C.light} strokeWidth="2" strokeLinecap="round" />
+      <line x1="14" y1="26" x2="21" y2="26" stroke={C.ink} strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IlusIndustriaServicio() {
+  return (
+    <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
+      <rect x="6" y="8" width="22" height="14" rx="4" fill={C.light} stroke={C.g} strokeWidth="1.5" />
+      <rect x="12" y="18" width="22" height="14" rx="4" fill={C.g} />
+      <circle cx="19" cy="25" r="1.5" fill={C.card} />
+      <circle cx="24" cy="25" r="1.5" fill={C.card} />
+      <circle cx="29" cy="25" r="1.5" fill={C.card} />
+    </svg>
+  );
+}
+
+function IlusIndustriaRetail() {
+  return (
+    <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
+      <rect x="8" y="20" width="6" height="12" rx="1" fill={C.light} />
+      <rect x="17" y="12" width="6" height="20" rx="1" fill={C.g} />
+      <rect x="26" y="16" width="6" height="16" rx="1" fill={C.ink} />
+    </svg>
+  );
+}
+
+function IlusIndustriaHoteles() {
+  return (
+    <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
+      <path d="M20 7 L31 14 L31 23 C31 29 25 33 20 35 C15 33 9 29 9 23 L9 14 Z" fill={C.light} stroke={C.g} strokeWidth="2" />
+      <polyline points="15,20 19,24 26,17" fill="none" stroke={C.ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function IlusIndustriaEcommerce() {
+  return (
+    <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
+      <circle cx="20" cy="20" r="12" fill="none" stroke={C.g} strokeWidth="2" />
+      <polyline points="14,22 18,18 22,21 27,14" fill="none" stroke={C.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }

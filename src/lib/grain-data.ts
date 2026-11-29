@@ -76,56 +76,157 @@ export const EJEMPLO_PYME = {
 // ─────────────────────────────────────────────────────────────
 // La barra: dolores, fugas y soluciones
 // ─────────────────────────────────────────────────────────────
-export type DolorId = "merma" | "margen" | "faltantes" | "sucursal" | "clientes" | "datos";
+export type DolorId = "dinero" | "clientes" | "chatbot" | "datos" | "seguridad" | "margen";
 
 export const DOLORES: { id: DolorId; titulo: Bi; fuga: Bi; solucion: Bi; recibes: Bi; tiempo: Bi }[] = [
   {
-    id: "merma",
-    titulo: { es: "Se tira mucha comida", en: "We throw away a lot of food" },
-    fuga: { es: "Merma", en: "Food waste" },
-    solucion: { es: "Medición de merma por insumo y sucursal + pronóstico de cuánto preparar.", en: "Waste measured by ingredient and location, plus a forecast of how much to prep." },
-    recibes: { es: "Tu merma en pesos por insumo y sucursal, y cuánto preparar cada día.", en: "Your waste in money by ingredient and location, and how much to prep each day." },
-    tiempo: { es: "30 días", en: "30 days" },
-  },
-  {
-    id: "margen",
-    titulo: { es: "Vendo mucho pero gano poco", en: "I sell a lot but earn little" },
-    fuga: { es: "Margen", en: "Margin" },
-    solucion: { es: "Costeo de recetas y margen por platillo.", en: "Recipe costing and margin per dish." },
-    recibes: { es: "Cuánto te deja cada platillo y cuáles ajustar de precio o porción.", en: "What each dish really earns and which to reprice or re-portion." },
-    tiempo: { es: "30 días", en: "30 days" },
-  },
-  {
-    id: "faltantes",
-    titulo: { es: "Me faltan dinero o producto", en: "Cash or stock goes missing" },
-    fuga: { es: "Caja e inventario", en: "Cash and inventory" },
-    solucion: { es: "Cruce de ventas, cobros e inventario.", en: "Cross-checking sales, payments and inventory." },
-    recibes: { es: "Dónde no cuadran ventas, cobros e inventario, y cuánto suma.", en: "Where sales, payments and inventory don't match, and how much it adds up to." },
-    tiempo: { es: "30 días", en: "30 days" },
-  },
-  {
-    id: "sucursal",
-    titulo: { es: "Una sucursal rinde menos", en: "One location underperforms" },
-    fuga: { es: "Operación", en: "Operations" },
-    solucion: { es: "Comparación de sucursales y turnos.", en: "Side-by-side comparison of locations and shifts." },
-    recibes: { es: "Qué hace distinta a la sucursal que rinde menos, turno por turno.", en: "What makes the weaker location different, shift by shift." },
-    tiempo: { es: "30 días", en: "30 days" },
+    id: "dinero",
+    titulo: { es: "Se pierde dinero y no sé dónde", en: "Money is lost and I don't know where" },
+    fuga: { es: "Fuga de dinero", en: "Money leak" },
+    solucion: { es: "Auditoría de compras, inventario y ventas para ubicar la fuga en pesos.", en: "Audit of purchases, inventory and sales to locate the leak in pesos." },
+    recibes: { es: "Dónde se va el dinero, con cada número trazado a su fuente y 3 acciones para frenarlo.", en: "Where money goes, with every number traced to its source and 3 actions to stop it." },
+    tiempo: { es: "2 semanas", en: "2 weeks" },
   },
   {
     id: "clientes",
-    titulo: { es: "No sé qué opinan mis clientes", en: "I don't know what my customers think" },
-    fuga: { es: "Voz del cliente", en: "Customer voice" },
-    solucion: { es: "Análisis de reseñas y quejas por sucursal.", en: "Reviews and complaints analyzed by location." },
-    recibes: { es: "Las quejas que más se repiten por sucursal y qué te cuestan.", en: "The most repeated complaints by location and what they cost you." },
-    tiempo: { es: "Mensual", en: "Monthly" },
+    titulo: { es: "Se pierden clientes", en: "Customers are leaving" },
+    fuga: { es: "Retención y quejas", en: "Retention and churn" },
+    solucion: { es: "Cruce de recurrencia, reseñas y motivos reales de abandono.", en: "Cross-analyzing repeat visits, reviews and true churn reasons." },
+    recibes: { es: "Quién no regresa, por qué motivos y qué te cuesta no resolverlos.", en: "Who isn't returning, why, and what it costs not to fix it." },
+    tiempo: { es: "2 semanas", en: "2 weeks" },
+  },
+  {
+    id: "chatbot",
+    titulo: { es: "Mi IA o chatbot contesta mal", en: "My AI or chatbot answers poorly" },
+    fuga: { es: "Fallas de atención y ventas", en: "Service and sales failures" },
+    solucion: { es: "Auditoría de conversaciones reales: dónde se equivoca, inventa o promete lo que no puede.", en: "Audit of real conversations: where it errs, invents or overpromises." },
+    recibes: { es: "Fallas clasificadas, qué regla le falta y qué te cuesta cada error.", en: "Classified errors, missing rules and the exact cost of each failure." },
+    tiempo: { es: "1 semana", en: "1 week" },
   },
   {
     id: "datos",
     titulo: { es: "Mis datos están por todos lados", en: "My data is all over the place" },
-    fuga: { es: "Información dispersa", en: "Scattered information" },
-    solucion: { es: "Ordenar y conectar datos (PDFs, Excel, chats).", en: "Organizing and connecting data (PDFs, spreadsheets, chats)." },
-    recibes: { es: "Tu información en un solo lugar, lista para tomar decisiones.", en: "Your information in one place, ready for decisions." },
-    tiempo: { es: "30 días", en: "30 days" },
+    fuga: { es: "Decisiones a ciegas", en: "Blind decisions" },
+    solucion: { es: "Entendimiento y orden de lo que ya tienes: notas, Excel, chats, POS o ERP.", en: "Understanding and organizing what you have: notes, spreadsheets, chats, POS or ERP." },
+    recibes: { es: "Mapa claro de tus datos, qué decisiones tomas a ciegas y qué medir primero.", en: "Clear map of your data, blind spots and what to measure first." },
+    tiempo: { es: "1 semana", en: "1 week" },
+  },
+  {
+    id: "seguridad",
+    titulo: { es: "No sé si mi IA es segura", en: "I don't know if my AI is secure" },
+    fuga: { es: "Exposición de datos y control", en: "Data exposure and control" },
+    solucion: { es: "Gobernanza de IA: qué datos entran y salen, quién tiene acceso y qué pasa si falla.", en: "AI governance: what data enters and leaves, who has access and failure protocols." },
+    recibes: { es: "Reglas claras de acceso, control de datos y qué dejar en manos de personas.", en: "Clear access rules, data control and what stays in human hands." },
+    tiempo: { es: "Por proyecto", en: "Per project" },
+  },
+  {
+    id: "margen",
+    titulo: { es: "Vendo mucho pero gano poco", en: "I sell a lot but earn little" },
+    fuga: { es: "Margen y costos ocultos", en: "Margin and hidden costs" },
+    solucion: { es: "Costeo de recetas o servicios y rentabilidad real por línea.", en: "Recipe or service costing and actual profitability per line." },
+    recibes: { es: "Cuánto te deja cada producto o servicio y cuáles ajustar de precio o costo.", en: "Real earnings per item/service and what to reprice or adjust." },
+    tiempo: { es: "2 semanas", en: "2 weeks" },
+  },
+];
+
+// ─────────────────────────────────────────────────────────────
+// La carta: servicios de consultoría, auditoría y Growth Partner
+// ─────────────────────────────────────────────────────────────
+export type ServicioCarta = {
+  id: string;
+  nombre: Bi;
+  tiempo: Bi;
+  desc: Bi;
+  notas: Bi;
+  dolores: DolorId[];
+  badge?: Bi;
+};
+
+export const SERVICIOS_CARTA: ServicioCarta[] = [
+  {
+    id: "entendimiento",
+    nombre: { es: "Entendimiento de datos", en: "Data Understanding" },
+    tiempo: { es: "1 semana", en: "1 week" },
+    desc: {
+      es: "Qué datos tienes, dónde están, qué decisiones tomas a ciegas y qué medir primero.",
+      en: "What data you have, where it is, what decisions you make blindly and what to measure first.",
+    },
+    notas: {
+      es: "El punto de partida para no dar palos de ciego.",
+      en: "The starting point to stop guessing in the dark.",
+    },
+    dolores: ["datos"],
+  },
+  {
+    id: "auditoria-datos",
+    nombre: { es: "Auditoría de datos y procesos", en: "Data and Process Audit" },
+    tiempo: { es: "2 semanas", en: "2 weeks" },
+    desc: {
+      es: "Dónde se pierde dinero, clientes y tiempo, con cada número trazado a su fuente.",
+      en: "Where money, customers and time are lost, with every number traced to its source.",
+    },
+    notas: {
+      es: "Cada número respaldado con evidencia, sin inventar nada.",
+      en: "Every number backed by evidence, zero guessing.",
+    },
+    dolores: ["dinero", "margen", "clientes"],
+    badge: { es: "Servicio central", en: "Core service" },
+  },
+  {
+    id: "auditoria-ia",
+    nombre: { es: "Auditoría de IA", en: "AI Audit" },
+    tiempo: { es: "1 semana", en: "1 week" },
+    desc: {
+      es: "Revisamos lo que tu chatbot o IA ya contesta, con tus conversaciones reales: dónde se equivoca, inventa o promete lo que no puede, qué regla le falta y qué te cuesta.",
+      en: "We review what your chatbot or AI is already answering, with your real chats: where it errs, invents or overpromises, what rule is missing and what it costs you.",
+    },
+    notas: {
+      es: "Con tus conversaciones reales. Reglas claras donde la persona decide.",
+      en: "With your real conversations. Clear rules where humans decide.",
+    },
+    dolores: ["chatbot"],
+  },
+  {
+    id: "ciberseguridad-gobernanza",
+    nombre: { es: "Ciberseguridad y gobernanza de IA", en: "AI Cybersecurity and Governance" },
+    tiempo: { es: "Por proyecto", en: "Per project" },
+    desc: {
+      es: "Qué datos entran y salen de tu IA, quién tiene acceso, qué se guarda y qué pasa cuando falla. Gobernanza y manejo de IA dentro de los procesos, sin prometer pentest ni SOC 2.",
+      en: "What data enters and leaves your AI, who has access, what is stored and what happens when it fails. Governance and control within processes, without pentest or SOC 2 claims.",
+    },
+    notas: {
+      es: "Auditoría, reglas y control. No somos empresa de pentesting.",
+      en: "Audit, rules and control. We are not a pentesting firm.",
+    },
+    dolores: ["seguridad"],
+  },
+  {
+    id: "modelado-pronostico",
+    nombre: { es: "Modelado y pronóstico", en: "Modeling and Forecasting" },
+    tiempo: { es: "Por proyecto", en: "Per project" },
+    desc: {
+      es: "Modelos simples y explicables para prever demanda, merma y retorno, siempre con su margen de error y su fuente. Nunca prometemos una fecha exacta ni un número mágico.",
+      en: "Simple, explainable models to forecast demand, waste and returns, always with error margins and sources. We never promise magic dates or numbers.",
+    },
+    notas: {
+      es: "Modelos explicables con margen de error, sin números mágicos.",
+      en: "Explainable models with error margins, no magic numbers.",
+    },
+    dolores: ["dinero", "margen"],
+  },
+  {
+    id: "growth-partner",
+    nombre: { es: "Growth Partner", en: "Growth Partner" },
+    tiempo: { es: "Mensual", en: "Monthly" },
+    desc: {
+      es: "Seguimiento con una métrica base medida cada semana, capacitación al equipo y un porcentaje de la mejora medida.",
+      en: "Ongoing partnership with one baseline metric tracked every week, team training, and a percentage of the measured improvement.",
+    },
+    notas: {
+      es: "Acompañamiento cercano y capacitación. Solo si primero entendimos tus datos.",
+      en: "Close partnership and training. Only after we understand your data first.",
+    },
+    dolores: ["dinero", "clientes", "margen"],
   },
 ];
 
@@ -134,75 +235,134 @@ export type Opcion = { value: string; label: Bi };
 const op = (es: string, en: string): Opcion => ({ value: es, label: { es, en } });
 
 export const GIROS: Opcion[] = [
-  op("Restaurante", "Restaurant"), op("Cafetería", "Coffee shop"), op("Franquicia de alimentos", "Food franchise"), op("Bar", "Bar"),
-  op("Retail", "Retail"), op("Distribución", "Distribution"), op("Hotel", "Hotel"), op("Servicios", "Services"),
-  op("E-commerce", "E-commerce"), op("Otro", "Other"),
+  op("Restaurante o alimentos", "Restaurant or food"),
+  op("Retail o comercio", "Retail or commerce"),
+  op("Distribución o mayoreo", "Distribution or wholesale"),
+  op("Servicios profesionales", "Professional services"),
+  op("Hoteles o turismo", "Hotels or hospitality"),
+  op("E-commerce", "E-commerce"),
+  op("Salud o bienestar", "Healthcare or wellness"),
+  op("Otro", "Other"),
 ];
-export const SUCURSALES: Opcion[] = [op("1", "1"), op("2 a 5", "2 to 5"), op("6 a 15", "6 to 15"), op("Más de 15", "More than 15")];
+
+export const SUCURSALES: Opcion[] = [
+  op("1 sucursal o 1 a 5 personas", "1 location or 1 to 5 people"),
+  op("2 a 5 sucursales o 6 a 20 personas", "2 to 5 locations or 6 to 20 people"),
+  op("6 a 15 sucursales o 21 a 50 personas", "6 to 15 locations or 21 to 50 people"),
+  op("Más de 15 sucursales o más de 50 personas", "More than 15 locations or 50+ people"),
+];
+
 export const REGISTROS: Opcion[] = [
-  op("Libreta", "Notebook"), op("Excel", "Spreadsheets"), op("Caja registradora", "Cash register"),
-  op("Punto de venta (POS)", "Point of sale (POS)"), op("ERP", "ERP"), op("No llevo registro", "I don't track it"),
+  op("Libreta / a mano", "Notebook / by hand"),
+  op("Excel / hojas de cálculo", "Excel / spreadsheets"),
+  op("Punto de venta (POS)", "Point of sale (POS)"),
+  op("CRM", "CRM"),
+  op("WhatsApp", "WhatsApp"),
+  op("ERP / sistema integrado", "ERP / integrated system"),
+  op("No llevamos registro", "We don't track it"),
 ];
+
 export const USA_IA: Opcion[] = [
-  op("Sí", "Yes"), op("No", "No"), op("No sé", "Not sure"),
+  op("Sí", "Yes"),
+  op("No", "No"),
+  op("No sé", "Not sure"),
 ];
+
 export const PROCESOS_DOLOR: Opcion[] = [
-  op("Servicio al cliente", "Customer service"), op("Ventas", "Sales"), op("RH", "HR"), op("Toda la empresa", "Whole company"),
+  op("Servicio al cliente", "Customer service"),
+  op("Ventas", "Sales"),
+  op("RH", "HR"),
+  op("Toda la empresa", "Whole company"),
 ];
+
 export const labelOf = (list: Opcion[], value: string, lang: Lang) => list.find((o) => o.value === value)?.label[lang] ?? value;
 
 export const esRestaurante = (giro: string) =>
-  ["Restaurante", "Cafetería", "Franquicia de alimentos", "Bar"].includes(giro);
+  giro.toLowerCase().includes("restaurante") ||
+  giro.toLowerCase().includes("alimento") ||
+  giro.toLowerCase().includes("cafetería") ||
+  giro.toLowerCase().includes("bar");
 
-/** Rule-based instant recommendation for step (a) of the diagnostic. Returns the lines printed on the ticket. */
+/** Rule-based instant recommendation for the diagnostic ticket. */
 export function recomendacion(
   p: { giro?: string; sucursales: string; registro: string; dolores: DolorId[]; usa_ia?: string; proceso_dolor?: string },
   lang: Lang,
 ): string[] {
   const first = DOLORES.find((d) => d.id === p.dolores[0]);
-  const multi = p.sucursales !== "1" && p.sucursales !== "";
   const L = (es: string, en: string) => (lang === "es" ? es : en);
   const out: string[] = [];
   const rest = !p.giro || esRestaurante(p.giro);
 
-  if (rest) {
+  if (p.dolores.includes("seguridad")) {
+    out.push(
+      L(
+        "Empezaríamos por mapear qué datos entran y salen de tu IA, qué personas tienen acceso y qué protocolos existen cuando la herramienta falla.",
+        "We'd start by mapping what data enters and leaves your AI, who has access, and what protocols exist when the tool fails.",
+      ),
+    );
+    out.push(
+      L(
+        "Regla clara: gobernanza y control operativo dentro de los procesos, sin prometer pentest ni SOC 2.",
+        "Clear rule: operational governance and control within processes, without pentest or SOC 2 claims.",
+      ),
+    );
+  } else if (p.usa_ia === "Sí" || p.dolores.includes("chatbot")) {
+    out.push(
+      L(
+        "Empezaríamos por una Auditoría de IA de 1 semana con tus conversaciones reales: dónde se equivoca, qué inventa y qué regla clara le falta.",
+        "We'd start with a 1-week AI Audit on real chats: where it errs, what it invents, and which clear rule is missing.",
+      ),
+    );
+    out.push(
+      L(
+        "Mediríamos las fallas que generan quejas, devoluciones o ventas perdidas, con cada caso trazado a su conversación original.",
+        "We'd measure failures that cause complaints, refunds, or lost sales, with each case traced to its original chat.",
+      ),
+    );
+  } else if (rest) {
     out.push(
       first
-        ? L(`Empezaríamos por tu fuga de ${first.fuga.es.toLowerCase()}: ${first.solucion.es.charAt(0).toLowerCase()}${first.solucion.es.slice(1)}`,
-            `We'd start with your ${first.fuga.en.toLowerCase()} leak: ${first.solucion.en.charAt(0).toLowerCase()}${first.solucion.en.slice(1)}`)
-        : L("Empezaríamos por ubicar dónde se va el dinero en pesos: merma, margen por platillo, faltantes y sucursales.",
-            "We'd start by finding where money is lost in pesos: waste, margin per dish, shortfalls and locations."),
+        ? L(
+            `Empezaríamos por tu dolor de ${first.fuga.es.toLowerCase()}: ${first.solucion.es.charAt(0).toLowerCase()}${first.solucion.es.slice(1)}`,
+            `We'd start with your ${first.fuga.en.toLowerCase()}: ${first.solucion.en.charAt(0).toLowerCase()}${first.solucion.en.slice(1)}`,
+          )
+        : L(
+            "Empezaríamos por ubicar dónde se va el dinero en pesos: merma, margen por platillo, faltantes y sucursales.",
+            "We'd start by finding where money is lost in pesos: waste, dish margins, shortages, and branches.",
+          ),
     );
     out.push(
-      p.registro === "Libreta" || p.registro === "No llevo registro"
-        ? L("Como llevas registro a mano, te daríamos un formato sencillo para fotografiar o capturar lo esencial durante 2 semanas.",
-            "Since you track by hand, we'd give you a simple format to photograph or capture the essentials for 2 weeks.")
-        : p.registro === "Excel"
-          ? L("Con tus archivos de Excel de ventas y compras basta para arrancar.", "Your sales and purchase spreadsheets are enough to start.")
-          : L("Con un reporte exportado de tu sistema basta para arrancar; no tienes que cambiar nada.", "An export from your system is enough to start; you don't have to change anything."),
-    );
-    if (multi && !p.dolores.includes("sucursal"))
-      out.push(L("Como tienes varias sucursales, compararlas suele mostrar rápido dónde está la diferencia.",
-                 "With several locations, comparing them usually shows quickly where the difference is."));
-  } else if (p.usa_ia === "Sí") {
-    out.push(
-      L("Empezaríamos por una Auditoría de IA de 1 semana con tus conversaciones reales: dónde se equivoca, qué regla le falta y qué te cuesta.",
-        "We'd start with a 1-week AI Audit on your real conversations: where it gets things wrong, what rule is missing and what it costs you."),
-    );
-    out.push(
-      L("Mediríamos primero los casos que generan devoluciones, quejas o ventas perdidas, con cada número trazado a su conversación.",
-        "We'd first measure the cases causing refunds, complaints or lost sales, with every number traced to its conversation."),
+      p.registro.includes("Libreta") || p.registro.includes("No llevamos")
+        ? L(
+            "Como llevas registro manual, te daríamos un formato ágil para fotografiar o capturar lo esencial durante 2 semanas.",
+            "Since you track manually, we'd provide a simple format to photo or log essentials for 2 weeks.",
+          )
+        : p.registro.includes("Excel")
+          ? L("Con tus archivos de Excel de ventas y compras basta para arrancar; no tienes que cambiar nada.", "Your existing sales and purchase spreadsheets are enough to start; no system changes needed.")
+          : L("Con un reporte exportado de tu sistema (POS/ERP) basta para arrancar sin alterar tu operación.", "An export from your existing system (POS/ERP) is enough to start without disrupting operations."),
     );
   } else {
     const area = p.proceso_dolor && p.proceso_dolor !== "Toda la empresa" ? p.proceso_dolor.toLowerCase() : "servicio al cliente";
     out.push(
-      L(`Antes de integrar IA, empezaríamos entendiendo cómo trabajan hoy en ${area} y con qué datos cuentan.`,
-        `Before integrating AI, we'd start by understanding how your team actually works in ${p.proceso_dolor && p.proceso_dolor !== "Toda la empresa" ? labelOf(PROCESOS_DOLOR, p.proceso_dolor, "en").toLowerCase() : "customer service"} and what data you have.`),
+      L(
+        `Antes de pensar en software o IA, entenderíamos cómo trabaja tu equipo hoy en ${area} y con qué datos cuentan.`,
+        `Before thinking about software or AI, we'd understand how your team actually works in ${p.proceso_dolor && p.proceso_dolor !== "Toda la empresa" ? labelOf(PROCESOS_DOLOR, p.proceso_dolor, "en").toLowerCase() : "customer service"} and what data exists.`,
+      ),
     );
     out.push(
-      L("Te diríamos qué integrar primero, con qué reglas claras y qué dejar en manos de tu equipo.",
-        "We'd tell you what to integrate first, with clear rules and what should stay in your team's hands."),
+      L(
+        "Te diríamos qué ordenar primero, con reglas claras y qué decisiones deben quedarse en manos de tu equipo.",
+        "We'd outline what to organize first, with clear rules, and which decisions must stay in human hands.",
+      ),
     );
   }
+
+  out.push(
+    L(
+      "Promesa Grain: no servimos lo que no está en la comanda. Si no está en tus datos, no lo inventamos; te lo preguntamos.",
+      "Grain promise: we don't serve what's not on the ticket. If it's not in your data, we don't invent it; we ask you.",
+    ),
+  );
+
   return out;
 }
