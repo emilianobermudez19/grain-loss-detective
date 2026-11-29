@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AvisoDePrivacidadRouteImport } from './routes/aviso-de-privacidad'
+import { Route as PoliticaDeCookiesRouteImport } from './routes/politica-de-cookies'
+import { Route as TerminosYCondicionesRouteImport } from './routes/terminos-y-condiciones'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +30,69 @@ const AvisoDePrivacidadRoute = AvisoDePrivacidadRouteImport.update({
   path: '/aviso-de-privacidad',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PoliticaDeCookiesRoute = PoliticaDeCookiesRouteImport.update({
+  id: '/politica-de-cookies',
+  path: '/politica-de-cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminosYCondicionesRoute = TerminosYCondicionesRouteImport.update({
+  id: '/terminos-y-condiciones',
+  path: '/terminos-y-condiciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
+  '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
+  '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
+  '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/aviso-de-privacidad'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/aviso-de-privacidad'
+    | '/politica-de-cookies'
+    | '/terminos-y-condiciones'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/aviso-de-privacidad'
-  id: '__root__' | '/' | '/admin' | '/aviso-de-privacidad'
+  to:
+    | '/'
+    | '/admin'
+    | '/aviso-de-privacidad'
+    | '/politica-de-cookies'
+    | '/terminos-y-condiciones'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/aviso-de-privacidad'
+    | '/politica-de-cookies'
+    | '/terminos-y-condiciones'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   AvisoDePrivacidadRoute: typeof AvisoDePrivacidadRoute
+  PoliticaDeCookiesRoute: typeof PoliticaDeCookiesRoute
+  TerminosYCondicionesRoute: typeof TerminosYCondicionesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +118,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AvisoDePrivacidadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/politica-de-cookies': {
+      id: '/politica-de-cookies'
+      path: '/politica-de-cookies'
+      fullPath: '/politica-de-cookies'
+      preLoaderRoute: typeof PoliticaDeCookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminos-y-condiciones': {
+      id: '/terminos-y-condiciones'
+      path: '/terminos-y-condiciones'
+      fullPath: '/terminos-y-condiciones'
+      preLoaderRoute: typeof TerminosYCondicionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +139,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   AvisoDePrivacidadRoute: AvisoDePrivacidadRoute,
+  PoliticaDeCookiesRoute: PoliticaDeCookiesRoute,
+  TerminosYCondicionesRoute: TerminosYCondicionesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

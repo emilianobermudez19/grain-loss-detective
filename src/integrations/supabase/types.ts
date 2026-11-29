@@ -27,8 +27,10 @@ export type Database = {
           notas: string | null
           prediagnostico_texto: string | null
           preocupaciones: string[]
+          proceso_dolor: string | null
           registro_ventas: string | null
           sucursales: string | null
+          usa_ia: string | null
           whatsapp: string | null
         }
         Insert: {
@@ -43,8 +45,10 @@ export type Database = {
           notas?: string | null
           prediagnostico_texto?: string | null
           preocupaciones?: string[]
+          proceso_dolor?: string | null
           registro_ventas?: string | null
           sucursales?: string | null
+          usa_ia?: string | null
           whatsapp?: string | null
         }
         Update: {
@@ -59,8 +63,10 @@ export type Database = {
           notas?: string | null
           prediagnostico_texto?: string | null
           preocupaciones?: string[]
+          proceso_dolor?: string | null
           registro_ventas?: string | null
           sucursales?: string | null
+          usa_ia?: string | null
           whatsapp?: string | null
         }
         Relationships: []

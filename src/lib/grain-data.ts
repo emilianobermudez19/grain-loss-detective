@@ -58,7 +58,19 @@ export const EJEMPLO = {
   mermaDeMas: 44000, // Sur contra el promedio de las otras dos
   margenBajo: 83000, // utilidad extra si la arrachera dejara lo mismo que el resto del menú
   platillo: { nombre: "Arrachera", margen: 41, menu: 70 },
-  recuperable: 128000,
+  recuperable: 127000,
+};
+
+// PYME de ejemplo (servicio al cliente): datos ficticios para la segunda demo.
+export const EJEMPLO_PYME = {
+  conversaciones: 1240,
+  respuestasFallan: 148,
+  costoMensual: 62000,
+  fallas: [
+    { motivo: { es: "Promete entregas o descuentos fuera de regla", en: "Promises deliveries or discounts outside policy" }, casos: 68 },
+    { motivo: { es: "No escala quejas urgentes a una persona", en: "Fails to escalate urgent complaints to a person" }, casos: 47 },
+    { motivo: { es: "Contesta con precios o inventario desactualizado", en: "Replies with outdated prices or stock" }, casos: 33 },
+  ],
 };
 
 // ─────────────────────────────────────────────────────────────
@@ -131,31 +143,66 @@ export const REGISTROS: Opcion[] = [
   op("Libreta", "Notebook"), op("Excel", "Spreadsheets"), op("Caja registradora", "Cash register"),
   op("Punto de venta (POS)", "Point of sale (POS)"), op("ERP", "ERP"), op("No llevo registro", "I don't track it"),
 ];
+export const USA_IA: Opcion[] = [
+  op("Sí", "Yes"), op("No", "No"), op("No sé", "Not sure"),
+];
+export const PROCESOS_DOLOR: Opcion[] = [
+  op("Servicio al cliente", "Customer service"), op("Ventas", "Sales"), op("RH", "HR"), op("Toda la empresa", "Whole company"),
+];
 export const labelOf = (list: Opcion[], value: string, lang: Lang) => list.find((o) => o.value === value)?.label[lang] ?? value;
 
+export const esRestaurante = (giro: string) =>
+  ["Restaurante", "Cafetería", "Franquicia de alimentos", "Bar"].includes(giro);
+
 /** Rule-based instant recommendation for step (a) of the diagnostic. Returns the lines printed on the ticket. */
-export function recomendacion(p: { sucursales: string; registro: string; dolores: DolorId[] }, lang: Lang): string[] {
+export function recomendacion(
+  p: { giro?: string; sucursales: string; registro: string; dolores: DolorId[]; usa_ia?: string; proceso_dolor?: string },
+  lang: Lang,
+): string[] {
   const first = DOLORES.find((d) => d.id === p.dolores[0]);
   const multi = p.sucursales !== "1" && p.sucursales !== "";
   const L = (es: string, en: string) => (lang === "es" ? es : en);
   const out: string[] = [];
-  out.push(
-    first
-      ? L(`Empezaríamos por tu fuga de ${first.fuga.es.toLowerCase()}: ${first.solucion.es.charAt(0).toLowerCase()}${first.solucion.es.slice(1)}`,
-          `We'd start with your ${first.fuga.en.toLowerCase()} leak: ${first.solucion.en.charAt(0).toLowerCase()}${first.solucion.en.slice(1)}`)
-      : L("Empezaríamos por ubicar dónde se va el dinero: merma, margen por platillo y faltantes.",
-          "We'd start by finding where the money goes: waste, margin per dish and shortfalls."),
-  );
-  out.push(
-    p.registro === "Libreta" || p.registro === "No llevo registro"
-      ? L("Como llevas registro a mano, te daríamos un formato sencillo para fotografiar o capturar lo esencial durante 2 semanas.",
-          "Since you track by hand, we'd give you a simple format to photograph or capture the essentials for 2 weeks.")
-      : p.registro === "Excel"
-        ? L("Con tus archivos de Excel de ventas y compras basta para arrancar.", "Your sales and purchase spreadsheets are enough to start.")
-        : L("Con un reporte exportado de tu sistema basta para arrancar; no tienes que cambiar nada.", "An export from your system is enough to start; you don't have to change anything."),
-  );
-  if (multi && !p.dolores.includes("sucursal"))
-    out.push(L("Como tienes varias sucursales, compararlas suele mostrar rápido dónde está la diferencia.",
-               "With several locations, comparing them usually shows quickly where the difference is."));
+  const rest = !p.giro || esRestaurante(p.giro);
+
+  if (rest) {
+    out.push(
+      first
+        ? L(`Empezaríamos por tu fuga de ${first.fuga.es.toLowerCase()}: ${first.solucion.es.charAt(0).toLowerCase()}${first.solucion.es.slice(1)}`,
+            `We'd start with your ${first.fuga.en.toLowerCase()} leak: ${first.solucion.en.charAt(0).toLowerCase()}${first.solucion.en.slice(1)}`)
+        : L("Empezaríamos por ubicar dónde se va el dinero en pesos: merma, margen por platillo, faltantes y sucursales.",
+            "We'd start by finding where money is lost in pesos: waste, margin per dish, shortfalls and locations."),
+    );
+    out.push(
+      p.registro === "Libreta" || p.registro === "No llevo registro"
+        ? L("Como llevas registro a mano, te daríamos un formato sencillo para fotografiar o capturar lo esencial durante 2 semanas.",
+            "Since you track by hand, we'd give you a simple format to photograph or capture the essentials for 2 weeks.")
+        : p.registro === "Excel"
+          ? L("Con tus archivos de Excel de ventas y compras basta para arrancar.", "Your sales and purchase spreadsheets are enough to start.")
+          : L("Con un reporte exportado de tu sistema basta para arrancar; no tienes que cambiar nada.", "An export from your system is enough to start; you don't have to change anything."),
+    );
+    if (multi && !p.dolores.includes("sucursal"))
+      out.push(L("Como tienes varias sucursales, compararlas suele mostrar rápido dónde está la diferencia.",
+                 "With several locations, comparing them usually shows quickly where the difference is."));
+  } else if (p.usa_ia === "Sí") {
+    out.push(
+      L("Empezaríamos por una Auditoría de IA de 1 semana con tus conversaciones reales: dónde se equivoca, qué regla le falta y qué te cuesta.",
+        "We'd start with a 1-week AI Audit on your real conversations: where it gets things wrong, what rule is missing and what it costs you."),
+    );
+    out.push(
+      L("Mediríamos primero los casos que generan devoluciones, quejas o ventas perdidas, con cada número trazado a su conversación.",
+        "We'd first measure the cases causing refunds, complaints or lost sales, with every number traced to its conversation."),
+    );
+  } else {
+    const area = p.proceso_dolor && p.proceso_dolor !== "Toda la empresa" ? p.proceso_dolor.toLowerCase() : "servicio al cliente";
+    out.push(
+      L(`Antes de integrar IA, empezaríamos entendiendo cómo trabajan hoy en ${area} y con qué datos cuentan.`,
+        `Before integrating AI, we'd start by understanding how your team actually works in ${p.proceso_dolor && p.proceso_dolor !== "Toda la empresa" ? labelOf(PROCESOS_DOLOR, p.proceso_dolor, "en").toLowerCase() : "customer service"} and what data you have.`),
+    );
+    out.push(
+      L("Te diríamos qué integrar primero, con qué reglas claras y qué dejar en manos de tu equipo.",
+        "We'd tell you what to integrate first, with clear rules and what should stay in your team's hands."),
+    );
+  }
   return out;
 }

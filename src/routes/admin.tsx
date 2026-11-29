@@ -30,7 +30,8 @@ const ESTADOS = ["nuevo", "contactado", "llamada agendada", "piloto", "cliente",
 type Row = {
   id: string; fecha: string; nombre: string; negocio: string; correo: string; whatsapp: string | null;
   giro: string | null; sucursales: string | null; registro_ventas: string | null; preocupaciones: string[];
-  detalle: string | null; prediagnostico_texto: string | null; estado: string; notas: string | null;
+  usa_ia: string | null; proceso_dolor: string | null; detalle: string | null; prediagnostico_texto: string | null;
+  estado: string; notas: string | null;
 };
 
 function Admin() {
@@ -164,6 +165,8 @@ function Detalle({ r, onSave }: { r: Row; onSave: (n: string) => void }) {
         <dt className="text-muted-foreground">Correo</dt><dd>{r.correo}</dd>
         <dt className="text-muted-foreground">WhatsApp</dt><dd>{r.whatsapp || "—"}</dd>
         <dt className="text-muted-foreground">Registro</dt><dd>{r.registro_ventas}</dd>
+        <dt className="text-muted-foreground">Usa IA</dt><dd>{r.usa_ia || "—"}</dd>
+        <dt className="text-muted-foreground">Proceso</dt><dd>{r.proceso_dolor || "—"}</dd>
         <dt className="text-muted-foreground">Preocupa</dt><dd>{r.preocupaciones.join(", ") || "—"}</dd>
         <dt className="text-muted-foreground">Detalle</dt><dd>{r.detalle || "—"}</dd>
       </dl>

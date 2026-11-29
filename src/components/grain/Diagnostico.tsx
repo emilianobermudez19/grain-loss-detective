@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { CAL_LINK, DOLORES, GIROS, REGISTROS, SUCURSALES, labelOf, recomendacion, type DolorId } from "@/lib/grain-data";
+import { CAL_LINK, DOLORES, GIROS, PROCESOS_DOLOR, REGISTROS, SUCURSALES, USA_IA, labelOf, recomendacion, type DolorId } from "@/lib/grain-data";
 import { enviarDiagnostico } from "@/lib/diagnostico.functions";
 import { crearPdfPrediagnostico } from "@/lib/pdf";
 import { useLang, useT } from "@/lib/i18n";
@@ -23,6 +23,8 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
   const [giro, setGiro] = useState("");
   const [sucursales, setSucursales] = useState("");
   const [registro, setRegistro] = useState("");
+  const [usaIa, setUsaIa] = useState("");
+  const [procesoDolor, setProcesoDolor] = useState("");
   const [dolores, setDolores] = useState<DolorId[]>(preset);
   const [detalle, setDetalle] = useState("");
   const [c, setC] = useState({ nombre: "", negocio: "", correo: "", whatsapp: "", website: "" });
@@ -53,15 +55,17 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
       { kind: "item", label: t({ es: "Giro", en: "Business" }), value: labelOf(GIROS, giro, lang) },
       { kind: "item", label: t({ es: "Sucursales", en: "Locations" }), value: labelOf(SUCURSALES, sucursales, lang) },
       { kind: "item", label: t({ es: "Registro", en: "Tracking" }), value: labelOf(REGISTROS, registro, lang) },
+      ...(usaIa ? [{ kind: "item" as const, label: t({ es: "Usa IA / chatbot", en: "Uses AI / chatbot" }), value: labelOf(USA_IA, usaIa, lang) }] : []),
+      ...(procesoDolor ? [{ kind: "item" as const, label: t({ es: "Proceso", en: "Process" }), value: labelOf(PROCESOS_DOLOR, procesoDolor, lang) }] : []),
       { kind: "sep" },
     ];
     const fugas = dolores.map((id) => DOLORES.find((d) => d.id === id)).filter((d): d is (typeof DOLORES)[number] => Boolean(d));
     if (fugas.length) fugas.forEach((f) => rows.push({ kind: "item", label: `× ${t(f.fuga)}`, value: t(f.tiempo) }));
     else rows.push({ kind: "item", label: t({ es: "× Diagnóstico general", en: "× General diagnosis" }), value: t({ es: "30 días", en: "30 days" }) });
     rows.push({ kind: "sep" });
-    recomendacion({ sucursales, registro, dolores }, lang).forEach((line) => rows.push({ kind: "text", text: line }));
+    recomendacion({ giro, sucursales, registro, dolores, usa_ia: usaIa, proceso_dolor: procesoDolor }, lang).forEach((line) => rows.push({ kind: "text", text: line }));
     return rows;
-  }, [giro, sucursales, registro, dolores, lang, t]);
+  }, [giro, sucursales, registro, usaIa, procesoDolor, dolores, lang, t]);
 
   const pasoA = (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,6 +85,7 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
       const r = await send({
         data: {
           ...c, giro, sucursales, registro_ventas: registro,
+          usa_ia: usaIa, proceso_dolor: procesoDolor,
           preocupaciones: dolores.map((id) => DOLORES.find((d) => d.id === id)?.titulo.es ?? id),
           detalle, acepta: true, startedAt: started.current, idioma: lang,
         },
@@ -131,6 +136,18 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
               <select id="reg" className={sel} value={registro} onChange={(e) => setRegistro(e.target.value)}>
                 <option value="">{t({ es: "Elige…", en: "Choose…" })}</option>
                 {REGISTROS.map((g) => <option key={g.value} value={g.value}>{t(g.label)}</option>)}
+              </select></div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-1.5"><Label htmlFor="usa-ia">{t({ es: "¿Ya usan IA o chatbot?", en: "Do you already use AI or a chatbot?" })}</Label>
+              <select id="usa-ia" className={sel} value={usaIa} onChange={(e) => setUsaIa(e.target.value)}>
+                <option value="">{t({ es: "Elige…", en: "Choose…" })}</option>
+                {USA_IA.map((g) => <option key={g.value} value={g.value}>{t(g.label)}</option>)}
+              </select></div>
+            <div className="grid gap-1.5"><Label htmlFor="proceso">{t({ es: "¿Qué proceso duele más?", en: "Which process hurts the most?" })}</Label>
+              <select id="proceso" className={sel} value={procesoDolor} onChange={(e) => setProcesoDolor(e.target.value)}>
+                <option value="">{t({ es: "Elige…", en: "Choose…" })}</option>
+                {PROCESOS_DOLOR.map((g) => <option key={g.value} value={g.value}>{t(g.label)}</option>)}
               </select></div>
           </div>
           <fieldset className="grid gap-2">
