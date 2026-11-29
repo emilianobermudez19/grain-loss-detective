@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
         content:
           "Entendemos tus datos y tus procesos antes de venderte IA. Auditamos dónde pierdes dinero y clientes, y te ayudamos a recuperarlo, con cada número trazado a su fuente.",
       },
-      { property: "og:title", content: "Grain Consulting · Directo al punto" },
+      { property: "og:title", content: "Grain Consulting · Directo al grano" },
       { property: "og:description", content: "Entendemos tus datos y tus procesos antes de venderte IA." },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "es_MX" },
@@ -77,7 +77,7 @@ function Index() {
         <Hero />
 
         {/* LA BARRA */}
-        <section id="barra" className="relative overflow-hidden bg-paper py-20">
+        <section id="barra" className="relative overflow-hidden bg-paper py-16">
           <NodeMesh pulse={pulse} />
           <div className="relative mx-auto max-w-6xl px-4">
             <Eyebrow>{t({ es: "La barra", en: "The bar" })}</Eyebrow>
@@ -153,6 +153,24 @@ function Index() {
           </div>
         </section>
 
+        {/* DIAGNÓSTICO */}
+        <section id="diagnostico" className="relative overflow-hidden py-20">
+          <div className="relative mx-auto max-w-5xl px-4">
+            <Eyebrow>{t({ es: "Diagnóstico", en: "Diagnosis" })}</Eyebrow>
+            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "Pide tu prediagnóstico", en: "Request your pre-diagnosis" })}</h2>
+            <p className="mt-2 max-w-2xl text-muted-foreground">
+              {t({
+                es: "Tres minutos. Obtén tu prediagnóstico al instante y solicita tu diagnóstico a fondo gratis con Emiliano.",
+                en: "Three minutes. Get your instant pre-diagnosis and request your free deep diagnosis with Emiliano.",
+              })}
+            </p>
+            <div className="mt-8">
+              <Diagnostico preset={preset} />
+            </div>
+          </div>
+        </section>
+
+
         {/* POR INDUSTRIA, ATERRIZADO */}
         <Industrias onPedir={irADiagnostico} />
 
@@ -161,12 +179,6 @@ function Index() {
 
         {/* CALCULADORA */}
         <Calculadora />
-
-        {/* POR QUÉ IMPORTA */}
-        <PorQueImporta />
-
-        {/* ASÍ LEEMOS TU OPERACIÓN */}
-        <ComoLeemos />
 
         {/* CÓMO TRABAJAMOS: Entender, Auditar, Mejorar, Medir */}
         <ComoTrabajamos />
@@ -186,26 +198,9 @@ function Index() {
         {/* ASÍ SE VE LO QUE RECIBES */}
         <Demo />
 
-        {/* DIAGNÓSTICO */}
-        <section id="diagnostico" className="relative overflow-hidden py-20">
-          <div className="relative mx-auto max-w-5xl px-4">
-            <Eyebrow>{t({ es: "Diagnóstico", en: "Diagnosis" })}</Eyebrow>
-            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "Pide tu prediagnóstico", en: "Request your pre-diagnosis" })}</h2>
-            <p className="mt-2 max-w-2xl text-muted-foreground">
-              {t({
-                es: "Tres minutos. Obtén tu prediagnóstico al instante y solicita tu diagnóstico a fondo gratis con Emiliano.",
-                en: "Three minutes. Get your instant pre-diagnosis and request your free deep diagnosis with Emiliano.",
-              })}
-            </p>
-            <div className="mt-8">
-              <Diagnostico preset={preset} />
-            </div>
-          </div>
-        </section>
-
         <Faq />
 
-        <section className="relative overflow-hidden bg-deep py-20 text-deep-foreground">
+        <section className="relative overflow-hidden bg-deep py-16 text-deep-foreground">
           <NodeMesh dark />
           <div className="relative mx-auto max-w-3xl px-4 text-center">
             <PilotosBadge dark />
@@ -267,21 +262,21 @@ function Hero() {
         <div>
           <h1 className="text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl">
             {t({
-              es: "Directo al punto: cuánto dinero pierde tu negocio ",
+              es: "Directo al grano: cuánto dinero pierde tu negocio ",
               en: "Straight to the point: how much money your business loses ",
             })}
             <span className="text-primary">{t({ es: "y dónde.", en: "and where." })}</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             {t({
-              es: "Entendemos tus datos y tus procesos antes de venderte IA. Auditamos dónde pierdes dinero y clientes, y te ayudamos a recuperarlo, con cada número trazado a su fuente.",
-              en: "We understand your data and processes before selling you AI. We audit where you lose money and customers, and help you recover it, in pesos and with every number traced to its source.",
+              es: "Dedicados al uso y manejo de datos para accionar y escalar tu negocio. Entendemos tus datos y tus procesos, auditamos dónde pierdes dinero y clientes, y te ayudamos a recuperarlo, con cada número trazado a su fuente.",
+              en: "Dedicated to using and managing data to take action and scale your business. We understand your data and processes, audit where you lose money and customers, and help you recover it, with every number traced to its source.",
             })}
           </p>
           <p className="mt-3 text-sm font-medium text-foreground">
             {t({
-              es: "No vendemos software ni agentes autónomos. Somos asesores, capacitadores y Growth Partners.",
-              en: "We don't sell software or autonomous agents. We are advisors, trainers, and Growth Partners.",
+              es: "Asesores, capacitadores y Growth Partners en datos e IA.",
+              en: "Advisors, trainers, and Growth Partners in data and AI.",
             })}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -333,6 +328,8 @@ function Industrias({ onPedir }: { onPedir: (ids: DolorId[]) => void }) {
     nota?: Bi;
     dolores: DolorId[];
     Ilus: () => React.ReactElement;
+    img?: string;
+    imgAlt?: Bi;
   }[] = [
     {
       id: "restaurantes",
@@ -351,6 +348,11 @@ function Industrias({ onPedir }: { onPedir: (ids: DolorId[]) => void }) {
       },
       dolores: ["dinero", "margen"],
       Ilus: IlusIndustriaRestaurante,
+      img: "/grain-restaurantes.webp",
+      imgAlt: {
+        es: "Merma en restaurantes: plato medido en báscula para saber cuánto se tira",
+        en: "Restaurant waste: a weighed plate to measure how much is thrown away",
+      },
     },
     {
       id: "servicio",
@@ -373,6 +375,11 @@ function Industrias({ onPedir }: { onPedir: (ids: DolorId[]) => void }) {
       },
       dolores: ["chatbot", "clientes"],
       Ilus: IlusIndustriaServicio,
+      img: "/grain-servicio.webp",
+      imgAlt: {
+        es: "Servicio al cliente: burbujas de chat que se convierten en checklist con una palomita",
+        en: "Customer service: chat bubbles turning into a checklist with a checkmark",
+      },
     },
     {
       id: "retail",
@@ -391,6 +398,11 @@ function Industrias({ onPedir }: { onPedir: (ids: DolorId[]) => void }) {
       },
       dolores: ["dinero", "datos"],
       Ilus: IlusIndustriaRetail,
+      img: "/grain-retail.webp",
+      imgAlt: {
+        es: "Retail y distribución: cajas e inventario auditados con lupa",
+        en: "Retail and distribution: boxes and inventory audited with a magnifying glass",
+      },
     },
     {
       id: "hoteles",
@@ -409,6 +421,11 @@ function Industrias({ onPedir }: { onPedir: (ids: DolorId[]) => void }) {
       },
       dolores: ["clientes", "margen"],
       Ilus: IlusIndustriaHoteles,
+      img: "/grain-hoteles.webp",
+      imgAlt: {
+        es: "Hoteles y servicios: campana de recepción, llave y checklist",
+        en: "Hotels and services: reception bell, key and checklist",
+      },
     },
     {
       id: "ecommerce",
@@ -427,11 +444,16 @@ function Industrias({ onPedir }: { onPedir: (ids: DolorId[]) => void }) {
       },
       dolores: ["datos", "clientes"],
       Ilus: IlusIndustriaEcommerce,
+      img: "/grain-ecommerce.webp",
+      imgAlt: {
+        es: "E-commerce: carrito y paquete con lupa sobre una gráfica",
+        en: "E-commerce: cart and package with a magnifying glass over a chart",
+      },
     },
   ];
 
   return (
-    <section id="industrias" className="py-20">
+    <section id="industrias" className="py-16">
       <div className="mx-auto max-w-6xl px-4">
         <Eyebrow>{t({ es: "Por industria", en: "By industry" })}</Eyebrow>
         <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
@@ -448,6 +470,16 @@ function Industrias({ onPedir }: { onPedir: (ids: DolorId[]) => void }) {
           {industrias.map((ind, i) => (
             <Reveal key={ind.id} delay={i * 80} className="flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6">
               <div>
+                {ind.img && (
+                  <img
+                    src={ind.img}
+                    alt={t(ind.imgAlt!)}
+                    className="mb-4 h-36 w-full rounded-xl object-cover"
+                    width={600}
+                    height={400}
+                    loading="lazy"
+                  />
+                )}
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <h3 className="font-display text-xl font-bold">{t(ind.titulo)}</h3>
                   <div className="h-12 w-12 shrink-0 rounded-xl bg-paper p-2">
@@ -506,11 +538,11 @@ function DosCaminos() {
     },
   ];
   return (
-    <section id="caminos" className="bg-paper py-20">
+    <section id="caminos" className="bg-paper py-16">
       <div className="mx-auto max-w-6xl px-4">
         <Eyebrow>{t({ es: "Dos caminos", en: "Two paths" })}</Eyebrow>
         <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
-          {t({ es: "No es lo mismo un restaurante que una PYME.", en: "A restaurant is not the same as an SMB." })}
+          {t({ es: "Dos caminos, una misma forma de trabajar.", en: "Two paths, one way of working." })}
         </h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {caminos.map((c, i) => (
@@ -549,10 +581,17 @@ function Calculadora() {
     return { mes, anio: mes * 12, recupera: mes * 0.26 };
   }, [ventas, suc, pct]);
   return (
-    <section className="py-20">
+    <section className="py-12">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-2">
         <div>
-          <h2 className="text-3xl font-bold sm:text-4xl">{t({ es: "¿Cuánto se te puede estar yendo?", en: "How much could be slipping away?" })}</h2>
+          <Eyebrow>{t({ es: "Ejemplo: restaurantes", en: "Example: restaurants" })}</Eyebrow>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "¿Cuánto se te puede estar yendo?", en: "How much could be slipping away?" })}</h2>
+          <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+            {t({
+              es: "Para PYMEs de servicios el diagnóstico usa tus números reales, no esta calculadora.",
+              en: "For service SMBs, the diagnosis uses your real numbers, not this calculator.",
+            })}
+          </p>
           <div className="mt-8 grid gap-5">
             <div className="grid gap-1.5">
               <Label htmlFor="v">{t({ es: "Ventas mensuales por sucursal (MXN)", en: "Monthly sales per location (MXN)" })}</Label>
@@ -623,89 +662,25 @@ function Calculadora() {
               en: "Reference: on average, 114 restaurants in 12 countries cut their waste 26% in one year by measuring it (Champions 12.3). This is an estimate; the diagnosis gives you your real number.",
             })}
           </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PorQueImporta() {
-  const t = useT();
-  const pctFmt = (n: number) => `${Math.round(n)}%`;
-  return (
-    <section className="bg-deep py-20 text-deep-foreground">
-      <div className="mx-auto max-w-6xl px-4">
-        <h2 className="text-3xl font-bold sm:text-4xl">{t({ es: "Por qué importa", en: "Why it matters" })}</h2>
-        <div className="mt-10 grid gap-8 sm:grid-cols-3">
-          <div className="border-t border-secondary/40 pt-5">
-            <p className="font-display text-4xl font-bold text-secondary">{t({ es: "2.4% a 6%", en: "2.4% to 6%" })}</p>
-            <p className="mt-3">
-              {t({
-                es: "Utilidad típica de un restaurante. Cada peso que se tira sale de ahí.",
-                en: "A restaurant's typical profit. Every peso thrown away comes out of it.",
+          <figure className="mt-5 overflow-hidden rounded-xl border border-border bg-card p-3">
+            <img
+              src="/grain-modelado.webp"
+              alt={t({
+                es: "Modelado y pronóstico: línea de tendencia con pronóstico punteado y lupa sobre un punto",
+                en: "Modeling and forecasting: trend line with a dotted forecast and a magnifying glass on one point",
               })}
-            </p>
-            <p className="mt-3 text-xs opacity-70">{t({ es: "Fuente: EY, referencia de EE. UU.", en: "Source: EY, US reference" })}</p>
-          </div>
-          <div className="border-t border-secondary/40 pt-5">
-            <p className="font-display text-4xl font-bold text-secondary">
-              {t({ es: "Hasta ", en: "Up to " })}
-              <CountUp value={40} format={pctFmt} />
-            </p>
-            <p className="mt-3">{t({ es: "Alza de algunos insumos en 2026.", en: "Rise in some ingredient costs in 2026 (Mexico)." })}</p>
-            <p className="mt-3 text-xs opacity-70">{t({ es: "Fuente: CANIRAC vía Expansión", en: "Source: CANIRAC via Expansión" })}</p>
-          </div>
-          <div className="border-t border-secondary/40 pt-5">
-            <p className="font-display text-4xl font-bold text-secondary">
-              $<CountUp value={7} format={(n) => String(Math.round(n))} />
-              {t({ es: " por cada $1", en: " for every $1" })}
-            </p>
-            <p className="mt-3">{t({ es: "Lo que ahorraron restaurantes que midieron su desperdicio.", en: "What restaurants saved by measuring their waste." })}</p>
-            <p className="mt-3 text-xs opacity-70">{t({ es: "Fuente: Champions 12.3", en: "Source: Champions 12.3" })}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** Analytic illustrations: how Grain "reads" an operation, from raw notes to a decision. */
-function ComoLeemos() {
-  const t = useT();
-  const pasos: { titulo: Bi; texto: Bi; Ilus: () => React.ReactElement }[] = [
-    {
-      titulo: { es: "Tus datos, como estén", en: "Your data, as it is" },
-      texto: { es: "Comandas, libretas, facturas, reseñas, chats y exports del punto de venta.", en: "Order tickets, notebooks, invoices, reviews, chats and POS exports." },
-      Ilus: IlusDatos,
-    },
-    {
-      titulo: { es: "Los cruzamos", en: "We connect them" },
-      texto: { es: "Ventas contra compras contra lo que se tira o se promete mal. Ahí aparece la fuga.", en: "Sales vs purchases vs waste or wrong promises. That's where the leak shows up." },
-      Ilus: IlusCruce,
-    },
-    {
-      titulo: { es: "Reglas y acciones", en: "Rules and actions" },
-      texto: { es: "Un número trazado a su fuente y reglas claras donde tu equipo decide.", en: "A number traced to its source and clear rules where your team decides." },
-      Ilus: IlusDecision,
-    },
-  ];
-  return (
-    <section className="py-20">
-      <div className="mx-auto max-w-6xl px-4">
-        <Eyebrow>{t({ es: "Así leemos tu operación", en: "How we read your operation" })}</Eyebrow>
-        <h2 className="mt-2 max-w-2xl text-3xl font-bold sm:text-4xl">{t({ es: "De la libreta a la decisión.", en: "From the notebook to the decision." })}</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {pasos.map(({ titulo, texto, Ilus }, i) => (
-            <Reveal key={i} delay={i * 140} className="overflow-hidden rounded-2xl border border-border bg-card">
-              <div className="aspect-[4/3] max-w-full bg-paper p-5">
-                <Ilus />
-              </div>
-              <div className="p-6">
-                <p className="font-display text-lg font-semibold">{t(titulo)}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{t(texto)}</p>
-              </div>
-            </Reveal>
-          ))}
+              className="h-auto w-full rounded-lg object-contain"
+              width={600}
+              height={400}
+              loading="lazy"
+            />
+            <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+              {t({
+                es: "Pronóstico con margen de error, no promesas exactas.",
+                en: "Forecast with a margin of error, not exact promises.",
+              })}
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -749,7 +724,7 @@ function ComoTrabajamos() {
     },
   ];
   return (
-    <section id="como" className="bg-paper py-20">
+    <section id="como" className="bg-paper py-16">
       <div className="mx-auto max-w-6xl px-4">
         <Eyebrow>{t({ es: "En preparación", en: "In preparation" })}</Eyebrow>
         <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "Cómo trabajamos", en: "How we work" })}</h2>
@@ -816,13 +791,13 @@ function Nosotros() {
       Icon: ShieldCheck,
       titulo: { es: "Valores", en: "Values" },
       texto: {
-        es: "Directo al punto · Claridad antes que complejidad · Cero cifras inventadas · Confidencialidad.",
-        en: "Straight to the point · Clarity over complexity · Zero invented figures · Confidentiality.",
+        es: "Directo al grano · Claridad antes que complejidad · Cero cifras inventadas · Confidencialidad.",
+        en: "Straight to the grain · Clarity over complexity · Zero invented figures · Confidentiality.",
       },
     },
   ];
   return (
-    <section id="nosotros" className="relative overflow-hidden py-20">
+    <section id="nosotros" className="relative overflow-hidden py-16">
       <NodeMesh />
       <div className="relative mx-auto max-w-6xl px-4">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
@@ -832,8 +807,8 @@ function Nosotros() {
           </div>
           <p className="text-lg text-muted-foreground">
             {t({
-              es: "Grain Consulting no vende software ni somos accionistas de tu negocio. Trabajamos de la mano contigo y tu equipo. Cada proyecto lo lleva directamente Emiliano Bermúdez, con apoyo puntual de especialistas solo cuando el caso lo requiere.",
-              en: "Grain Consulting doesn't sell software and we are not equity partners. We work hand-in-hand with you and your team. Every project is led directly by Emiliano Bermúdez, with targeted specialist support only when the case requires it.",
+              es: "Grain Consulting es asesoría, capacitación y Growth Partner de tu negocio. Trabajamos de la mano contigo y tu equipo. Cada proyecto lo lleva directamente Emiliano Bermúdez, con apoyo puntual de especialistas solo cuando el caso lo requiere.",
+              en: "Grain Consulting is advisory, training, and Growth Partner for your business. We work hand-in-hand with you and your team. Every project is led directly by Emiliano Bermúdez, with targeted specialist support only when the case requires it.",
             })}
           </p>
         </div>
@@ -860,7 +835,7 @@ function Nosotros() {
 function Carta({ onPedir }: { onPedir: (ids: DolorId[]) => void }) {
   const t = useT();
   return (
-    <section id="carta" className="bg-paper py-20">
+    <section id="carta" className="bg-paper py-16">
       <div className="mx-auto max-w-3xl px-4">
         <div className="rounded-sm border-4 border-double border-deep/40 bg-card px-6 py-10 sm:px-12">
           <p className="text-center text-xs font-semibold uppercase tracking-[0.35em] text-primary">
@@ -926,10 +901,10 @@ function Fuentes() {
   ];
   const row = items.map((x) => t(x));
   return (
-    <section className="overflow-hidden bg-secondary/50 py-20">
+    <section className="overflow-hidden bg-secondary/50 py-12">
       <div className="mx-auto max-w-6xl px-4 text-center">
         <h2 className="text-3xl font-bold sm:text-4xl">{t({ es: "Trabajamos con lo que ya tienes", en: "We work with what you already have" })}</h2>
-        <p className="mt-3 text-lg text-muted-foreground">{t({ es: "No tienes que cambiar de sistema ni comprar software nuevo.", en: "You don't have to change your system or buy new software." })}</p>
+        <p className="mt-3 text-lg text-muted-foreground">{t({ es: "Trabajamos con el sistema que ya tienes.", en: "We work with the system you already have." })}</p>
       </div>
       <div className="marquee mt-10" aria-label={row.join(", ")}>
         <ul className="marquee-track" aria-hidden="true">
@@ -953,7 +928,7 @@ function Demo() {
   const maxFallas = Math.max(...EJEMPLO_PYME.fallas.map((f) => f.casos));
 
   return (
-    <section className="py-20">
+    <section className="py-16">
       <div className="mx-auto max-w-6xl px-4">
         <h2 className="text-3xl font-bold sm:text-4xl">{t({ es: "Así se ve lo que recibes", en: "This is what you get" })}</h2>
         <p className="mt-2 text-muted-foreground">
@@ -1135,10 +1110,10 @@ function Faq() {
   const t = useT();
   const qs: [Bi, Bi][] = [
     [
-      { es: "¿Venden software o un sistema nuevo?", en: "Do you sell software or a new system?" },
+      { es: "¿Necesito cambiar mi sistema o comprar software?", en: "Do I need to change my system or buy software?" },
       {
-        es: "No. No vendemos software, SaaS ni agentes autónomos. Trabajamos con lo que ya usas: libreta, Excel, caja, punto de venta, CRM o chats.",
-        en: "No. We don't sell software, SaaS, or autonomous agents. We work with what you already use: notebooks, spreadsheets, registers, POS, CRM or chats.",
+        es: "Grain es asesoría, no un programa. Trabajamos con lo que ya usas: libreta, Excel, caja, punto de venta, CRM o chats.",
+        en: "Grain is advisory, not a program. We work with what you already use: notebooks, spreadsheets, registers, POS, CRM or chats.",
       },
     ],
     [
@@ -1178,7 +1153,7 @@ function Faq() {
     ],
   ];
   return (
-    <section className="py-20">
+    <section className="py-16">
       <div className="mx-auto max-w-3xl px-4">
         <h2 className="text-3xl font-bold sm:text-4xl">{t({ es: "Preguntas frecuentes", en: "Frequently asked questions" })}</h2>
         <Accordion type="single" collapsible className="mt-8">
