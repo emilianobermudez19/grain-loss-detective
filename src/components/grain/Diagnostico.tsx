@@ -51,6 +51,8 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
   const [textoPrediagnostico, setTextoPrediagnostico] = useState("");
   const [fechaPrediagnostico, setFechaPrediagnostico] = useState("");
   const [folio] = useState(() => Math.floor(100 + Math.random() * 900));
+  /** Folio real que devuelve el servidor al guardar; prueba de que quedó registrado. */
+  const [folioEnvio, setFolioEnvio] = useState("");
 
   const started = useRef(Date.now());
   const begun = useRef(false);
@@ -161,11 +163,11 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
             `3) ${lang === "en" ? "What we would measure first" : "Qué mediríamos primero"}`,
             `- ${lineasRec[0] || (lang === "en" ? "Initial audit with your real records" : "Auditoría inicial con tus registros reales")}`,
             "",
-            `4) ${lang === "en" ? "What you would receive in the deep diagnosis" : "Qué recibirías en el diagnóstico a fondo"}`,
+            `4) ${lang === "en" ? "What you would receive in the Complete Diagnosis" : "Qué recibirías en el Diagnóstico Completo"}`,
             `- ${lang === "en" ? "Every figure traced to its source, 3 concrete actions, and clear rules where people decide." : "Cada número trazado a su fuente, 3 acciones concretas y reglas claras donde la persona decide."}`,
             "",
             `5) ${lang === "en" ? "Next step" : "Siguiente paso"}`,
-            `- ${lang === "en" ? "A free 20-minute deep diagnosis call with Emiliano Bermúdez." : "Llamada de 20 minutos de diagnóstico a fondo gratis con Emiliano Bermúdez."}`,
+            `- ${lang === "en" ? "A short call with us to start your free Complete Diagnosis: one week with your real data." : "Una llamada corta con nosotros para arrancar tu Diagnóstico Completo gratis: una semana con tus datos reales."}`,
           ].join("\n"),
         );
       }
@@ -210,14 +212,19 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
       if (!r.ok) {
         setError(r.error);
       } else {
+        setFolioEnvio(r.id ? String(r.id).slice(0, 8) : "");
         setPaso("confirmado");
         track("envio_diagnostico", { fugas: dolores.join(","), idioma: lang });
       }
-    } catch {
+    } catch (e) {
+      // Una excepción aquí es una falla NUESTRA (red o servidor), no un dato
+      // mal puesto del usuario. Decírselo como si se hubiera equivocado lo
+      // hace abandonar y se pierde el lead (bug de captación, 30-nov-2026).
+      console.error("enviarDiagnostico", e);
       setError(
         t({
-          es: "Revisa que tus datos estén completos e inténtalo de nuevo.",
-          en: "Check that your details are complete and try again.",
+          es: "No pudimos enviar tu solicitud por una falla de nuestro lado. Inténtalo otra vez o escríbenos por WhatsApp y la tomamos de inmediato.",
+          en: "We couldn't send your request due to a problem on our side. Try again or message us on WhatsApp and we'll take it right away.",
         }),
       );
     } finally {
@@ -453,19 +460,19 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
             )}
           </div>
 
-          {/* Columna Derecha: El cierre con diagnóstico a fondo gratis */}
+          {/* Columna Derecha: El cierre con el Diagnóstico Completo gratis */}
           <div className="rounded-xl border-2 border-primary/40 bg-card p-6 shadow-sm">
             <div className="border-b border-border pb-4">
               <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary uppercase tracking-wide">
                 {t({ es: "Paso 3 de 3", en: "Step 3 of 3" })}
               </span>
               <h3 className="mt-2 font-display text-2xl font-bold">
-                {t({ es: "¿Quieres el diagnóstico a fondo gratis?", en: "Want the free deep diagnosis?" })}
+                {t({ es: "¿Quieres tu Diagnóstico Completo gratis?", en: "Want your free Complete Diagnosis?" })}
               </h3>
               <p className="mt-1.5 text-sm text-muted-foreground">
                 {t({
-                  es: "Déjanos tu teléfono y correo y te contacto en máximo 2 días hábiles para revisar tus datos reales a fondo contigo.",
-                  en: "Leave your phone and email, and I'll reach out within 2 business days to review your real numbers in depth with you.",
+                  es: "Déjanos tu teléfono y correo y te contactamos en máximo 2 días hábiles para revisar tus datos reales contigo.",
+                  en: "Leave your phone and email and we'll reach out within 2 business days to review your real numbers in depth with you.",
                 })}
               </p>
             </div>
@@ -520,7 +527,7 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t({ es: "Enviando solicitud…", en: "Sending request…" })}
                     </>
                   ) : (
-                    t({ es: "Pedir mi diagnóstico a fondo gratis", en: "Request free deep diagnosis" })
+                    t({ es: "Pedir mi Diagnóstico Completo gratis", en: "Request my free Complete Diagnosis" })
                   )}
                 </Button>
               </div>
@@ -528,8 +535,8 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
               <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
                 <ShieldCheck className="h-4 w-4 text-primary" />
                 {t({
-                  es: "Sin compromiso de compra. Revisión directa con Emiliano Bermúdez.",
-                  en: "No purchase commitment. Direct review with Emiliano Bermúdez.",
+                  es: "Sin compromiso de compra. Tu caso lo lleva Emiliano Bermúdez, fundador de Grain.",
+                  en: "No purchase commitment. Your case is led by Emiliano Bermúdez, Grain's founder.",
                 })}
               </p>
             </form>
@@ -545,14 +552,35 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
           </span>
           <h3 className="mt-4 font-display text-2xl font-bold sm:text-3xl">
             {t({
-              es: `Listo, ${c.nombre.split(" ")[0]}. Te contacto en máximo 2 días hábiles para tu diagnóstico a fondo gratis.`,
-              en: `Done, ${c.nombre.split(" ")[0]}. I'll reach out within 2 business days for your free deep diagnosis.`,
+              es: `Listo, ${c.nombre.split(" ")[0]}. Tu solicitud quedó registrada.`,
+              en: `Done, ${c.nombre.split(" ")[0]}. Your request is on record.`,
             })}
           </h3>
           <p className="mt-3 text-base text-muted-foreground">
             {t({
-              es: `Hemos recibido los datos de ${c.negocio}. Tendrás tu prediagnóstico preparado para cuando hablemos.`,
-              en: `We've received ${c.negocio}'s details. Your pre-diagnosis will be ready when we talk.`,
+              es: `Recibimos los datos de ${c.negocio}. Te contactamos en máximo 2 días hábiles para arrancar tu Diagnóstico Completo gratis, y llegas a esa llamada con tu prediagnóstico ya preparado.`,
+              en: `We received ${c.negocio}'s details. We'll contact you within 2 business days to start your free Complete Diagnosis, and you'll arrive at that call with your pre-diagnosis ready.`,
+            })}
+          </p>
+
+          {/* Comprobante visible: el folio es la prueba de que sí se guardó. */}
+          <div className="mx-auto mt-5 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-xl border border-border bg-paper px-4 py-3 text-sm">
+            <span className="font-medium text-foreground">
+              {t({ es: "Solicitud registrada", en: "Request on record" })}
+            </span>
+            {folioEnvio && (
+              <span className="font-mono text-xs text-muted-foreground">
+                {t({ es: "Folio", en: "Ref" })} {folioEnvio.toUpperCase()}
+              </span>
+            )}
+            <span className="font-mono text-xs text-muted-foreground">
+              {new Date().toLocaleDateString(lang === "en" ? "en-US" : "es-MX", { day: "numeric", month: "short", year: "numeric" })}
+            </span>
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            {t({
+              es: "Si algo no te llega, escríbenos por WhatsApp con tu folio y lo retomamos.",
+              en: "If anything doesn't arrive, message us on WhatsApp with your ref and we'll pick it up.",
             })}
           </p>
 
@@ -564,7 +592,11 @@ export function Diagnostico({ preset }: { preset: DolorId[] }) {
             )}
             <Button asChild size="lg">
               <a
-                href={waLink(`Hola Emiliano, acabo de pedir mi diagnóstico a fondo gratis para ${c.negocio}`)}
+                href={waLink(
+                  folioEnvio
+                    ? `Hola Grain, acabo de pedir mi Diagnóstico Completo gratis para ${c.negocio}. Folio ${folioEnvio.toUpperCase()}.`
+                    : `Hola Grain, acabo de pedir mi Diagnóstico Completo gratis para ${c.negocio}`,
+                )}
                 target="_blank"
                 rel="noreferrer"
               >
