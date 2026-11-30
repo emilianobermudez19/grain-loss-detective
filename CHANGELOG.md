@@ -2,6 +2,31 @@
 
 Un solo repo, una sola fuente de verdad: `emilianobermudez19/grain-loss-detective`, rama `main`. Nada de zips.
 
+## 2026-11-30 (2) — Migración al proyecto Supabase nuevo
+
+El proyecto de Supabase vigente ahora es **grain-consulting `wkukkogitcebvdfzojmc`**,
+bajo la cuenta de Grain. Quedan abandonados `zryaeeybtqecjialqrde` y el de
+Lovable `asdzcrqhenrniqcdrryj`: nada en el repo debe apuntar a ellos.
+
+- `supabase/config.toml`: `project_id` al proyecto nuevo.
+- `.env.example`: URLs y `project_id` al proyecto nuevo, para que la plantilla
+  no siga enseñando el ref viejo.
+- `docs/captacion.md`: la tabla de variables de Vercel daba la URL del proyecto
+  viejo, que era una instrucción activa equivocada. Corregida, y se agregó
+  arriba una nota que dice cuál es el proyecto vigente y cuáles están
+  abandonados. Las menciones al ref viejo que quedan en este archivo y en el
+  CHANGELOG son solo el relato del bug del 30-nov, no configuración.
+- El `.env` local (fuera de git) quedó apuntando al proyecto nuevo. La llave
+  publishable se escribe a mano desde el dashboard; no se guarda en el repo.
+  No se agregó `SUPABASE_SERVICE_ROLE_KEY` en local: el código cae a la
+  publishable con la política de INSERT anónimo de la migración 0002, así el
+  entorno local se parece a lo que ve un visitante.
+
+Nota de nombres: la llave va en `SUPABASE_PUBLISHABLE_KEY` y
+`VITE_SUPABASE_PUBLISHABLE_KEY`, que es lo que lee el código. Supabase la
+llama "publishable" en el dashboard nuevo y "anon" en el viejo; es la misma
+llave, pero el nombre de la variable tiene que coincidir con el del código.
+
 ## 2026-11-30 — Auditoría de captación, voz de equipo y legales
 
 Commit base: `9448fd5`.

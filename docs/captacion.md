@@ -1,5 +1,11 @@
 # Captación: a dónde van los datos del formulario
 
+> **Proyecto Supabase vigente: `wkukkogitcebvdfzojmc`** (grain-consulting, bajo la
+> cuenta de Grain), en `https://wkukkogitcebvdfzojmc.supabase.co`.
+> Quedaron abandonados `zryaeeybtqecjialqrde` y `asdzcrqhenrniqcdrryj` (el de
+> Lovable). Nada debe apuntar a esos dos; si aparecen más abajo es solo contando
+> la historia de un bug.
+
 Este documento explica el flujo completo, qué se arregló el 30-nov-2026 y qué
 hay que configurar para que funcione.
 
@@ -29,8 +35,7 @@ vías fallan se le dice la verdad y se le ofrece WhatsApp.
    e inténtalo de nuevo"*. La persona había llenado todo bien, creía que se
    había equivocado, y abandonaba. El lead se perdía sin rastro.
 3. **Apuntaba al proyecto equivocado.** `.env` y `supabase/config.toml` usaban
-   el proyecto viejo de Lovable (`asdzcrqhenrniqcdrryj`) en lugar de
-   grain-consulting (`zryaeeybtqecjialqrde`).
+   el proyecto viejo de Lovable (`asdzcrqhenrniqcdrryj`).
 4. **Sin respaldo.** Si Supabase fallaba, no había segunda vía.
 5. **`.env` estaba en git**, con las llaves dentro.
 
@@ -53,7 +58,7 @@ vías fallan se le dice la verdad y se le ofrece WhatsApp.
 
 ### 1. Correr la migración en Supabase (una vez)
 
-Supabase → proyecto **grain-consulting** → SQL Editor → pega y corre el
+Supabase → proyecto **grain-consulting** (`wkukkogitcebvdfzojmc`) → SQL Editor → pega y corre el
 contenido de `drizzle/migrations/0002_captacion_insert_anonimo.sql`.
 
 ### 2. Variables en Vercel
@@ -63,7 +68,7 @@ Proyecto `grain-loss-detective` → Settings → Environment Variables. Para
 
 | Variable | Valor | Obligatoria |
 |---|---|---|
-| `SUPABASE_URL` | `https://zryaeeybtqecjialqrde.supabase.co` | sí |
+| `SUPABASE_URL` | `https://wkukkogitcebvdfzojmc.supabase.co` | sí |
 | `SUPABASE_PUBLISHABLE_KEY` | Supabase → Settings → API → anon/publishable | sí |
 | `VITE_SUPABASE_URL` | igual que `SUPABASE_URL` | sí |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | igual que la publishable | sí |
