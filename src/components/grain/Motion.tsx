@@ -25,13 +25,32 @@ export function useInView<T extends Element>(threshold = 0.3) {
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Counts from 0 to `value` when it scrolls into view; re-animates gently when `value` changes. */
-export function CountUp({ value, format, className }: { value: number; format: (n: number) => string; className?: string }) {
+/**
+ * Counts from 0 to `value` when it scrolls into view; re-animates gently when
+ * `value` changes.
+ *
+ * `immediate`: show the real value from the first paint instead of 0. Required
+ * wherever the number reflects something the user just typed — a calculator
+ * showing "$0" while its inputs clearly say otherwise reads as broken, and that
+ * is exactly what happened before (bug visual, 30-nov-2026): the viewport gate
+ * rendered format(0) on load and on the server.
+ */
+export function CountUp({
+  value,
+  format,
+  className,
+  immediate = false,
+}: {
+  value: number;
+  format: (n: number) => string;
+  className?: string;
+  immediate?: boolean;
+}) {
   const [ref, seen] = useInView<HTMLSpanElement>(0.4);
-  const [shown, setShown] = useState(0);
-  const from = useRef(0);
+  const [shown, setShown] = useState(immediate ? value : 0);
+  const from = useRef(immediate ? value : 0);
   useEffect(() => {
-    if (!seen) return;
+    if (!seen && !immediate) return;
     if (reduced()) {
       setShown(value);
       return;
@@ -50,8 +69,8 @@ export function CountUp({ value, format, className }: { value: number; format: (
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [seen, value]);
-  return <span ref={ref} className={className}>{format(seen ? shown : 0)}</span>;
+  }, [seen, value, immediate]);
+  return <span ref={ref} className={className}>{format(immediate || seen ? shown : 0)}</span>;
 }
 
 /** Fades and lifts children into place when they enter the viewport. */
