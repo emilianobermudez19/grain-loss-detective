@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           correo: string
           detalle: string | null
+          es_prueba: boolean
           estado: string
           fecha: string
           giro: string | null
@@ -36,6 +37,7 @@ export type Database = {
         Insert: {
           correo: string
           detalle?: string | null
+          es_prueba?: boolean
           estado?: string
           fecha?: string
           giro?: string | null
@@ -54,6 +56,7 @@ export type Database = {
         Update: {
           correo?: string
           detalle?: string | null
+          es_prueba?: boolean
           estado?: string
           fecha?: string
           giro?: string | null
@@ -94,6 +97,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      contar_solicitudes_recientes: {
+        Args: {
+          _correo: string
+          _horas?: number
+        }
+        Returns: number
+      }
+      guardar_prediagnostico: {
+        Args: {
+          _id: string
+          _texto: string
+        }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

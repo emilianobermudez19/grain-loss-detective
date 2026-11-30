@@ -12,17 +12,54 @@ export const CONTACT = {
   founder: "Emiliano Bermúdez",
 };
 
-/** Responsable del tratamiento de datos (aviso de privacidad y términos). */
+/**
+ * Responsable del tratamiento de datos (aviso de privacidad y términos).
+ *
+ * `ubicacion` es deliberadamente general: la ley exige un domicilio para
+ * notificaciones, y ese papel lo cumple el correo de contacto, que sí es un
+ * medio válido y verificable. NO publicar calle, número ni colonia: es el
+ * domicilio particular del fundador y la página es pública.
+ */
 export const RESPONSABLE = {
   nombre: "Emiliano Bermúdez Varela",
-  domicilio: "[domicilio fiscal o de oficina]",
+  ubicacion: "Ciudad de México, México",
 };
 
 /** Dominio público del sitio, sin "/" al final (ej. "https://grainconsulting.mx"). Se usa para la imagen al compartir. */
 export const SITE_URL = "";
 
-/** Lugares de piloto que quedan este mes (se muestra en la franja del hero y en el cierre). */
-export const PILOTOS = { quedan: 3, total: 3, mes: { es: "diciembre", en: "December" } as Bi };
+/** Lugares de piloto por mes. */
+export const PILOTOS_TOTAL = 3;
+
+/**
+ * Lugares ya tomados, por mes ("YYYY-MM"). Los meses que no aparecen aquí se
+ * consideran con todos los lugares libres, así que el contador se repone solo
+ * cada mes y nunca queda anunciando un mes que ya pasó.
+ *
+ * Para cerrar lugares del mes en curso, agrega su renglón:
+ *   "2026-12": 2,   // quedan 1 de 3
+ */
+export const PILOTOS_TOMADOS: Record<string, number> = {};
+
+const MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const MESES_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/**
+ * Estado de los pilotos para una fecha dada (hoy por defecto).
+ * El mes siempre es el mes real, de modo que en enero dice "enero" sin que
+ * nadie tenga que acordarse de cambiarlo.
+ */
+export function pilotos(ahora: Date = new Date()): { quedan: number; total: number; mes: Bi; mesSiguiente: Bi } {
+  const clave = `${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, "0")}`;
+  const tomados = Math.min(PILOTOS_TOTAL, Math.max(0, PILOTOS_TOMADOS[clave] ?? 0));
+  const sig = (ahora.getMonth() + 1) % 12;
+  return {
+    quedan: PILOTOS_TOTAL - tomados,
+    total: PILOTOS_TOTAL,
+    mes: { es: MESES_ES[ahora.getMonth()]!, en: MESES_EN[ahora.getMonth()]! },
+    mesSiguiente: { es: MESES_ES[sig]!, en: MESES_EN[sig]! },
+  };
+}
 
 /**
  * Precios "desde" de la carta, en MXN. Déjalo en null para mostrar "A cotizar".

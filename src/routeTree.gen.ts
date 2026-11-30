@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AvisoDePrivacidadRouteImport } from './routes/aviso-de-privacidad'
 import { Route as PoliticaDeCookiesRouteImport } from './routes/politica-de-cookies'
+import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as TerminosYCondicionesRouteImport } from './routes/terminos-y-condiciones'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const PoliticaDeCookiesRoute = PoliticaDeCookiesRouteImport.update({
   path: '/politica-de-cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TerminosRoute = TerminosRouteImport.update({
+  id: '/terminos',
+  path: '/terminos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TerminosYCondicionesRoute = TerminosYCondicionesRouteImport.update({
   id: '/terminos-y-condiciones',
   path: '/terminos-y-condiciones',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/terminos': typeof TerminosRoute
   '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/terminos': typeof TerminosRoute
   '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRoutesById {
@@ -61,6 +69,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/aviso-de-privacidad': typeof AvisoDePrivacidadRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
+  '/terminos': typeof TerminosRoute
   '/terminos-y-condiciones': typeof TerminosYCondicionesRoute
 }
 export interface FileRouteTypes {
@@ -70,6 +79,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aviso-de-privacidad'
     | '/politica-de-cookies'
+    | '/terminos'
     | '/terminos-y-condiciones'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -77,6 +87,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aviso-de-privacidad'
     | '/politica-de-cookies'
+    | '/terminos'
     | '/terminos-y-condiciones'
   id:
     | '__root__'
@@ -84,6 +95,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/aviso-de-privacidad'
     | '/politica-de-cookies'
+    | '/terminos'
     | '/terminos-y-condiciones'
   fileRoutesById: FileRoutesById
 }
@@ -92,6 +104,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AvisoDePrivacidadRoute: typeof AvisoDePrivacidadRoute
   PoliticaDeCookiesRoute: typeof PoliticaDeCookiesRoute
+  TerminosRoute: typeof TerminosRoute
   TerminosYCondicionesRoute: typeof TerminosYCondicionesRoute
 }
 
@@ -125,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PoliticaDeCookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terminos': {
+      id: '/terminos'
+      path: '/terminos'
+      fullPath: '/terminos'
+      preLoaderRoute: typeof TerminosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terminos-y-condiciones': {
       id: '/terminos-y-condiciones'
       path: '/terminos-y-condiciones'
@@ -140,18 +160,9 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AvisoDePrivacidadRoute: AvisoDePrivacidadRoute,
   PoliticaDeCookiesRoute: PoliticaDeCookiesRoute,
+  TerminosRoute: TerminosRoute,
   TerminosYCondicionesRoute: TerminosYCondicionesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

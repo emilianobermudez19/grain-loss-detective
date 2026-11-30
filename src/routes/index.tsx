@@ -10,7 +10,7 @@ import { Nav, Footer, WhatsAppFab } from "@/components/grain/SiteChrome";
 import { Diagnostico } from "@/components/grain/Diagnostico";
 import { Ticket } from "@/components/grain/Ticket";
 import { CountUp, Reveal, useInView } from "@/components/grain/Motion";
-import { DOLORES, EJEMPLO, EJEMPLO_PYME, PILOTOS, SERVICIOS_CARTA, SITE_URL, type DolorId } from "@/lib/grain-data";
+import { DOLORES, EJEMPLO, EJEMPLO_PYME, pilotos, SERVICIOS_CARTA, SITE_URL, type DolorId } from "@/lib/grain-data";
 import { useMoney, useT, type Bi } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 import { ArrowRight, Check, Compass, Eye, Handshake, ShieldCheck } from "lucide-react";
@@ -160,10 +160,12 @@ function Index() {
             <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{t({ es: "Pide tu prediagnóstico", en: "Request your pre-diagnosis" })}</h2>
             <p className="mt-2 max-w-2xl text-muted-foreground">
               {t({
-                es: "Tres minutos. Obtén tu prediagnóstico al instante y solicita tu diagnóstico a fondo gratis con Emiliano.",
-                en: "Three minutes. Get your instant pre-diagnosis and request your free deep diagnosis with Emiliano.",
+                es: "Tres minutos. Obtén tu prediagnóstico al instante y pídenos tu diagnóstico completo gratis.",
+                en: "Three minutes. Get your instant pre-diagnosis and ask us for your free complete diagnosis.",
               })}
             </p>
+            <PaqueteDiagnostico />
+
             <div className="mt-8">
               <Diagnostico preset={preset} />
             </div>
@@ -207,11 +209,11 @@ function Index() {
             <h2 className="mt-5 text-3xl font-bold sm:text-4xl">{t({ es: "Probar antes de servir.", en: "Test before serving." })}</h2>
             <p className="mt-4 text-lg opacity-90">
               {t({
-                es: "Empezamos con un diagnóstico a fondo gratis con tus datos reales. Te mostramos dónde pierdes dinero y clientes, y tú decides si seguimos.",
-                en: "We start with a free deep diagnosis on your real data. We show you where you lose money and customers, and you decide if we continue.",
+                es: "Empezamos con el Diagnóstico Completo gratis: una semana con tus datos reales. Te mostramos dónde pierdes dinero y clientes, y tú decides si seguimos.",
+                en: "We start with the free Complete Diagnosis: one week with your real data. We show you where you lose money and customers, and you decide if we continue.",
               })}
             </p>
-            <Button asChild size="lg" variant="secondary" className="mt-8">
+            <Button asChild size="lg" variant="secondary" className="mt-8 w-full sm:w-auto">
               <a href="#diagnostico">{t({ es: "Haz tu diagnóstico", en: "Get your diagnosis" })}</a>
             </Button>
           </div>
@@ -223,9 +225,70 @@ function Index() {
   );
 }
 
+/**
+ * El Diagnóstico Completo, como un solo paquete. Es lo que se pide desde el
+ * formulario: no son tres servicios sueltos ni hay versiones distintas.
+ */
+function PaqueteDiagnostico() {
+  const t = useT();
+  const incluye: Bi[] = [
+    { es: "Procesos: cómo opera tu negocio hoy y dónde se te va el dinero, el tiempo o los clientes.", en: "Processes: how your business runs today and where money, time or customers slip away." },
+    { es: "Adopción de IA: si ya usas IA o un chatbot, qué contesta mal; si no la usas, dónde sí convendría y dónde no.", en: "AI adoption: if you already use AI or a chatbot, what it gets wrong; if you don't, where it would help and where it wouldn't." },
+    { es: "Entendimiento de datos: qué datos tienes, dónde están y qué decisiones estás tomando a ciegas.", en: "Data understanding: what data you have, where it sits, and which decisions you're making blindly." },
+  ];
+  return (
+    <div className="mt-8 rounded-2xl border-2 border-primary/30 bg-paper p-6 sm:p-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border pb-5">
+        <h3 className="font-display text-2xl font-bold">
+          {t({ es: "Diagnóstico Completo", en: "Complete Diagnosis" })}
+        </h3>
+        <p className="flex flex-wrap items-center gap-2 font-mono text-sm">
+          <span className="rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground">
+            {t({ es: "Gratis", en: "Free" })}
+          </span>
+          <span className="text-muted-foreground">{t({ es: "1 semana", en: "1 week" })}</span>
+        </p>
+      </div>
+
+      <p className="mt-5 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+        {t({ es: "Qué revisamos", en: "What we review" })}
+      </p>
+      <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+        {incluye.map((x, i) => (
+          <li key={i} className="flex gap-2.5 text-sm">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <span>{t(x)}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-6 rounded-xl border border-primary/40 bg-card p-5">
+        <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+          {t({ es: "Qué recibes al final", en: "What you get at the end" })}
+        </p>
+        <p className="mt-2 text-base">
+          {t({
+            es: "Cuánto estás perdiendo, en pesos y trazado a su fuente, y 3 acciones concretas para recuperarlo.",
+            en: "How much you're losing, in pesos and traced to its source, plus 3 concrete actions to recover it.",
+          })}
+        </p>
+        <p className="mt-2 text-xs text-muted-foreground">
+          {t({
+            es: "Sin cifras inventadas: si un dato no está en tus registros, te lo preguntamos. No garantizamos un ahorro específico.",
+            en: "No invented figures: if something isn't in your records, we ask you. We don't guarantee a specific saving.",
+          })}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function PilotosBadge({ dark = false }: { dark?: boolean }) {
   const t = useT();
-  const agotado = PILOTOS.quedan <= 0;
+  // Se calcula en cada render: el mes que se anuncia es siempre el mes real,
+  // así el contador no se queda diciendo "diciembre" cuando ya es enero.
+  const p = pilotos();
+  const agotado = p.quedan <= 0;
   return (
     <p
       className={`inline-flex flex-wrap items-center justify-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium ${
@@ -233,21 +296,21 @@ function PilotosBadge({ dark = false }: { dark?: boolean }) {
       }`}
     >
       <span className="flex gap-1" aria-hidden="true">
-        {Array.from({ length: PILOTOS.total }, (_, i) => (
+        {Array.from({ length: p.total }, (_, i) => (
           <span
             key={i}
-            className={`h-2.5 w-2.5 rounded-full ${i < PILOTOS.quedan ? (dark ? "bg-secondary" : "bg-primary") : "bg-current opacity-25"}`}
+            className={`h-2.5 w-2.5 rounded-full ${i < p.quedan ? (dark ? "bg-secondary" : "bg-primary") : "bg-current opacity-25"}`}
           />
         ))}
       </span>
       {agotado
         ? t({
-            es: `Pilotos de ${PILOTOS.mes.es} completos. Pide tu lugar para el siguiente mes.`,
-            en: `${PILOTOS.mes.en} pilots are full. Ask for a spot next month.`,
+            es: `Pilotos de ${p.mes.es} completos. Pide tu lugar para ${p.mesSiguiente.es}.`,
+            en: `${p.mes.en} pilots are full. Ask for a spot in ${p.mesSiguiente.en}.`,
           })
         : t({
-            es: `Pilotos de ${PILOTOS.mes.es}: quedan ${PILOTOS.quedan} de ${PILOTOS.total} lugares`,
-            en: `${PILOTOS.mes.en} pilots: ${PILOTOS.quedan} of ${PILOTOS.total} spots left`,
+            es: `Pilotos de ${p.mes.es}: quedan ${p.quedan} de ${p.total} lugares`,
+            en: `${p.mes.en} pilots: ${p.quedan} of ${p.total} spots left`,
           })}
     </p>
   );
@@ -279,11 +342,13 @@ function Hero() {
               en: "Advisors, trainers, and Growth Partners in data and AI.",
             })}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg">
+          {/* En móvil cada CTA ocupa su propio renglón completo: apretados en una
+              sola línea el texto se cortaba y el principal pasaba desapercibido. */}
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button asChild size="lg" className="w-full sm:w-auto">
               <a href="#diagnostico">{t({ es: "Haz tu diagnóstico", en: "Get your diagnosis" })}</a>
             </Button>
-            <Button asChild size="lg" variant="outline">
+            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
               <a href="#barra">{t({ es: "Cuéntanos qué te duele", en: "Tell us what hurts" })}</a>
             </Button>
           </div>
@@ -641,18 +706,18 @@ function Calculadora() {
         <div className="rounded-2xl bg-secondary/50 p-6 sm:p-8">
           <p className="text-sm text-muted-foreground">{t({ es: "Pérdida estimada al mes", en: "Estimated loss per month" })}</p>
           <p className="font-display text-4xl font-bold">
-            <CountUp value={r.mes} format={money} />
+            <CountUp value={r.mes} format={money} immediate />
           </p>
           <p className="mt-4 text-sm text-muted-foreground">{t({ es: "Pérdida estimada al año", en: "Estimated loss per year" })}</p>
           <p className="font-display text-2xl font-semibold">
-            <CountUp value={r.anio} format={money} />
+            <CountUp value={r.anio} format={money} immediate />
           </p>
           <div className="mt-6 rounded-xl bg-card p-5">
             <p className="text-sm text-muted-foreground">
               {t({ es: "Si reduces esa pérdida 26%, podrías recuperar aprox.", en: "If you cut that loss by 26%, you could recover approx." })}
             </p>
             <p className="font-display text-3xl font-bold text-primary">
-              <CountUp value={r.recupera} format={money} />{" "}
+              <CountUp value={r.recupera} format={money} immediate />{" "}
               <span className="text-base font-medium text-muted-foreground">{t({ es: "al mes", en: "per month" })}</span>
             </p>
           </div>
@@ -807,8 +872,8 @@ function Nosotros() {
           </div>
           <p className="text-lg text-muted-foreground">
             {t({
-              es: "Grain Consulting es asesoría, capacitación y Growth Partner de tu negocio. Trabajamos de la mano contigo y tu equipo. Cada proyecto lo lleva directamente Emiliano Bermúdez, con apoyo puntual de especialistas solo cuando el caso lo requiere.",
-              en: "Grain Consulting is advisory, training, and Growth Partner for your business. We work hand-in-hand with you and your team. Every project is led directly by Emiliano Bermúdez, with targeted specialist support only when the case requires it.",
+              es: "Grain Consulting es asesoría, capacitación y Growth Partner de tu negocio. Trabajamos de la mano contigo y tu equipo, y cada proyecto lo lleva directamente Emiliano Bermúdez, fundador de Grain.",
+              en: "Grain Consulting is advisory, training, and Growth Partner for your business. We work hand-in-hand with you and your team, and every project is led directly by Emiliano Bermúdez, Grain's founder.",
             })}
           </p>
         </div>
@@ -1108,47 +1173,42 @@ function Demo() {
 
 function Faq() {
   const t = useT();
+  // Solo las preguntas que alguien se hace de verdad antes de dejar sus datos.
+  // No se agregan más "por llenar": cada una tiene que ser relevante para decidir.
   const qs: [Bi, Bi][] = [
     [
-      { es: "¿Necesito cambiar mi sistema o comprar software?", en: "Do I need to change my system or buy software?" },
+      { es: "¿Cuánto cuesta el diagnóstico?", en: "How much does the diagnosis cost?" },
       {
-        es: "Grain es asesoría, no un programa. Trabajamos con lo que ya usas: libreta, Excel, caja, punto de venta, CRM o chats.",
-        en: "Grain is advisory, not a program. We work with what you already use: notebooks, spreadsheets, registers, POS, CRM or chats.",
+        es: "Nada. El prediagnóstico en línea y el diagnóstico completo son gratis. Si después quieres que sigamos trabajando juntos, eso se cotiza aparte según el alcance, y lo decides tú.",
+        en: "Nothing. The online pre-diagnosis and the complete diagnosis are free. If you then want us to keep working together, that is quoted separately based on scope, and it's your call.",
       },
     ],
     [
-      { es: "¿Hacen pruebas de hacking o certificaciones SOC 2?", en: "Do you perform hacking tests or SOC 2 certifications?" },
+      { es: "¿Qué datos necesitan de mi negocio?", en: "What data do you need from my business?" },
       {
-        es: "No. Nuestro servicio de ciberseguridad y gobernanza de IA es auditoría operativa: qué datos entran y salen de tu IA, quién tiene acceso y qué pasa cuando falla. No somos empresa de pentesting.",
-        en: "No. Our AI cybersecurity and governance service is an operational audit: what data enters and leaves your AI, who has access, and what happens when it fails. We are not a pentesting firm.",
+        es: "Lo que ya tengas, como lo tengas: ventas, compras, inventario, conversaciones de atención o reseñas. Sirve una libreta, un Excel, un reporte exportado de tu punto de venta o tus chats de WhatsApp. No te pedimos datos personales de tus clientes ni de tus empleados.",
+        en: "Whatever you already have, however you have it: sales, purchases, inventory, support chats or reviews. A notebook, a spreadsheet, an export from your POS or your WhatsApp chats all work. We don't ask for your customers' or employees' personal data.",
       },
     ],
     [
-      { es: "¿Quién ve mis datos?", en: "Who sees my data?" },
+      { es: "¿Firman confidencialidad?", en: "Do you sign a confidentiality agreement?" },
       {
-        es: "Solo Emiliano Bermúdez y el apoyo puntual cuando el caso lo requiere, siempre bajo acuerdo de confidencialidad. No compartimos ni vendemos tus datos.",
-        en: "Only Emiliano Bermúdez and targeted support when needed, always under an NDA. We never share or sell your data.",
+        es: "Sí. Firmamos un acuerdo de confidencialidad antes de ver tus datos, cuando tú lo pidas o al iniciar el diagnóstico. Tus números son tuyos: no los vendemos, no los compartimos y no citamos tu caso sin tu autorización por escrito.",
+        en: "Yes. We sign an NDA before looking at your data, whenever you ask or when the diagnosis starts. Your numbers are yours: we don't sell them, don't share them, and don't cite your case without your written authorization.",
       },
     ],
     [
-      { es: "¿Funciona si llevo todo en libreta o WhatsApp?", en: "Does it work if I track everything in a notebook or WhatsApp?" },
+      { es: "¿Cuánto tarda?", en: "How long does it take?" },
       {
-        es: "Sí. Entendemos tu negocio como opera hoy y te damos un formato sencillo para capturar lo esencial.",
-        en: "Yes. We understand your business as it operates today and give you a simple format to capture the essentials.",
+        es: "El prediagnóstico en línea es inmediato. El diagnóstico completo toma una semana desde que tenemos tus datos, y te contactamos en máximo 2 días hábiles después de que mandas tu solicitud.",
+        en: "The online pre-diagnosis is immediate. The complete diagnosis takes one week from the moment we have your data, and we contact you within 2 business days after you send your request.",
       },
     ],
     [
-      { es: "¿Cuánto cuesta empezar?", en: "How much does it cost to start?" },
+      { es: "¿Tengo que cambiar mi sistema?", en: "Do I have to change my system?" },
       {
-        es: "El prediagnóstico en línea y la llamada de diagnóstico a fondo son gratis. Los proyectos posteriores en La Carta se cotizan según tu tamaño y necesidades.",
-        en: "The online pre-diagnosis and the deep diagnosis call are free. Subsequent projects on The Menu are quoted according to your size and needs.",
-      },
-    ],
-    [
-      { es: "¿Qué pasa si no tienen un dato en mis registros?", en: "What happens if a figure is missing from my records?" },
-      {
-        es: "No servimos lo que no está en la comanda. Si falta un dato, nunca lo inventamos: te lo preguntamos o definimos cómo medirlo.",
-        en: "We don't serve what's not on the ticket. If data is missing, we never invent it: we ask you or define how to measure it.",
+        es: "No. Grain es asesoría, no un programa que tengas que instalar. Trabajamos con lo que ya usas y no te pedimos migrar nada para empezar.",
+        en: "No. Grain is advisory, not software you have to install. We work with what you already use, and we don't ask you to migrate anything to get started.",
       },
     ],
   ];

@@ -16,6 +16,11 @@ dist-ssr
 .nitro
 *.local
 
+# Variables de entorno: NUNCA en git (las llaves van en Vercel)
+.env
+.env.*
+!.env.example
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

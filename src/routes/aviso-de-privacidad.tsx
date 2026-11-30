@@ -20,7 +20,7 @@ function Aviso() {
   return (
     <LegalPage title="Aviso de privacidad integral">
       <h2>1. Responsable</h2>
-      <p>{RESPONSABLE.nombre}, quien opera bajo el nombre comercial Grain Consulting (en adelante, “Grain”), con domicilio en {RESPONSABLE.domicilio}, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), su Reglamento y demás normativa aplicable. Para cualquier asunto relacionado con tus datos puedes escribir a {CONTACT.email}.</p>
+      <p>{RESPONSABLE.nombre}, quien opera bajo el nombre comercial Grain Consulting (en adelante, “Grain”), con operaciones en {RESPONSABLE.ubicacion}, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), su Reglamento y demás normativa aplicable. El medio para atender cualquier asunto relacionado con tus datos, incluidos los derechos ARCO, es el correo {CONTACT.email}; también puedes escribirnos por WhatsApp al {CONTACT.whatsappLabel}.</p>
 
       <h2>2. Datos personales que recabamos</h2>
       <ul>
@@ -58,6 +58,9 @@ function Aviso() {
         <li>Herramientas de medición del sitio, solo si aceptas las cookies correspondientes.</li>
       </ul>
       <p>Podremos comunicar tus datos sin tu consentimiento en los casos que prevé el artículo 37 de la LFPDPPP, por ejemplo, cuando lo requiera una autoridad competente.</p>
+
+      <h2>5.1 Confidencialidad y NDA</h2>
+      <p>Firmamos un acuerdo de confidencialidad (NDA) contigo antes de revisar la información operativa de tu negocio, cuando tú lo pidas o al iniciar el diagnóstico. No vendemos tus datos, no los compartimos con terceros para fines propios de ellos, y no citamos tu caso ni usamos el nombre de tu negocio como referencia sin tu autorización por escrito.</p>
 
       <h2>6. Conservación</h2>
       <p>Conservamos los datos de solicitudes que no se convierten en servicio hasta por 24 meses y después los eliminamos. Los datos de clientes se conservan mientras dure la relación y el tiempo que exijan las leyes fiscales y mercantiles.</p>

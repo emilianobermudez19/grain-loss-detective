@@ -38,8 +38,14 @@ export function Nav() {
         </ul>
         <div className="flex items-center gap-2 sm:gap-3">
           <LangToggle />
-          <a href="/#diagnostico" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-            {t({ es: "Diagnóstico", en: "Diagnosis" })}
+          {/* Visible siempre, también en móvil. El texto completo aparece en
+              cuanto hay espacio; en pantallas muy angostas se abrevia. */}
+          <a
+            href="/#diagnostico"
+            className="whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+          >
+            <span className="sm:hidden">{t({ es: "Diagnóstico", en: "Diagnosis" })}</span>
+            <span className="hidden sm:inline">{t({ es: "Haz tu diagnóstico", en: "Get your diagnosis" })}</span>
           </a>
         </div>
       </nav>
