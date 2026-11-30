@@ -18,7 +18,7 @@ export const Route = createFileRoute("/terminos-y-condiciones")({
 function Terminos() {
   return (
     <LegalPage title="Términos y condiciones">
-      <p>Estos términos regulan el uso de este sitio y la contratación de los servicios de {RESPONSABLE.nombre}, quien opera bajo el nombre comercial Grain Consulting (“Grain”). Al usar el sitio o enviar una solicitud aceptas estos términos. Si no estás de acuerdo, te pedimos no usar el sitio.</p>
+      <p>Estos términos regulan el uso de este sitio y la contratación de los servicios de {RESPONSABLE.nombre}, quien opera bajo el nombre comercial Grain Consulting (“Grain”), con operaciones en {RESPONSABLE.ubicacion}. Al usar el sitio o enviar una solicitud aceptas estos términos. Si no estás de acuerdo, te pedimos no usar el sitio.</p>
 
       <h2>1. Qué ofrecemos</h2>
       <p>Grain presta servicios de consultoría de datos y estrategia de negocio: diagnóstico de fugas de dinero (merma, margen, faltantes, operación de sucursales), seguimiento periódico, análisis de la voz del cliente y proyectos a la medida. El alcance, la duración y el precio de cada servicio se fijan por escrito en una propuesta o contrato antes de empezar.</p>
@@ -30,8 +30,16 @@ function Terminos() {
         <li>Nada en el sitio constituye asesoría legal, fiscal, contable o de inversión.</li>
       </ul>
 
-      <h2>3. Piloto</h2>
-      <p>Cuando se ofrece un mes piloto sin costo, los lugares son limitados y se asignan a criterio de Grain. Antes de iniciar se acuerdan por escrito el alcance del piloto, los datos que compartirás y el precio de los meses siguientes. Al terminar el piloto puedes decidir no continuar, sin costo.</p>
+      <h2>3. El Diagnóstico Completo</h2>
+      <ul>
+        <li><strong>Es gratuito</strong> y no te obliga a contratar nada después. No pedimos datos de pago para hacerlo.</li>
+        <li><strong>Dura una semana</strong> a partir del momento en que contamos con los datos que acuerdes compartir. Si los datos tardan en llegar, la semana empieza cuando llegan.</li>
+        <li><strong>Se hace con tus datos reales.</strong> Cada cifra que te entreguemos va trazada a su fuente: el archivo, el reporte o la conversación de donde salió. Si un dato no está en tus registros, no lo inventamos ni lo estimamos en silencio: te lo preguntamos o te decimos cómo medirlo.</li>
+        <li><strong>Lo que recibes</strong> es cuánto estás perdiendo, expresado en pesos, y tres acciones concretas para recuperarlo.</li>
+        <li><strong>No garantizamos un ahorro ni un resultado específico.</strong> El diagnóstico te dice dónde están las fugas y qué hacer; cuánto se recupere depende de las decisiones y la operación de tu negocio, que están fuera de nuestro control. Cualquier cifra de referencia que veas en el sitio es eso, una referencia pública, no una promesa sobre tu caso.</li>
+        <li><strong>No es asesoría médica, legal, fiscal, contable ni de inversión</strong>, y no sustituye el juicio de quien dirige el negocio.</li>
+      </ul>
+      <p>Los lugares de diagnóstico de cada mes son limitados y se asignan a criterio de Grain. Antes de empezar acordamos por escrito el alcance y los datos que compartirás.</p>
 
       <h2>4. Precios y pagos</h2>
       <p>Los precios publicados en el sitio son de referencia (“desde”) y pueden cambiar. El precio aplicable es el de la propuesta aceptada. Salvo que se indique otra cosa, los precios están en pesos mexicanos y no incluyen IVA. Las condiciones de pago y facturación se establecen en cada propuesta.</p>
