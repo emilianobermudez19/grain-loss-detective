@@ -1,8 +1,20 @@
-// Cliente Supabase del servidor, con service role key - bypasses RLS.
-// Use this for admin operations in server functions and server routes only.
-// For user-authenticated queries (with RLS), use the auth middleware instead.
-import { createClient } from '@supabase/supabase-js';
+// Cliente Supabase del servidor.
+//
+// Orden de llaves (de más a menos privilegio):
+//   1. SUPABASE_SERVICE_ROLE_KEY — salta RLS. Ideal, pero opcional.
+//   2. SUPABASE_PUBLISHABLE_KEY  — respeta RLS. Basta para que el formulario
+//      guarde, gracias a la política "formulario publico inserta"
+//      (drizzle/migrations/0002_captacion_insert_anonimo.sql).
+//
+// IMPORTANTE: `clienteServidor()` NUNCA lanza excepción. Devuelve null si no
+// hay configuración usable, y quien llama decide qué hacer. Antes esto lanzaba
+// un throw no capturado: cuando faltaba SUPABASE_SERVICE_ROLE_KEY el formulario
+// reventaba y la solicitud del cliente se perdía sin dejar rastro
+// (bug de captación, 30-nov-2026).
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './types';
+
+export type ModoServidor = 'service_role' | 'publishable';
 
 function isNewSupabaseApiKey(value: string): boolean {
   return value.startsWith('sb_publishable_') || value.startsWith('sb_secret_');
@@ -28,41 +40,62 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
   };
 }
 
-function createSupabaseAdminClient() {
-  const SUPABASE_URL = process.env['SUPABASE_URL'];
-  const SUPABASE_SERVICE_ROLE_KEY = process.env['SUPABASE_SERVICE_ROLE_KEY'];
+const env = (k: string) => (typeof process !== 'undefined' ? process.env[k]?.trim() : undefined) || '';
 
-  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-    const missing = [
-      ...(!SUPABASE_URL ? ['SUPABASE_URL'] : []),
-      ...(!SUPABASE_SERVICE_ROLE_KEY ? ['SUPABASE_SERVICE_ROLE_KEY'] : []),
-    ];
-    const message = `Missing Supabase environment variable(s): ${missing.join(', ')}. Configura SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY en las variables de entorno.`;
-    console.error(`[Supabase] ${message}`);
-    throw new Error(message);
+export type ClienteServidor = {
+  client: SupabaseClient<Database>;
+  modo: ModoServidor;
+};
+
+let _cache: ClienteServidor | null | undefined;
+
+/**
+ * Devuelve el cliente de servidor y con qué llave se construyó, o null si la
+ * configuración no alcanza. No lanza excepción nunca.
+ */
+export function clienteServidor(): ClienteServidor | null {
+  if (_cache !== undefined) return _cache;
+
+  const url = env('SUPABASE_URL') || env('VITE_SUPABASE_URL');
+  const serviceRole = env('SUPABASE_SERVICE_ROLE_KEY');
+  const publishable = env('SUPABASE_PUBLISHABLE_KEY') || env('VITE_SUPABASE_PUBLISHABLE_KEY');
+
+  const key = serviceRole || publishable;
+  const modo: ModoServidor = serviceRole ? 'service_role' : 'publishable';
+
+  if (!url || !key) {
+    const faltan = [...(!url ? ['SUPABASE_URL'] : []), ...(!key ? ['SUPABASE_SERVICE_ROLE_KEY o SUPABASE_PUBLISHABLE_KEY'] : [])];
+    console.error(`[Supabase] Falta configuración: ${faltan.join(', ')}. La solicitud no se podrá guardar en la base de datos.`);
+    _cache = null;
+    return null;
   }
 
-  return createClient<Database>(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
-    global: {
-      fetch: createSupabaseFetch(SUPABASE_SERVICE_ROLE_KEY),
-    },
-    auth: {
-      storage: undefined,
-      persistSession: false,
-      autoRefreshToken: false,
-    }
-  });
+  try {
+    const client = createClient<Database>(url, key, {
+      global: { fetch: createSupabaseFetch(key) },
+      auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
+    });
+    _cache = { client, modo };
+    return _cache;
+  } catch (e) {
+    console.error('[Supabase] No se pudo construir el cliente de servidor:', e);
+    _cache = null;
+    return null;
+  }
 }
 
-let _supabaseAdmin: ReturnType<typeof createSupabaseAdminClient> | undefined;
+/** Solo para tests: olvida el cliente memorizado. */
+export function _resetClienteServidor() {
+  _cache = undefined;
+}
 
-// Server-side Supabase client with service role - bypasses RLS
-// SECURITY: Only use this for trusted server-side operations, never expose to client code
-// Load inside server handlers: const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-// Top-level import is safe only in other .server.ts modules - route files and *.functions.ts ship to the client bundle.
-export const supabaseAdmin = new Proxy({} as ReturnType<typeof createSupabaseAdminClient>, {
+// Compatibilidad con el código que ya importaba `supabaseAdmin`.
+// SECURITY: solo para operaciones de servidor; nunca exponer al cliente.
+// Lanza si no hay configuración, así que prefiere `clienteServidor()`.
+export const supabaseAdmin = new Proxy({} as SupabaseClient<Database>, {
   get(_, prop, receiver) {
-    if (!_supabaseAdmin) _supabaseAdmin = createSupabaseAdminClient();
-    return Reflect.get(_supabaseAdmin, prop, receiver);
+    const c = clienteServidor();
+    if (!c) throw new Error('Supabase no está configurado en el servidor.');
+    return Reflect.get(c.client, prop, receiver);
   },
 });
