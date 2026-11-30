@@ -18,7 +18,7 @@ import { ArrowRight, Check, Compass, Eye, Handshake, ShieldCheck } from "lucide-
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Grain Consulting · Cuánto dinero pierde tu negocio y dónde" },
+      { title: "Grain Consulting" },
       {
         name: "description",
         content:

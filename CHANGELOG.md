@@ -2,6 +2,21 @@
 
 Un solo repo, una sola fuente de verdad: `emilianobermudez19/grain-loss-detective`, rama `main`. Nada de zips.
 
+## 2026-11-30 (3) — Título de la página
+
+El `<title>` de la home era "Grain Consulting · Cuánto dinero pierde tu negocio
+y dónde". Ahora es solo **"Grain Consulting"**, igual que el que ya definía la
+ruta raíz en `__root.tsx`: la home lo sobreescribía con el tagline.
+
+El tagline sigue en `description` y `og:description` de `__root.tsx`, que es
+donde corresponde describir, y el `og:title` de la home ("Grain Consulting ·
+Directo al grano") no se tocó: eso es lo que se ve al compartir el enlace, no
+la pestaña del navegador.
+
+Las páginas legales y el panel conservan su título descriptivo
+("Aviso de privacidad · Grain Consulting", etc.) para que la pestaña y el
+resultado de búsqueda digan de qué página se trata.
+
 ## 2026-11-30 (2) — Migración al proyecto Supabase nuevo
 
 El proyecto de Supabase vigente ahora es **grain-consulting `wkukkogitcebvdfzojmc`**,
